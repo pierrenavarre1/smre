@@ -30,7 +30,17 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 export default async function CommunityPage({params}:{params:Promise<{slug:string}>}){
  const {slug}=await params; const community=communities.find(item=>item.slug===slug); if(!community)notFound();
  const listingsHref=`/listings?city=${encodeURIComponent(community.name)}`;
- const schema={'@context':'https://schema.org','@type':'RealEstateAgent',name:'St. Mary’s Real Estate',url:'https://www.smre.info',areaServed:{'@type':'City',name:community.name,containedInPlace:{'@type':'State',name:'Kansas'}}};
+ const schema={
+  '@context':'https://schema.org',
+  '@type':'RealEstateAgent',
+  name:'St. Mary’s Real Estate',
+  alternateName:'SMRE',
+  url:'https://www.smre.info',
+  telephone:'+1-785-465-2543',
+  address:{'@type':'PostalAddress',streetAddress:'512 W Bertrand Ave',addressLocality:'St. Marys',addressRegion:'KS',postalCode:'66536',addressCountry:'US'},
+  areaServed:['St. Marys','Wamego','Rossville','Silver Lake','Manhattan','Topeka'].map(name=>({'@type':'City',name,containedInPlace:{'@type':'State',name:'Kansas'}})),
+  knowsAbout:['Residential real estate','Land and acreage','Rural properties','New construction','Commercial real estate','Real estate investments']
+ };
  return <section className="community-detail">
   <style>{`
    .community-detail{padding-bottom:76px}
