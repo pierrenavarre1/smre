@@ -93,7 +93,7 @@ export default async function Home(){
     </section>
 
     <section className="section container">
-      <div className="section-head"><div><h2>Homes and properties in the area.</h2></div><Link href="/listings" className="text-link">Browse available homes and land</Link></div>
+      <div className="section-head"><div><h2>Homes and properties in the area.</h2></div><Link href="/listings" className="text-link">Browse Homes & Land</Link></div>
       <p className="home-listings-intro">Explore current homes, land and acreage across St. Marys, Wamego, Topeka, Manhattan and nearby Northeast Kansas communities.</p>
       <div className="featured-grid home-featured-grid">{listings.map(p=><ListingCard key={p.ListingId} p={p}/>)}</div><div className="home-all-listings-link"><Link href="/listings" className="button button-dark">See all listings</Link></div>
       {activeListings.length>0&&<div className="home-listing-map"><HomeListingMap /></div>}
