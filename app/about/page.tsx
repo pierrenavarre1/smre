@@ -63,10 +63,19 @@ export default async function About(){
       </div>
     </section>
 
+    <section className="container about-v2-feedback">
+      <div className="about-v2-section-heading"><div><p className="eyebrow">CLIENT EXPERIENCES</p><h2>What clients remember.</h2></div><Link href="/testimonials" className="text-link">Read more reviews</Link></div>
+      <div className="about-v2-feedback-grid">
+        <blockquote><p>“Never missed a call from me throughout the entire two-month process.”</p><cite>Patrick, client review</cite></blockquote>
+        <blockquote><p>“They walked us through the process and helped us with our first home purchase.”</p><cite>Jim, client review</cite></blockquote>
+        <blockquote><p>“Michael Kirby made my purchase experience very easy for an out-of-state buyer moving to St. Marys.”</p><cite>Anne, client review</cite></blockquote>
+      </div>
+    </section>
+
     <section className="about-v2-areas">
       <div className="container about-v2-areas-inner">
         <div><p className="eyebrow">OUR SERVICE AREA</p><h2>Rooted in St. Marys. Working across Northeast Kansas.</h2></div>
-        <div className="about-v2-area-links">{areas.map(area=><Link href={`/communities/${area.slug}`} key={area.slug}>{area.name}</Link>)}</div>
+        <div><div className="about-v2-area-links">{areas.map(area=><Link href={`/communities/${area.slug}`} key={area.slug}>{area.name}</Link>)}</div>
       </div>
     </section>
 
