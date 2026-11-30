@@ -93,6 +93,7 @@ export function ReviewsCarousel(){
       .reviews-section .review-quote .stars{font-size:15px}
       .reviews-section .review-quote .review-expandable-text{font-size:16px;line-height:1.75;color:#394252;margin:0}
       .reviews-section .review-quote footer{font-size:12px;color:#68717e;padding-top:5px}
+      .reviews-section .review-quote .review-expand-toggle{margin-top:5px;padding:0;border:0;background:none;color:var(--navy);font-size:12px;font-weight:650;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
       .reviews-section .review-arrow{width:40px;height:40px;border:1px solid #d9dde4;border-radius:50%;background:#fff;color:var(--navy);font-size:18px;cursor:pointer;transition:background .15s,border-color .15s}
       .reviews-section .review-arrow:hover{background:#f5f2eb;border-color:#c7a66a}
       .reviews-section .review-dots{display:flex;justify-content:center;gap:7px;margin:18px 0 10px}
