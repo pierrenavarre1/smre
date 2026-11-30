@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getListing, getListingForMetadata } from '../../lib/listings';
+import { getBathroomCount } from '../../lib/mock-properties';
 import { fetchFreshMediaForListing } from '../../lib/mlsgrid';
 import { listingHref } from '../../lib/listing-url';
 import { MLSDisclosure, SourceBadge, MLS_OFFICE, MLS_PHONE } from '../../components/MLSDisclosure';
@@ -69,7 +70,7 @@ export default async function ListingDetail({ params }: { params: Promise<{ id: 
   if (!p) notFound();
   const fullMedia = await fetchFreshMediaForListing(p);
   const photos = fullMedia.filter(m => m.MediaCategory === 'Photo');
-  const baths=(p.BathroomsTotalInteger || p.BathroomsFull || 0)+(p.BathroomsHalf?0.5:0);
+  const baths = getBathroomCount(p);
   const acreage=p.LotSizeAcres || (p.LotSizeSqFt ? p.LotSizeSqFt/43560 : 0);
   return <section className="section container detail">
     <ListingViewTracker listingId={p.ListingId} city={p.City || ''} propertyType={p.PropertyType || ''} street={`${p.StreetNumber} ${p.StreetName}`} state={p.StateOrProvince || 'KS'} postalCode={p.PostalCode || ''} mlsNumber={p.MLSNumber || p.ListingId} price={p.ListPrice || 0} />

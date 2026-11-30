@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getListings, compareListingPriority } from '../../lib/listings';
-import type { RESOProperty } from '../../lib/mock-properties';
+import { getBathroomCount, type RESOProperty } from '../../lib/mock-properties';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +18,7 @@ function matches(p: RESOProperty, q: URLSearchParams) {
   const beds = Number(q.get('beds') || 0), baths = Number(q.get('baths') || 0);
   const max = Number(q.get('max') || 0), acreage = Number(q.get('acreage') || 0);
   const city = q.get('city') || '', address = q.get('address') || '';
-  const totalBaths = (p.BathroomsTotalInteger || p.BathroomsFull || 0) + (p.BathroomsHalf ? 0.5 : 0);
+  const totalBaths = getBathroomCount(p);
   const fullAddress = normalizeSearch(`${p.StreetNumber} ${p.StreetName} ${p.City} ${p.StateOrProvince} ${p.PostalCode}`);
   return (!types.length || types.includes(p.PropertyType)) && (!status || p.StandardStatus === status)
     && (!beds || p.BedroomsTotal >= beds) && (!baths || totalBaths >= baths)

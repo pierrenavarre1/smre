@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import type { ListingIndexProperty } from '../lib/mock-properties';
+import { getBathroomCount, type ListingIndexProperty } from '../lib/mock-properties';
 import { SourceBadge } from './MLSDisclosure';
 import { listingHref } from '../lib/listing-url';
 
@@ -12,8 +12,7 @@ function formatListingDate(value?: string) {
 }
 
 export function ListingCard({ p, priority = false }: { p: ListingIndexProperty; priority?: boolean }) {
-  const baths = p.BathroomsTotalInteger || p.BathroomsFull || 0;
-  const bathCount = baths + (p.BathroomsHalf ? 0.5 : 0);
+  const bathCount = getBathroomCount(p);
   const acreage = p.LotSizeAcres || (p.LotSizeSqFt ? p.LotSizeSqFt / 43560 : 0);
   const photo = (p.Media.find(m => m.PreferredPhoto) || p.Media[0])?.MediaURL;
   const photoSrc = photo ? `/api/mls-image?url=${encodeURIComponent(photo)}&listingId=${encodeURIComponent(p.ListingId)}&index=0` : '';
