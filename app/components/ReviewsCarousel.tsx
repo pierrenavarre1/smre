@@ -91,7 +91,7 @@ export function ReviewsCarousel(){
         <button className="review-arrow" aria-label="Next review" onClick={()=>{pauseAutoAdvance();setIndex(i=>(i+1)%reviews.length)}}>→</button>
       </div>
       <div className="review-dots" aria-hidden="true">{reviews.map((_,i)=><span key={i} className={i===index?'active':''}/>)}</div>
-      <div className="reviews-source"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4Uo61nlgvocR5W-xo_H_xJk" target="_blank" rel="noreferrer">Read all reviews on Google</a></div>
+      <div className="reviews-source"><a href="https://www.google.com/maps/place/?q=place_id:ChIJ4Uo61nlgvocR5W-xo_H_xJk" target="_blank" rel="noreferrer">Read Google Reviews</a></div>
     </> : loaded ? <div className="review-loading">Google reviews are temporarily unavailable. <a href="https://www.google.com/maps/place/?q=place_id:ChIJ4Uo61nlgvocR5W-xo_H_xJk" target="_blank" rel="noreferrer">Read them on Google.</a></div> : <div className="review-loading">Loading Google reviews…</div>}
   </section>;
 }
