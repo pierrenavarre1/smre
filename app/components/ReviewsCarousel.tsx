@@ -15,7 +15,6 @@ export function ReviewsCarousel(){
   const resumeTimerRef=useRef<number|null>(null);
   const ref=useRef<HTMLElement|null>(null);
   const viewportRef=useRef<HTMLDivElement|null>(null);
-  const programmaticScrollRef=useRef(false);
 
   useEffect(()=>{
     let active=true;
@@ -55,7 +54,6 @@ export function ReviewsCarousel(){
       const next=(activeIndex+1)%count;
       const viewport=viewportRef.current;
       if(!viewport)return;
-      programmaticScrollRef.current=true;
       viewport.scrollTo({left:next*viewport.clientWidth,behavior:'smooth'});
       setCurrentIndex(next);
     },5500);
@@ -84,12 +82,7 @@ export function ReviewsCarousel(){
     const node=event.currentTarget;
     const next=Math.max(0,Math.min(count-1,Math.round(node.scrollLeft/Math.max(1,node.clientWidth))));
     setCurrentIndex(previous=>previous===next?previous:next);
-    if(programmaticScrollRef.current){
-      window.clearTimeout(resumeTimerRef.current ?? undefined);
-      resumeTimerRef.current=window.setTimeout(()=>{programmaticScrollRef.current=false;},500);
-    } else {
-      pauseAutoAdvance();
-    }
+    pauseAutoAdvance();
   };
 
   const rating=data.rating || 0;
