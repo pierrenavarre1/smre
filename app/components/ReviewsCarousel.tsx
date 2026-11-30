@@ -91,7 +91,7 @@ export function ReviewsCarousel(){
       .reviews-section .review-carousel-viewport{min-width:0;overflow:hidden}
       .reviews-section .review-quote{margin:0;min-height:160px;padding:30px 38px;background:#fff;border:1px solid #e4e6ea;box-shadow:0 5px 20px rgba(15,20,71,.045);display:flex;flex-direction:column;justify-content:center;gap:12px}
       .reviews-section .review-quote .stars{font-size:15px}
-      .reviews-section .review-quote p{font-size:16px;line-height:1.75;color:#394252;margin:0}
+      .reviews-section .review-quote .review-expandable-text{font-size:16px;line-height:1.75;color:#394252;margin:0}
       .reviews-section .review-quote footer{font-size:12px;color:#68717e;padding-top:5px}
       .reviews-section .review-arrow{width:40px;height:40px;border:1px solid #d9dde4;border-radius:50%;background:#fff;color:var(--navy);font-size:18px;cursor:pointer;transition:background .15s,border-color .15s}
       .reviews-section .review-arrow:hover{background:#f5f2eb;border-color:#c7a66a}
@@ -107,7 +107,7 @@ export function ReviewsCarousel(){
         .reviews-section .review-stage{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px;margin-top:18px}
         .reviews-section .review-arrow{width:30px;height:30px;font-size:15px}
         .reviews-section .review-quote{min-height:180px;padding:22px 18px;gap:10px}
-        .reviews-section .review-quote p{font-size:14px;line-height:1.65}
+        .reviews-section .review-quote .review-expandable-text{font-size:14px;line-height:1.65}
       }
     `}</style>
     <div className="reviews-head">
