@@ -15,6 +15,7 @@ export function ReviewsCarousel(){
   const resumeTimerRef=useRef<number|null>(null);
   const ref=useRef<HTMLElement|null>(null);
   const viewportRef=useRef<HTMLDivElement|null>(null);
+  const programmaticScrollRef=useRef(false);
 
   useEffect(()=>{
     let active=true;
@@ -47,14 +48,27 @@ export function ReviewsCarousel(){
   const reviews=data.reviews || [];
   const count=reviews.length;
   const activeIndex=count ? Math.min(currentIndex,count-1) : 0;
+  const slides=count>1 ? [reviews[count-1],...reviews,reviews[0]] : reviews;
+
+  useEffect(()=>{
+    const viewport=viewportRef.current;
+    if(!viewport || !count)return;
+    viewport.scrollLeft=viewport.clientWidth;
+  },[count]);
+
+  const scrollToSlide=(slideIndex:number)=>{
+    const viewport=viewportRef.current;
+    if(!viewport)return;
+    programmaticScrollRef.current=true;
+    viewport.scrollTo({left:slideIndex*viewport.clientWidth,behavior:'smooth'});
+    window.setTimeout(()=>{programmaticScrollRef.current=false;},700);
+  };
 
   useEffect(()=>{
     if(!visible || autoPaused || count<2) return;
     const timer=window.setTimeout(()=>{
       const next=(activeIndex+1)%count;
-      const viewport=viewportRef.current;
-      if(!viewport)return;
-      viewport.scrollTo({left:next*viewport.clientWidth,behavior:'smooth'});
+      scrollToSlide(next+1);
       setCurrentIndex(next);
     },5500);
     return()=>window.clearTimeout(timer);
@@ -73,16 +87,27 @@ export function ReviewsCarousel(){
   const goTo=(index:number)=>{
     if(!count)return;
     pauseAutoAdvance();
-    const next=Math.max(0,Math.min(count-1,index));
-    viewportRef.current?.scrollTo({left:next*(viewportRef.current?.clientWidth||0),behavior:'smooth'});
+    const next=(index+count)%count;
+    scrollToSlide(next+1);
     setCurrentIndex(next);
   };
 
   const handleScroll=(event:React.UIEvent<HTMLDivElement>)=>{
     const node=event.currentTarget;
-    const next=Math.max(0,Math.min(count-1,Math.round(node.scrollLeft/Math.max(1,node.clientWidth))));
+    if(!count)return;
+    const rawIndex=Math.round(node.scrollLeft/Math.max(1,node.clientWidth));
+    let next=rawIndex-1;
+    if(count>1 && rawIndex===0){
+      next=count-1;
+      node.scrollLeft=count*node.clientWidth;
+    } else if(count>1 && rawIndex===count+1){
+      next=0;
+      node.scrollLeft=node.clientWidth;
+    } else {
+      next=Math.max(0,Math.min(count-1,next));
+    }
     setCurrentIndex(previous=>previous===next?previous:next);
-    pauseAutoAdvance();
+    if(!programmaticScrollRef.current)pauseAutoAdvance();
   };
 
   const rating=data.rating || 0;
@@ -133,7 +158,7 @@ export function ReviewsCarousel(){
       <div className="review-stage">
         <button className="review-arrow" aria-label="Previous review" onClick={()=>goTo(activeIndex-1)}>←</button>
         <div ref={viewportRef} className="review-carousel-viewport" onScroll={handleScroll} aria-label="Client reviews">
-          {reviews.map((item,i)=><div className="review-slide" key={item.id || `${item.author}-${i}`}>
+          {slides.map((item,i)=><div className="review-slide" key={`${item.id || item.author}-slide-${i}`}>
             <blockquote className="review-quote">
               <div className="stars" aria-label={`${item.rating} out of 5 stars`}>{'★'.repeat(Math.max(0,Math.round(item.rating)))}</div>
               <ReviewText>{item.text ? `“${item.text}”` : '5-star Google review'}</ReviewText>
