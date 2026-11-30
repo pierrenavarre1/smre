@@ -34,7 +34,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-land-pottawatomie-county',
- heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
+ heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
  contentVersion:2,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
@@ -79,7 +79,7 @@ export const guides:Guide[]=[
  intro:'A rural property without public sewer needs an approved wastewater solution. The important question is not simply whether a property has septic, but whether the existing or proposed system is appropriate for the site and intended use.',
  sections:[
   {heading:'Existing septic systems',body:'For an existing home, ask where the tank and lateral field are located, when the tank was last pumped, whether there are service or repair records, and whether the owner has noticed slow drains, odors, wet areas or backups. Pottawatomie County’s facility inspection policy says an inspection for a sale or refinance requires an application and generally requires the septic tank to be pumped and inspected, with a report submitted to Environmental Health. If the tank was pumped within the prior year and proof is available, the pumping requirement may be waived. A standard home inspection is not a substitute for a septic evaluation.'},
-  {heading:'Vacant land and soil profile examinations',body:'For vacant land, establish wastewater feasibility before treating the parcel as a buildable homesite. The local process described to SMRE uses a soil profile examination rather than a traditional percolation test. The test holes need to be excavated with a mini excavator or backhoe; an auger is not used for this examination. The County Sanitarian evaluates the soil and site conditions and determines what may be suitable. The exact requirements depend on the parcel, proposed homesite and intended wastewater system.'},
+  {heading:'Vacant land and soil profile examinations',body:'For vacant land, establish wastewater feasibility before treating the parcel as a buildable homesite. The County Sanitarian evaluates the soil and site conditions and determines what may be suitable. The exact requirements depend on the parcel, proposed homesite and intended wastewater system.'},
   {heading:'Who handles the County review?',body:'Pottawatomie County lists Scott Schwinn as County Sanitarian. Buyers can contact the County Environmental Health office directly, or ask an agent at St. Mary’s Real Estate to help coordinate scheduling a soil test. A favorable soil profile is only one part of the review. Water source, setbacks, proposed system design, site layout, road access and zoning still matter.'},
   {heading:'Make the due-diligence period useful',body:'If septic feasibility is a major reason for buying the property, use the contract period to complete the actual investigation. Waiting until after closing turns a land-use question into an expensive problem.'}
  ],
@@ -87,7 +87,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-acreage-near-st-marys',
- heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
+ heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
  contentVersion:2,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
@@ -212,7 +212,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'five-acres-pottawatomie-county',
- heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
+ heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
  contentVersion:2,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
@@ -229,7 +229,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'building-on-acreage-northeast-kansas',
- heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
+ heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
  contentVersion:2,
  title:'Building on Acreage in Northeast Kansas',
  category:'LAND & ACREAGE',
