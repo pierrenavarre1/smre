@@ -8,7 +8,7 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
   return (
     <>
       <nav className="area-shortcuts" aria-label="Jump to resource categories">
-        {areas.map(area => <a className="area-shortcut" href={`#${area.id}`} key={area.id}>{area.name}<small>{area.desc}</small></a>)}
+        {areas.map(area => <a className="area-shortcut" href={`#desktop-${area.id}`} key={area.id}>{area.name}<small>{area.desc}</small></a>)}
       </nav>
       <nav className="mobile-resource-categories" aria-label="Browse resource categories">
         {areas.map(area => <a className="mobile-resource-category" href={`#${area.id}`} key={area.id}><span>{area.name}</span><small>{area.desc}</small></a>)}
