@@ -1,1 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc"><title id="title">Rural water and private well comparison</title><desc id="desc">A conceptual side-by-side illustration of a rural water service line and a private well supplying a home.</desc><rect width="1200" height="675" fill="#f6f5f1"/><text x="600" y="66" text-anchor="middle" fill="#152044" font-family="Georgia,serif" font-size="38">Two ways to supply a rural home</text><path d="M600 110V600" stroke="#d5d2ca" stroke-width="2"/><text x="300" y="142" text-anchor="middle" fill="#152044" font-family="Arial,sans-serif" font-size="26" font-weight="700">RURAL WATER</text><text x="900" y="142" text-anchor="middle" fill="#152044" font-family="Arial,sans-serif" font-size="26" font-weight="700">PRIVATE WELL</text><path d="M70 460H530" stroke="#b5a58a" stroke-width="5"/><path d="M670 460H1130" stroke="#b5a58a" stroke-width="5"/><path d="M90 420H510" stroke="#3c87a6" stroke-width="12" stroke-linecap="round"/><rect x="190" y="392" width="42" height="56" rx="5" fill="#d8d5cc" stroke="#152044" stroke-width="3"/><text x="211" y="380" text-anchor="middle" fill="#152044" font-family="Arial,sans-serif" font-size="17">Meter</text><path d="M390 420V340L300 270L210 340V420Z" fill="#fff" stroke="#152044" stroke-width="5"/><path d="M280 420V370H320V420" fill="#d7e6ec" stroke="#152044" stroke-width="3"/><path d="M390 420H420" stroke="#3c87a6" stroke-width="10"/><text x="300" y="505" text-anchor="middle" fill="#49515c" font-family="Arial,sans-serif" font-size="19">District line → meter → home</text><text x="300" y="540" text-anchor="middle" fill="#727985" font-family="Arial,sans-serif" font-size="16">Service availability and connection costs vary</text><path d="M710 420H1120" stroke="#3c87a6" stroke-width="8" stroke-linecap="round"/><rect x="760" y="360" width="34" height="100" rx="5" fill="#d8d5cc" stroke="#152044" stroke-width="3"/><path d="M777 360V280" stroke="#3c87a6" stroke-width="8"/><path d="M920 420V340L830 270L740 340V420Z" fill="#fff" stroke="#152044" stroke-width="5"/><path d="M890 420V370H930V420" fill="#d7e6ec" stroke="#152044" stroke-width="3"/><path d="M777 280C820 250 845 250 870 280" fill="none" stroke="#3c87a6" stroke-width="5"/><text x="777" y="245" text-anchor="middle" fill="#152044" font-family="Arial,sans-serif" font-size="17">Well pump</text><text x="920" y="505" text-anchor="middle" fill="#49515c" font-family="Arial,sans-serif" font-size="19">Well → pump system → home</text><text x="920" y="540" text-anchor="middle" fill="#727985" font-family="Arial,sans-serif" font-size="16">Well yield, quality and equipment need review</text><text x="600" y="625" text-anchor="middle" fill="#7b8189" font-family="Arial,sans-serif" font-size="14">Conceptual illustration only. Confirm property-specific requirements with the water district or qualified well professional.</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">Rural water and private well supply comparison</title>
+<desc id="desc">A simple comparison of a rural water district connection and a private well system supplying a rural home.</desc>
+<rect width="1200" height="675" fill="#fbfaf7"/>
+<text x="72" y="78" fill="#142044" font-family="Georgia,serif" font-size="42">Water for a rural property</text>
+<text x="72" y="118" fill="#687181" font-family="Arial,sans-serif" font-size="19">Two common sources, with different costs and responsibilities</text>
+<rect x="72" y="160" width="510" height="410" rx="18" fill="#fff" stroke="#dfe3e8" stroke-width="2"/>
+<rect x="618" y="160" width="510" height="410" rx="18" fill="#fff" stroke="#dfe3e8" stroke-width="2"/>
+<rect x="72" y="160" width="510" height="8" rx="4" fill="#4e91ad"/>
+<rect x="618" y="160" width="510" height="8" rx="4" fill="#b99b68"/>
+<text x="112" y="222" fill="#142044" font-family="Arial,sans-serif" font-size="24" font-weight="700">Rural water district</text>
+<text x="658" y="222" fill="#142044" font-family="Arial,sans-serif" font-size="24" font-weight="700">Private well</text>
+<path d="M112 398H540" stroke="#4e91ad" stroke-width="13" stroke-linecap="round"/>
+<path d="M660 398H1088" stroke="#4e91ad" stroke-width="13" stroke-linecap="round"/>
+<rect x="188" y="365" width="48" height="66" rx="7" fill="#e8edf0" stroke="#142044" stroke-width="3"/>
+<circle cx="212" cy="398" r="9" fill="#4e91ad"/>
+<path d="M236 398H300" stroke="#4e91ad" stroke-width="13"/>
+<path d="M300 398V300L354 258L408 300V398Z" fill="#f8f8f5" stroke="#142044" stroke-width="4"/>
+<rect x="343" y="346" width="23" height="52" fill="#d9e8ed" stroke="#142044" stroke-width="2"/>
+<path d="M112 398H188" stroke="#4e91ad" stroke-width="13"/>
+<text x="212" y="455" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="16">Meter</text>
+<text x="354" y="455" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="16">Home</text>
+<text x="347" y="500" text-anchor="middle" fill="#687181" font-family="Arial,sans-serif" font-size="15">District line and connection</text>
+<rect x="700" y="315" width="42" height="115" rx="6" fill="#e8edf0" stroke="#142044" stroke-width="3"/>
+<path d="M721 315V275" stroke="#4e91ad" stroke-width="8"/>
+<path d="M721 275C755 250 785 250 810 275" fill="none" stroke="#4e91ad" stroke-width="5"/>
+<path d="M810 398V300L864 258L918 300V398Z" fill="#f8f8f5" stroke="#142044" stroke-width="4"/>
+<rect x="853" y="346" width="23" height="52" fill="#d9e8ed" stroke="#142044" stroke-width="2"/>
+<path d="M742 398H810" stroke="#4e91ad" stroke-width="13"/>
+<text x="721" y="455" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="16">Well pump</text>
+<text x="864" y="455" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="16">Home</text>
+<text x="865" y="500" text-anchor="middle" fill="#687181" font-family="Arial,sans-serif" font-size="15">Well, pump and pressure system</text>
+<text x="600" y="620" text-anchor="middle" fill="#687181" font-family="Arial,sans-serif" font-size="16">Confirm service availability, connection costs, water quality and maintenance for the specific property.</text>
+</svg>
