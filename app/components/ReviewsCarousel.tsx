@@ -108,6 +108,11 @@ export function ReviewsCarousel(){
       .reviews-section .review-see-all:hover{background:#f5f2eb;border-color:#c7a66a}
       .reviews-section .review-arrow{width:40px;height:40px;border:1px solid #d9dde4;border-radius:50%;background:#fff;color:var(--navy);font-size:18px;cursor:pointer}
       @media(max-width:650px){
+        /* Avoid grid/flex intrinsic sizing on iOS: make the review card a normal full-width block. */
+        .reviews-section .review-stage{display:block!important;width:100%!important;max-width:none!important;min-width:0!important}
+        .reviews-section .review-stage>.review-arrow{display:none!important}
+        .reviews-section .review-carousel-viewport{display:block!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow:hidden!important}
+        .reviews-section .review-carousel-viewport>.review-quote{display:flex!important;position:relative!important;width:100%!important;max-width:100%!important;min-width:100%!important;margin:0!important;box-sizing:border-box!important}
         .reviews-section .reviews-head{align-items:flex-start;flex-direction:column;gap:14px}
         .reviews-section .reviews-rating{min-width:0;width:100%;grid-template-columns:auto auto;align-items:center;column-gap:12px}
         .reviews-section .reviews-rating strong{grid-row:span 2;font-size:30px}
