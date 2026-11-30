@@ -40,7 +40,7 @@ export const guides:Guide[]=[
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'A practical due-diligence checklist for buying acreage, a homesite or development land in Pottawatomie County.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Buying land is different from buying a finished home. In Pottawatomie County, zoning, water, sanitation, road access, floodplain status and subdivision rules can all affect whether a parcel is usable for your plans.',
  sections:[
   {heading:'Start with the end use',body:'Decide what you want the property to do before you decide what it is worth. Building a home, adding a shop, keeping livestock, splitting the property, hunting or holding land for future development can create very different requirements.'},
@@ -58,7 +58,7 @@ export const guides:Guide[]=[
  title:'Rural Water vs. Private Well in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'What buyers should investigate when rural property has rural water or a private well.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Water is one of the first things to investigate when buying rural property. The choice between a rural-water connection and a private well affects construction, maintenance, water quality and long-term costs.',
  sections:[
   {heading:'Rural water service',body:'A rural-water line near a property does not mean the property already has a connection or that service can be extended at a predictable cost. Confirm that the parcel is inside the district’s service area and ask the district to explain its benefit-unit requirement, feasibility review, meter, tap, line extension and connection process. For Rural Water District No. 4 in Pottawatomie County, the figures provided to SMRE are approximately $4,000 for a benefit unit and approximately $150 for a feasibility study. Treat these as approximate planning figures, not guaranteed current charges. Confirm the actual amount, payment timing and connection requirements directly with the district before relying on them.'},
@@ -74,7 +74,7 @@ export const guides:Guide[]=[
  title:'What to Know About Septic Systems in Rural Kansas',
  category:'LAND & ACREAGE',
  description:'The septic, soil and site questions to ask before buying rural property in Northeast Kansas.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'A rural property without public sewer needs an approved wastewater solution. The important question is not simply whether a property has septic, but whether the existing or proposed system is appropriate for the site and intended use.',
  sections:[
   {heading:'Existing septic systems',body:'For an existing home, ask where the tank and lateral field are located, when the tank was last pumped, whether there are service or repair records, and whether the owner has noticed slow drains, odors, wet areas or backups. Pottawatomie County’s facility inspection policy says an inspection for a sale or refinance requires an application and generally requires the septic tank to be pumped and inspected, with a report submitted to Environmental Health. If the tank was pumped within the prior year and proof is available, the pumping requirement may be waived. A standard home inspection is not a substitute for a septic evaluation.'},
@@ -90,7 +90,7 @@ export const guides:Guide[]=[
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
  description:'A practical checklist for buyers considering homes, farms and acreage around St. Marys.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Acreage around St. Marys can offer more space, outbuildings and privacy, but rural property comes with a different set of questions than an in-town home.',
  sections:[
   {heading:'Decide what you actually need',body:'Start with the reason you want acreage. A buyer looking for room for a shop has different priorities than someone looking for pasture, hunting ground or a future homesite. That should drive the search instead of starting with an arbitrary number of acres.'},
@@ -158,7 +158,7 @@ export const guides:Guide[]=[
  title:'Selling a Home in St. Marys',
  category:'LOCAL SELLING',
  description:'A practical guide to evaluating, preparing, pricing and marketing a home for sale in St. Marys.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Selling a home in a smaller local market is not about copying a national checklist. The goal is to understand what buyers are choosing between, price the property appropriately and spend your preparation budget where it is most likely to help.',
  sections:[
   {heading:'Start with a home evaluation, not a list price',body:'Before deciding what to list for, have an agent walk through the property. A useful evaluation should consider condition, updates, layout, lot, basement, garage, outbuildings and any features that are unusual for the local market. The agent should then compare the property with recent closed sales and current competition.'},
@@ -180,7 +180,7 @@ export const guides:Guide[]=[
  title:'Buying Your First Home in Northeast Kansas',
  category:'LOCAL BUYING',
  description:'A practical starting point for first-time buyers shopping in St. Marys, Wamego, Topeka, Manhattan and nearby communities.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Buying your first home gets easier when you separate the decisions. First establish a comfortable budget, then get financing lined up, then choose the areas and property types that fit your life.',
  sections:[
   {heading:'Set a comfortable payment, not just a maximum approval',body:'A lender’s preapproval tells you what you may be able to borrow. It does not tell you what monthly payment will feel comfortable after property taxes, insurance, utilities, maintenance, association dues and other obligations. Build your own budget before choosing a price range. Also plan for cash needed for inspections, appraisal, earnest money and closing costs.'},
@@ -198,10 +198,10 @@ export const guides:Guide[]=[
  title:'Buying Land in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'Questions to answer before buying acreage, a homesite or investment land in Northeast Kansas.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Land can look simple on a listing sheet, but the details that determine its usefulness are often less obvious. Investigate the intended use, zoning, water, sanitation, access, floodplain, restrictions and future development path before making an offer.',
  sections:[
-  {heading:'Confirm what you can do with it',body:'Check zoning, minimum tract sizes, subdivision rules, building restrictions and recorded covenants that could affect your plans. In Pottawatomie County A1 zoning, two non-farm dwellings are generally allowed per quarter-quarter, while additional residential development can trigger subdivision requirements, subject to the specific exceptions and current County review.'},
+  {heading:'Confirm what you can do with it',body:'Check zoning, minimum tract sizes, subdivision rules, building restrictions and recorded covenants that could affect your plans. In Pottawatomie County A1 zoning, two non-farm dwellings are permitted per quarter-quarter section. The County’s Article 4 addresses residential development beyond two houses, including platting and road requirements, with a narrow exception for a third dwelling on an original quarter-quarter section that was zoned residential before January 1, 2012. A third dwelling is not automatically approved simply because a plat can be prepared. The County must determine whether the proposed use is permitted and which provisions apply.'},
   {heading:'Investigate utilities',body:'Determine whether the property has public or rural water, electricity, sewer or septic options. Get actual service information rather than assuming nearby infrastructure can be extended at a reasonable cost.'},
   {heading:'Separate current use from future potential',body:'A parcel can be valuable for farming, recreation or a homesite without being a good development parcel. If the price depends on future division or additional homes, verify the development path with the applicable local authority before paying for that assumption.'},
   {heading:'Understand the market for land',body:'Land value can vary dramatically with tillable ground, pasture, timber, water, improvements, road frontage, views, building sites and development potential. Price per acre is a useful comparison tool, but it is not a valuation method by itself.'}
@@ -210,15 +210,16 @@ export const guides:Guide[]=[
 },
 {
  slug:'five-acres-pottawatomie-county',
+ contentVersion:2,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
  description:'Five acres can mean very different things depending on zoning, utilities, access and the property itself.',
- updated:'Reviewed October 2026',
+ updated:'Reviewed November 2026',
  intro:'Five acres sounds straightforward, but acreage alone does not tell you whether a property is a good homesite, how many structures may be possible or what development work will be required.',
  sections:[
   {heading:'Acreage is only the starting point',body:'The usable portion of a parcel may be reduced by slopes, drainage, easements, setbacks, ponds, roads or required utility areas. Pottawatomie County subdivision regulations also include a 100-foot building setback from the thread of a stream, while individual zoning districts can impose additional setbacks.'},
   {heading:'Five acres is not a universal building guarantee',body:'In A1 agricultural zoning, the County generally uses 3 acres where rural water is available and 5 acres where an individual well is used, subject to water and sanitary requirements. That means a five-acre tract may satisfy an acreage threshold while still needing separate verification of water, septic, access, floodplain and setbacks.'},
-  {heading:'How many homes?',body:'In A1, two non-farm dwellings are generally allowed per quarter-quarter section. Residential development beyond that can require subdivision and platting. If the property is being marketed as having development potential, verify the specific quarter-quarter, current dwelling count and County requirements rather than assuming the acreage tells the whole story.'},
+  {heading:'How many homes?',body:'In the A1 Agricultural District, two non-farm dwellings are permitted per quarter-quarter section. This limit follows the original quarter-quarter boundaries, not simply the acreage of the current parcel. The County’s Article 4 addresses residential development beyond two houses, including subdivision and road provisions, with a narrow exception for a third dwelling on an original quarter-quarter section that was zoned residential before January 1, 2012. A third dwelling is not automatically allowed by platting alone. Confirm the existing dwelling count, zoning history and proposed use with County Planning and Zoning before relying on additional development potential.'},
   {heading:'Plan the entire site',body:'Before buying, sketch the likely home, driveway, septic area, outbuildings and other improvements. A parcel that looks large from the road may have fewer practical building options than expected.'}
  ],
  sources:countySources
