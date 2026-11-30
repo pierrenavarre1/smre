@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ReviewText } from './ReviewText';
 
-type Review = { author:string; rating:number; text:string; relativeTime?:string };
+type Review = { author:string; rating:number; text:string; relativeTime?:string; id?:string };
 type ReviewResponse = { rating?:number; userRatingCount?:number; reviews?:Review[]; live?:boolean };
 
 export function ReviewsCarousel(){
@@ -74,7 +74,7 @@ export function ReviewsCarousel(){
     return()=>window.cancelAnimationFrame(frame);
   },[transitionEnabled]);
 
-  useEffect(()=>{setTrackIndex(reviews.length>1?1:0);setTransitionEnabled(true);},[reviews.length]);
+  useEffect(()=>{if(reviews.length>1&&trackIndex===0)setTrackIndex(1);else if(reviews.length<=1)setTrackIndex(0);setTransitionEnabled(true);},[reviews.length]);
 
   const finishLoopTransition=(event:React.TransitionEvent<HTMLDivElement>)=>{
     if(event.target!==event.currentTarget||reviews.length<2)return;
