@@ -10,11 +10,16 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
       <nav className="area-shortcuts" aria-label="Jump to resource categories">
         {areas.map(area => <a className="area-shortcut" href={`#desktop-${area.id}`} key={area.id}>{area.name}<small>{area.desc}</small></a>)}
       </nav>
-      <nav className="mobile-resource-categories" aria-label="Browse resource categories">
+      <nav className="mobile-resource-categories" aria-label="Jump to resource lists">
         {areas.map((area, index) => {
           const icons = ["⌂", "⚡", "⚒", "▦", "▤", "♧", "◇", "KS"];
           const labels = ["Property", "Utilities", "Contractors", "Events", "Schools", "Community", "Services", "Kansas"];
-          return <a className="mobile-resource-category" href={`#${area.id}`} key={area.id}><span className="mobile-resource-category-icon" aria-hidden="true">{icons[index]}</span><strong>{labels[index]}</strong></a>;
+          return <a className="mobile-resource-category" href={`#${area.id}`} key={area.id} onClick={(event) => {
+            event.preventDefault();
+            const target = document.getElementById(area.id);
+            if (target instanceof HTMLDetailsElement) target.open = true;
+            target?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }}><span className="mobile-resource-category-icon" aria-hidden="true">{icons[index]}</span><strong>{labels[index]}</strong><span className="mobile-resource-category-hint">View resources</span></a>;
         })}
       </nav>
       <div className="desktop-resource-sections">
