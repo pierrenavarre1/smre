@@ -1,4 +1,11 @@
 export type MLSSource = 'Sunflower MLS' | 'FHAR MLS';
+
+/** Returns the displayed bathroom count without adding half baths twice. */
+export function getBathroomCount(property: { BathroomsTotalInteger?: number; BathroomsFull?: number; BathroomsHalf?: number }) {
+ const hasComponentCounts = property.BathroomsFull !== undefined || property.BathroomsHalf !== undefined;
+ if (hasComponentCounts) return (property.BathroomsFull || 0) + (property.BathroomsHalf || 0) * 0.5;
+ return property.BathroomsTotalInteger || 0;
+}
 export type PropertyType = 'Residential' | 'Farm' | 'Land' | 'Commercial';
 export interface RESOMedia { MediaKey:string; MediaURL:string; MediaCategory:'Photo'; ShortDescription?:string; PreferredPhoto?:boolean; MediaOrder?:number; }
 export interface RESOProperty {
