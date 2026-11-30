@@ -35,7 +35,16 @@ const seed:AdminData={
 
 function normalize(data:Partial<AdminData>):AdminData{
  const s={...seed.settings,...(data.settings||{})};
- const agents=(data.agents||seed.agents).map((a:any)=>({...seed.agents.find(x=>x.slug===a.slug),...a}));
+ const agents=(data.agents||seed.agents).map((a:any)=>{
+  const seedAgent=seed.agents.find(x=>x.slug===a.slug);
+  const merged={...seedAgent,...a};
+  // Replace the retired Easy Agent Pro portrait URL for James with the current
+  // profile image. Preserve any newer image chosen later in the admin editor.
+  if(a.slug==='james-frazier' && typeof a.photo==='string' && a.photo.includes('James-profile-photo-2.jpg')){
+   merged.photo=seedAgent?.photo||a.photo;
+  }
+  return merged;
+ });
  const savedGuides=data.guides||seed.guides;
  const guides=savedGuides.map((g:any)=>{
   const seedGuide=seed.guides.find(x=>x.slug===g.slug);
