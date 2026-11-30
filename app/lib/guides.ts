@@ -34,7 +34,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-land-pottawatomie-county',
- heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
+
  contentVersion:2,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
@@ -87,7 +87,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-acreage-near-st-marys',
- heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
+
  contentVersion:2,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
@@ -212,7 +212,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'five-acres-pottawatomie-county',
- heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
+
  contentVersion:2,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
@@ -229,7 +229,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'building-on-acreage-northeast-kansas',
- heroImage:{src:'/images/Hero for SMRE Web.png',alt:'Open Kansas countryside in the Northeast Kansas area'},
+
  contentVersion:2,
  title:'Building on Acreage in Northeast Kansas',
  category:'LAND & ACREAGE',
