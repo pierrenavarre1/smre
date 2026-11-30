@@ -17,7 +17,7 @@ const areas=[
 export default async function About(){
   const {agents}=await getAdminData();
   const team=agents.filter(agent=>!agent.hidden).sort((a,b)=>(a.sort??99)-(b.sort??99));
-  return <main className="about-v2">
+  return <div className="about-v2">
     <section className="container about-v2-hero">
       <div className="about-v2-hero-copy">
         <p className="eyebrow">ST. MARYS, KANSAS</p>
@@ -86,5 +86,5 @@ export default async function About(){
       </div>
       <div className="about-v2-reviews"><div><h2>See what clients say about working with us.</h2><p>Read feedback from buyers and sellers who have worked with St. Mary’s Real Estate.</p></div><Link href="/testimonials" className="button button-dark">Read client reviews</Link></div>
     </section>
-  </main>;
+  </div>;
 }
