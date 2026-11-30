@@ -23,9 +23,6 @@ export default async function Home(){
   const activeListings=sortListingsByPriority((await getListings()).filter(p=>p.StandardStatus==='Active')).map((p) => ({ ...p, Media: p.Media.slice(0, 1) }));
   const {settings,agents}=await getAdminData();
   const listings=activeListings.slice(0,settings.featuredCount||6);
-  const headlineParts=settings.homepageHeadline.split(',');
-  const headlineKicker=headlineParts.shift()?.trim()||'REAL ESTATE,';
-  const headlineMain=headlineParts.join(',').trim()||'Close to Home.';
   const visibleAgents=agents.filter(agent=>!agent.hidden).sort((a,b)=>(a.sort??99)-(b.sort??99));
   const businessSchema={
     '@context':'https://schema.org',
@@ -90,8 +87,8 @@ export default async function Home(){
       <Image src={heroImage} alt="Kansas countryside and open fields" fill priority sizes="100vw" className="home-hero-image" />
       <div className="home-hero-overlay" />
       <div className="container home-hero-inner">
-        <h1><span className="hero-heading-kicker">{headlineKicker}{headlineParts.length||settings.homepageHeadline.includes(",")?",":""}</span><span className="hero-heading-main">{headlineMain}</span></h1>
-        <p className="hero-copy">{settings.heroDescription}</p>
+        <h1><span className="hero-heading-main">Northeast Kansas Real Estate</span></h1>
+        <p className="hero-copy">Serving Topeka, Manhattan and surrounding communities.</p>
         <HomeLeadButtons />
         <HomeSearch />
       </div>
