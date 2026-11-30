@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'St. Mary’s Real Estate | Northeast Kansas',
-    description: 'Local real estate agents serving St. Marys, Wamego, Topeka, Manhattan and surrounding Northeast Kansas communities.'
+    description: 'Find homes, land and acreage in St. Marys, Wamego, Topeka and Manhattan, Kansas. Connect with St. Mary’s Real Estate for local guidance.'
   }
 };
 
