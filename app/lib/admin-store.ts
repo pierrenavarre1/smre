@@ -18,10 +18,10 @@ const PATH='admin/site-data.json';
 
 const seed:AdminData={
  settings:{
-  phone:'(785) 465-2543',address:'512 W Bertrand Ave, St Marys, KS 66536',email:'admin@smre.info',homepageHeadline:'REAL ESTATE, Close to Home.',
+  phone:'(785) 465-2543',address:'512 W Bertrand Ave, St Marys, KS 66536',email:'admin@smre.info',homepageHeadline:'Northeast Kansas Real Estate',
   officeHours:'By appointment',facebook:'',instagram:'',youtube:'',googleBusiness:'',
   defaultTitle:'St. Mary’s Real Estate | SMRE',defaultDescription:'St. Mary’s Real Estate serves St. Marys, Wamego, and the surrounding Topeka–Manhattan market.',ogImage:'',leadNotificationEmail:'admin@smre.info',
-  heroEyebrow:'LOCAL REAL ESTATE',heroDescription:'Local knowledge, straightforward advice, and real estate experience across Northeast Kansas.',
+  heroEyebrow:'LOCAL REAL ESTATE',heroDescription:'Serving Topeka, Manhattan and surrounding communities.',
   localHeading:'LOCAL KNOWLEDGE. PERSONAL SERVICE.',localDescription:'Our local agents work with buyers and sellers throughout Northeast Kansas, bringing practical market knowledge, straightforward advice, and a personal approach to every transaction. Get to know our team, how we work, and the communities we serve.',
   localImage:'/images/ChatGPT Image Sep 30, 2026, 02_28_25 PM.png',featuredCount:6
  },
