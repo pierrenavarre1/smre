@@ -5,8 +5,6 @@ const countySources:GuideSource[]=[
   {label:'Pottawatomie County Unified Development Regulations - current articles',url:'https://www.pottcounty.org/537/Regulations'},
   {label:'Pottawatomie County Article 4 - Subdivision Regulations',url:'https://www.pottcounty.org/DocumentCenter/View/358/Article-4-PDF'},
   {label:'Pottawatomie County Article 5 - Agricultural Zoning Districts',url:'https://www.pottcounty.org/DocumentCenter/View/7539/Article-5-PDF'},
-  {label:'Resolution 2024-27',url:'https://www.pottcounty.org/ArchiveCenter/ViewFile/Item/1372'},
-  {label:'Pottawatomie County Regulations',url:'https://www.pottcounty.org/537/Regulations'},
   {label:'Pottawatomie County Planning & Zoning',url:'https://www.pottcounty.org/161/Planning-Zoning-Office'},
 ];
 
