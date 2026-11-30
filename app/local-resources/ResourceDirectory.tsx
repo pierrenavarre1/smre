@@ -7,12 +7,15 @@ type ResourceGroup = { id: string; title: string; intro: string; links: Resource
 export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: ResourceGroup[] }) {
   return (
     <>
+      <nav className="area-shortcuts" aria-label="Jump to resource categories">
+        {areas.map(area => <a className="area-shortcut" href={`#${area.id}`} key={area.id}>{area.name}<small>{area.desc}</small></a>)}
+      </nav>
       <nav className="mobile-resource-categories" aria-label="Browse resource categories">
         {areas.map(area => <a className="mobile-resource-category" href={`#${area.id}`} key={area.id}><span>{area.name}</span><small>{area.desc}</small></a>)}
       </nav>
       <div className="desktop-resource-sections">
         {groups.map(group => (
-          <section className="resource-section" id={group.id} key={group.id}>
+          <section className="resource-section" id={`desktop-${group.id}`} key={group.id}>
             <div className="resource-section-heading"><h2>{group.title}</h2><p>{group.intro}</p></div>
             <div className="resource-list">
               {group.links.map(([label,url,description,area]) => <a className="resource-row" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="resource-row-main"><strong>{label}<span aria-hidden="true"> ↗</span></strong><small>{description}</small></span><span className="resource-row-area">{area}</span></a>)}
