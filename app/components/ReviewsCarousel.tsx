@@ -81,7 +81,7 @@ export function ReviewsCarousel(){
   return <section ref={ref} className="reviews-section section container" aria-label="Google client reviews">
     <style>{`.reviews-section .reviews-rating > span,.reviews-section .stars{color:#D4A017}`}</style>
     <div className="reviews-head">
-      <div><h2>What clients have said.</h2></div>
+      <div><h2>Here's what our clients say about us.</h2></div>
       <div className="reviews-rating"><strong>{rating ? rating.toFixed(1) : '—'}</strong><span>★ ★ ★ ★ ★</span><small>{data.userRatingCount ? `${data.userRatingCount} Google reviews` : 'Google reviews'}</small></div>
     </div>
     {review ? <>
