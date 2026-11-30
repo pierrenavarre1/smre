@@ -19,7 +19,7 @@ export default async function OpenGraphImage() {
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', width: '100%', marginTop: '-16px' }}>
           <img src={logoSrc} width="2000" height="314" style={{ objectFit: 'contain' }} />
           <div style={{ width: '224px', height: '8px', background: '#c5d2e8', marginTop: '70px', marginBottom: '50px', display: 'flex' }} />
-          <div style={{ fontFamily: 'Arial, sans-serif', fontSize: '54px', letterSpacing: '6px', color: '#e7edf7', display: 'flex' }}>HOMES  ·  LAND  ·  ACREAGE</div>
+          <div style={{ fontFamily: 'Arial, sans-serif', fontSize: '54px', letterSpacing: '6px', color: '#e7edf7', display: 'flex' }}>HOMES  ·  LAND  ·  COMMERCIAL</div>
         </div>
         <div style={{ position: 'absolute', bottom: '110px', left: '0', right: '0', display: 'flex', justifyContent: 'center', fontFamily: 'Arial, sans-serif', fontSize: '42px', letterSpacing: '3px', color: '#c5d2e8' }}>
           ST. MARYS  ·  WAMEGO  ·  TOPEKA  ·  MANHATTAN, KANSAS
