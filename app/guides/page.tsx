@@ -24,7 +24,7 @@ export default async function Guides(){
   const other=published.filter(g=>!used.has(g.slug));
   if(other.length)sections.push({title:'More Guides',category:'OTHER',items:other} as any);
 
-  return <main className="section container guides-page">
+  return <section className="section container guides-page">
     <section className="guides-hero">
       <div className="guides-hero-copy">
         <h1>Real Estate Guides</h1>
@@ -42,5 +42,5 @@ export default async function Guides(){
         </Link>)}</div>
       </section>)}
     </div>
-  </main>;
+  </section>;
 }
