@@ -1193,10 +1193,10 @@
 @media(max-width:560px){
   .footer{padding-top:38px;padding-bottom:20px}
   .footer-grid{gap:28px}
-  .footer-brand-block{display:grid!important;grid-template-columns:minmax(0,145px) minmax(0,1fr);align-items:center;column-gap:18px;row-gap:0}
-  .footer-logo{width:100%;max-width:145px;margin:0;flex:none}
-  .footer .logo-image{width:100%;max-width:145px;height:auto}
-  .footer-brand-block p{max-width:none;margin:0;font-size:12px;line-height:1.65}
+  .footer-brand-block{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px!important}
+  .footer-logo{width:min(230px,100%);max-width:230px;margin:0;flex:none}
+  .footer .logo-image{width:100%;max-width:230px;height:auto}
+  .footer-brand-block p{max-width:300px;margin:0;font-size:12px;line-height:1.65}
   .footer-links{gap:7px!important}
   .footer-grid strong{margin-bottom:3px}
   .footer-bottom{margin-top:28px;padding-top:14px;flex-direction:column;gap:7px}
