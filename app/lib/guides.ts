@@ -8,49 +8,6 @@ const countySources:GuideSource[]=[
   {label:'Resolution 2024-27',url:'https://www.pottcounty.org/ArchiveCenter/ViewFile/Item/1372'},
   {label:'Pottawatomie County Regulations',url:'https://www.pottcounty.org/537/Regulations'},
   {label:'Pottawatomie County Planning & Zoning',url:'https://www.pottcounty.org/161/Planning-Zoning-Office'},
-{
- slug:'building-on-acreage-northeast-kansas',
- contentVersion:2,
- title:'Building on Acreage in Northeast Kansas',
- category:'LAND & ACREAGE',
- description:'A practical look at zoning, dwelling limits, roads, water, septic and site planning before building on rural land in Northeast Kansas.',
- updated:'Reviewed November 2026',
- intro:'Building on acreage involves more than choosing a house plan and finding a parcel with enough land. Zoning, the number of existing dwellings, water, wastewater, access, floodplain, setbacks and private restrictions can all affect what is possible. The details vary by county and zoning district, so this guide uses Pottawatomie County as a local example and encourages buyers to verify every property before purchase.',
- sections:[
-  {heading:'Start with the zoning district and the intended use',body:'Confirm the parcel’s zoning and describe exactly what you want to build: a primary residence, an additional family dwelling, a caretaker dwelling, a shop, or a future split into separate lots. Different uses can have different rules. Do not assume that an agricultural zoning label means every type or number of residence is automatically permitted.'},
-  {heading:'Understand the two-dwelling rule in A1',body:'Pottawatomie County Article 5, Section 5.1.5(c), states that two non-farm dwellings are permitted for each quarter-quarter section in the A1 Agricultural District. A quarter-quarter is one of the four 40-acre quarters of a section, as defined in the regulation. This is a dwelling-count rule tied to the original land division, not simply the acreage of the current parcel. Existing houses elsewhere in that original quarter-quarter can affect the count.'},
-  {heading:'A third dwelling is not automatically allowed',body:'The County’s Article 4 subdivision provisions address residential development involving more than two houses in a quarter-quarter section. They include platting and road requirements and a narrow exception for a third dwelling on an original quarter-quarter section that was zoned residential before January 1, 2012. Do not assume that a third house is permitted just because a plat can be prepared, or that the exception applies to ordinary A1 agricultural land. The County must determine how the zoning and subdivision provisions apply to the particular parcel.'},
-  {heading:'Road requirements can change the economics',body:'Article 4 includes a requirement that a third dwelling subject to the rule be located on a continuously paved County road paved to all entrances of the subdivision. Subdivision development can also involve internal road standards, drainage studies, easements and financial assurances. A gravel road or an existing driveway should not be assumed to meet the County’s standard. Ask Planning and Zoning and the County Engineer before purchasing land for a multi-home plan.'},
-  {heading:'Water and septic affect the homesite',body:'In A1, the regulations generally call for a minimum tract size of 3 acres when rural water is available or 5 acres when an individual well will serve the tract. The final tract-size determination depends on water availability and sanitary disposal needs as determined by the County Sanitarian. A soil profile examination, water feasibility and site layout should be considered early, not after a house location has been selected.'},
-  {heading:'Check the site before choosing the building location',body:'Review floodplain, drainage, topography, stream and pond setbacks, easements, utility locations, driveway access, road entrances and private covenants. A parcel may contain a limited number of practical building areas even when it has substantial acreage. Have the proposed homesite reviewed rather than relying only on the parcel boundary or an online map.'},
-  {heading:'Who should you contact?',body:'For Pottawatomie County property, start with the Planning and Zoning Office and the County Sanitarian. Provide the parcel number, legal description, zoning, existing dwelling locations and a clear description of the proposed project. An agent at St. Mary’s Real Estate can help you identify the property-specific questions and coordinate the next steps, but the County makes the official zoning and development determinations.'}
- ],
- sources:countySources
-},
-{
- slug:'home-selling-process-step-by-step',
- contentVersion:2,
- title:'Understanding the Home-Selling Process',
- category:'LOCAL SELLING',
- description:'A step-by-step explanation of preparing, listing, negotiating and closing on a home in Northeast Kansas.',
- updated:'Reviewed November 2026',
- intro:'Selling a home involves a series of decisions and deadlines. Knowing what happens before the listing, while the home is on the market and after an offer is accepted can make the process easier to manage.',
- sections:[
-  {heading:'1. Review the property and decide on a plan',body:'Start with a conversation about your goals, timing and the property itself. Review recent comparable sales and current competition, identify items that may need attention, and discuss a realistic pricing range. A good plan should reflect the condition and location of the home, not just a broad online estimate.'},
-  {heading:'2. Prepare the home and listing information',body:'Complete agreed-upon cleaning, repairs and presentation work. Gather information about improvements, mechanical systems, utilities, property features, fixtures and any known issues. The listing should accurately describe the property and include clear photographs and useful details.'},
-  {heading:'3. Set the asking price and go to market',body:'The asking price should be supported by comparable sales and current competition. Once the listing is ready, it is entered into the applicable MLS and marketed to prospective buyers. Your agent should explain how showings are arranged, how feedback is handled and how updates will be communicated.'},
-  {heading:'4. Review offers carefully',body:'Compare more than the purchase price. Review financing type, earnest money, inspection terms, appraisal provisions, closing date, requested concessions, included items and any other contingencies. A higher offer may not be the strongest offer if it carries greater uncertainty or costs.'},
-  {heading:'5. Work through the contract deadlines',body:'After acceptance, the buyer may have inspection, financing, appraisal, title and other deadlines. The parties may negotiate repairs or concessions, depending on the contract. Keep track of dates and respond promptly. If a buyer requests repairs, consider the nature of the issue, the contract language, cost and effect on closing rather than agreeing automatically.'},
-  {heading:'6. Prepare for closing',body:'The title company coordinates title work, payoff information, closing documents and settlement figures. Review the estimated seller proceeds, confirm agreed repairs or concessions, arrange utilities and move-out plans, and follow the contract requirements for possession and delivery of the property.'},
-  {heading:'7. Sign, close and transfer possession',body:'At closing, the documents are signed, funds are disbursed when all requirements are met, and the transaction is completed. Possession is governed by the contract, not simply by the time documents are signed. Make sure keys, garage remotes, access codes and any agreed items are handled as specified.'},
-  {heading:'Keep communication open',body:'Every transaction is different. Inspection findings, appraisal results, title issues, lender requirements and timing can affect the schedule. Your agent should explain what is happening, what decisions are needed and which deadlines matter. For questions about a particular contract, rely on the written agreement and qualified legal or tax advice when needed.'}
- ],
- sources:[
-  {label:'Kansas Real Estate Commission - consumer information',url:'https://www.krec.ks.gov/'},
-  {label:'Consumer Financial Protection Bureau - closing on a home',url:'https://www.consumerfinance.gov/owning-a-home/close/'}
- ]
-},
-
 ];
 
 const homebuyingSources:GuideSource[]=[
@@ -265,7 +222,50 @@ export const guides:Guide[]=[
   {heading:'Plan the entire site',body:'Before buying, sketch the likely home, driveway, septic area, outbuildings and other improvements. A parcel that looks large from the road may have fewer practical building options than expected.'}
  ],
  sources:countySources
-}
+},
+{
+ slug:'building-on-acreage-northeast-kansas',
+ contentVersion:2,
+ title:'Building on Acreage in Northeast Kansas',
+ category:'LAND & ACREAGE',
+ description:'A practical look at zoning, dwelling limits, roads, water, septic and site planning before building on rural land in Northeast Kansas.',
+ updated:'Reviewed November 2026',
+ intro:'Building on acreage involves more than choosing a house plan and finding a parcel with enough land. Zoning, the number of existing dwellings, water, wastewater, access, floodplain, setbacks and private restrictions can all affect what is possible. The details vary by county and zoning district, so this guide uses Pottawatomie County as a local example and encourages buyers to verify every property before purchase.',
+ sections:[
+  {heading:'Start with the zoning district and the intended use',body:'Confirm the parcel’s zoning and describe exactly what you want to build: a primary residence, an additional family dwelling, a caretaker dwelling, a shop, or a future split into separate lots. Different uses can have different rules. Do not assume that an agricultural zoning label means every type or number of residence is automatically permitted.'},
+  {heading:'Understand the two-dwelling rule in A1',body:'Pottawatomie County Article 5, Section 5.1.5(c), states that two non-farm dwellings are permitted for each quarter-quarter section in the A1 Agricultural District. A quarter-quarter is one of the four 40-acre quarters of a section, as defined in the regulation. This is a dwelling-count rule tied to the original land division, not simply the acreage of the current parcel. Existing houses elsewhere in that original quarter-quarter can affect the count.'},
+  {heading:'A third dwelling is not automatically allowed',body:'The County’s Article 4 subdivision provisions address residential development involving more than two houses in a quarter-quarter section. They include platting and road requirements and a narrow exception for a third dwelling on an original quarter-quarter section that was zoned residential before January 1, 2012. Do not assume that a third house is permitted just because a plat can be prepared, or that the exception applies to ordinary A1 agricultural land. The County must determine how the zoning and subdivision provisions apply to the particular parcel.'},
+  {heading:'Road requirements can change the economics',body:'Article 4 includes a requirement that a third dwelling subject to the rule be located on a continuously paved County road paved to all entrances of the subdivision. Subdivision development can also involve internal road standards, drainage studies, easements and financial assurances. A gravel road or an existing driveway should not be assumed to meet the County’s standard. Ask Planning and Zoning and the County Engineer before purchasing land for a multi-home plan.'},
+  {heading:'Water and septic affect the homesite',body:'In A1, the regulations generally call for a minimum tract size of 3 acres when rural water is available or 5 acres when an individual well will serve the tract. The final tract-size determination depends on water availability and sanitary disposal needs as determined by the County Sanitarian. A soil profile examination, water feasibility and site layout should be considered early, not after a house location has been selected.'},
+  {heading:'Check the site before choosing the building location',body:'Review floodplain, drainage, topography, stream and pond setbacks, easements, utility locations, driveway access, road entrances and private covenants. A parcel may contain a limited number of practical building areas even when it has substantial acreage. Have the proposed homesite reviewed rather than relying only on the parcel boundary or an online map.'},
+  {heading:'Who should you contact?',body:'For Pottawatomie County property, start with the Planning and Zoning Office and the County Sanitarian. Provide the parcel number, legal description, zoning, existing dwelling locations and a clear description of the proposed project. An agent at St. Mary’s Real Estate can help you identify the property-specific questions and coordinate the next steps, but the County makes the official zoning and development determinations.'}
+ ],
+ sources:countySources
+},
+{
+ slug:'home-selling-process-step-by-step',
+ contentVersion:2,
+ title:'Understanding the Home-Selling Process',
+ category:'LOCAL SELLING',
+ description:'A step-by-step explanation of preparing, listing, negotiating and closing on a home in Northeast Kansas.',
+ updated:'Reviewed November 2026',
+ intro:'Selling a home involves a series of decisions and deadlines. Knowing what happens before the listing, while the home is on the market and after an offer is accepted can make the process easier to manage.',
+ sections:[
+  {heading:'1. Review the property and decide on a plan',body:'Start with a conversation about your goals, timing and the property itself. Review recent comparable sales and current competition, identify items that may need attention, and discuss a realistic pricing range. A good plan should reflect the condition and location of the home, not just a broad online estimate.'},
+  {heading:'2. Prepare the home and listing information',body:'Complete agreed-upon cleaning, repairs and presentation work. Gather information about improvements, mechanical systems, utilities, property features, fixtures and any known issues. The listing should accurately describe the property and include clear photographs and useful details.'},
+  {heading:'3. Set the asking price and go to market',body:'The asking price should be supported by comparable sales and current competition. Once the listing is ready, it is entered into the applicable MLS and marketed to prospective buyers. Your agent should explain how showings are arranged, how feedback is handled and how updates will be communicated.'},
+  {heading:'4. Review offers carefully',body:'Compare more than the purchase price. Review financing type, earnest money, inspection terms, appraisal provisions, closing date, requested concessions, included items and any other contingencies. A higher offer may not be the strongest offer if it carries greater uncertainty or costs.'},
+  {heading:'5. Work through the contract deadlines',body:'After acceptance, the buyer may have inspection, financing, appraisal, title and other deadlines. The parties may negotiate repairs or concessions, depending on the contract. Keep track of dates and respond promptly. If a buyer requests repairs, consider the nature of the issue, the contract language, cost and effect on closing rather than agreeing automatically.'},
+  {heading:'6. Prepare for closing',body:'The title company coordinates title work, payoff information, closing documents and settlement figures. Review the estimated seller proceeds, confirm agreed repairs or concessions, arrange utilities and move-out plans, and follow the contract requirements for possession and delivery of the property.'},
+  {heading:'7. Sign, close and transfer possession',body:'At closing, the documents are signed, funds are disbursed when all requirements are met, and the transaction is completed. Possession is governed by the contract, not simply by the time documents are signed. Make sure keys, garage remotes, access codes and any agreed items are handled as specified.'},
+  {heading:'Keep communication open',body:'Every transaction is different. Inspection findings, appraisal results, title issues, lender requirements and timing can affect the schedule. Your agent should explain what is happening, what decisions are needed and which deadlines matter. For questions about a particular contract, rely on the written agreement and qualified legal or tax advice when needed.'}
+ ],
+ sources:[
+  {label:'Kansas Real Estate Commission - consumer information',url:'https://www.krec.ks.gov/'},
+  {label:'Consumer Financial Protection Bureau - closing on a home',url:'https://www.consumerfinance.gov/owning-a-home/close/'}
+ ]
+},
+
 ];
 
 export function getGuide(slug:string){return guides.find(g=>g.slug===slug);}
