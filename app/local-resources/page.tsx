@@ -35,7 +35,7 @@ export default function LocalResourcesPage(){return <div className="local-resour
   .mobile-resource-intro{font-size:12px;line-height:1.6;color:#68717b;margin:0 0 13px}
   .mobile-resource-list{border-top:1px solid #e5e2da;margin-bottom:14px}
   .mobile-resource-item{border-bottom:1px solid #e5e2da}
-  .mobile-resource-item>summary{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 10px;list-style:none;cursor:pointer;background:#faf9f6}
+  .mobile-resource-item>summary{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:13px 10px;list-style:none;cursor:pointer;background:#faf9f6}
   .mobile-resource-item>summary:after{content:'+';position:absolute;right:34px;color:#8b7654;font-size:18px}
   .mobile-resource-item[open]>summary:after{content:'−'}
   .mobile-resource-item>summary span{font-size:13px;font-weight:700;color:var(--navy);padding-right:22px}
