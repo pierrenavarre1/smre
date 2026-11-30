@@ -92,7 +92,7 @@ export default async function CommunityPage({params}:{params:Promise<{slug:strin
     <div className="community-attractions">{community.attractions.map(item=><a key={item.label} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</div>
     <h3 className="eyebrow" style={{marginTop:30}}>Useful local links</h3>
     <div className="community-resource-links">{community.resources.map(item=><a key={item.href} href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</div>
-    <p className="community-footer-links">Find more government offices, schools, property information and local services on the <Link href="/local-resources">Northeast Kansas Local Resources page</Link>.</p>
+    <p className="community-footer-links">Find more government offices, schools, property information and local services on the <Link href="/local-resources">Local Resources</Link>.</p>
    </section>
    
    <div className="community-next">
