@@ -1,10 +1,56 @@
 export type GuideSource={label:string;url:string};
-export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean};
+export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean;contentVersion?:number};
 
 const countySources:GuideSource[]=[
-  {label:'Pottawatomie County Unified Development Regulations',url:'https://www.pottcounty.org/DocumentCenter/View/10064/Updated-Complete-UDR-2023-Digital'},
+  {label:'Pottawatomie County Unified Development Regulations - current articles',url:'https://www.pottcounty.org/537/Regulations'},
+  {label:'Pottawatomie County Article 4 - Subdivision Regulations',url:'https://www.pottcounty.org/DocumentCenter/View/358/Article-4-PDF'},
+  {label:'Pottawatomie County Article 5 - Agricultural Zoning Districts',url:'https://www.pottcounty.org/DocumentCenter/View/7539/Article-5-PDF'},
+  {label:'Resolution 2024-27',url:'https://www.pottcounty.org/ArchiveCenter/ViewFile/Item/1372'},
   {label:'Pottawatomie County Regulations',url:'https://www.pottcounty.org/537/Regulations'},
-  {label:'Pottawatomie County Planning & Zoning',url:'https://www.pottcounty.org/161/Planning-Zoning-Office'}
+  {label:'Pottawatomie County Planning & Zoning',url:'https://www.pottcounty.org/161/Planning-Zoning-Office'},
+{
+ slug:'building-on-acreage-northeast-kansas',
+ contentVersion:2,
+ title:'Building on Acreage in Northeast Kansas',
+ category:'LAND & ACREAGE',
+ description:'A practical look at zoning, dwelling limits, roads, water, septic and site planning before building on rural land in Northeast Kansas.',
+ updated:'Reviewed November 2026',
+ intro:'Building on acreage involves more than choosing a house plan and finding a parcel with enough land. Zoning, the number of existing dwellings, water, wastewater, access, floodplain, setbacks and private restrictions can all affect what is possible. The details vary by county and zoning district, so this guide uses Pottawatomie County as a local example and encourages buyers to verify every property before purchase.',
+ sections:[
+  {heading:'Start with the zoning district and the intended use',body:'Confirm the parcel’s zoning and describe exactly what you want to build: a primary residence, an additional family dwelling, a caretaker dwelling, a shop, or a future split into separate lots. Different uses can have different rules. Do not assume that an agricultural zoning label means every type or number of residence is automatically permitted.'},
+  {heading:'Understand the two-dwelling rule in A1',body:'Pottawatomie County Article 5, Section 5.1.5(c), states that two non-farm dwellings are permitted for each quarter-quarter section in the A1 Agricultural District. A quarter-quarter is one of the four 40-acre quarters of a section, as defined in the regulation. This is a dwelling-count rule tied to the original land division, not simply the acreage of the current parcel. Existing houses elsewhere in that original quarter-quarter can affect the count.'},
+  {heading:'A third dwelling is not automatically allowed',body:'The County’s Article 4 subdivision provisions address residential development involving more than two houses in a quarter-quarter section. They include platting and road requirements and a narrow exception for a third dwelling on an original quarter-quarter section that was zoned residential before January 1, 2012. Do not assume that a third house is permitted just because a plat can be prepared, or that the exception applies to ordinary A1 agricultural land. The County must determine how the zoning and subdivision provisions apply to the particular parcel.'},
+  {heading:'Road requirements can change the economics',body:'Article 4 includes a requirement that a third dwelling subject to the rule be located on a continuously paved County road paved to all entrances of the subdivision. Subdivision development can also involve internal road standards, drainage studies, easements and financial assurances. A gravel road or an existing driveway should not be assumed to meet the County’s standard. Ask Planning and Zoning and the County Engineer before purchasing land for a multi-home plan.'},
+  {heading:'Water and septic affect the homesite',body:'In A1, the regulations generally call for a minimum tract size of 3 acres when rural water is available or 5 acres when an individual well will serve the tract. The final tract-size determination depends on water availability and sanitary disposal needs as determined by the County Sanitarian. A soil profile examination, water feasibility and site layout should be considered early, not after a house location has been selected.'},
+  {heading:'Check the site before choosing the building location',body:'Review floodplain, drainage, topography, stream and pond setbacks, easements, utility locations, driveway access, road entrances and private covenants. A parcel may contain a limited number of practical building areas even when it has substantial acreage. Have the proposed homesite reviewed rather than relying only on the parcel boundary or an online map.'},
+  {heading:'Who should you contact?',body:'For Pottawatomie County property, start with the Planning and Zoning Office and the County Sanitarian. Provide the parcel number, legal description, zoning, existing dwelling locations and a clear description of the proposed project. An agent at St. Mary’s Real Estate can help you identify the property-specific questions and coordinate the next steps, but the County makes the official zoning and development determinations.'}
+ ],
+ sources:countySources
+},
+{
+ slug:'home-selling-process-step-by-step',
+ contentVersion:2,
+ title:'Understanding the Home-Selling Process',
+ category:'LOCAL SELLING',
+ description:'A step-by-step explanation of preparing, listing, negotiating and closing on a home in Northeast Kansas.',
+ updated:'Reviewed November 2026',
+ intro:'Selling a home involves a series of decisions and deadlines. Knowing what happens before the listing, while the home is on the market and after an offer is accepted can make the process easier to manage.',
+ sections:[
+  {heading:'1. Review the property and decide on a plan',body:'Start with a conversation about your goals, timing and the property itself. Review recent comparable sales and current competition, identify items that may need attention, and discuss a realistic pricing range. A good plan should reflect the condition and location of the home, not just a broad online estimate.'},
+  {heading:'2. Prepare the home and listing information',body:'Complete agreed-upon cleaning, repairs and presentation work. Gather information about improvements, mechanical systems, utilities, property features, fixtures and any known issues. The listing should accurately describe the property and include clear photographs and useful details.'},
+  {heading:'3. Set the asking price and go to market',body:'The asking price should be supported by comparable sales and current competition. Once the listing is ready, it is entered into the applicable MLS and marketed to prospective buyers. Your agent should explain how showings are arranged, how feedback is handled and how updates will be communicated.'},
+  {heading:'4. Review offers carefully',body:'Compare more than the purchase price. Review financing type, earnest money, inspection terms, appraisal provisions, closing date, requested concessions, included items and any other contingencies. A higher offer may not be the strongest offer if it carries greater uncertainty or costs.'},
+  {heading:'5. Work through the contract deadlines',body:'After acceptance, the buyer may have inspection, financing, appraisal, title and other deadlines. The parties may negotiate repairs or concessions, depending on the contract. Keep track of dates and respond promptly. If a buyer requests repairs, consider the nature of the issue, the contract language, cost and effect on closing rather than agreeing automatically.'},
+  {heading:'6. Prepare for closing',body:'The title company coordinates title work, payoff information, closing documents and settlement figures. Review the estimated seller proceeds, confirm agreed repairs or concessions, arrange utilities and move-out plans, and follow the contract requirements for possession and delivery of the property.'},
+  {heading:'7. Sign, close and transfer possession',body:'At closing, the documents are signed, funds are disbursed when all requirements are met, and the transaction is completed. Possession is governed by the contract, not simply by the time documents are signed. Make sure keys, garage remotes, access codes and any agreed items are handled as specified.'},
+  {heading:'Keep communication open',body:'Every transaction is different. Inspection findings, appraisal results, title issues, lender requirements and timing can affect the schedule. Your agent should explain what is happening, what decisions are needed and which deadlines matter. For questions about a particular contract, rely on the written agreement and qualified legal or tax advice when needed.'}
+ ],
+ sources:[
+  {label:'Kansas Real Estate Commission - consumer information',url:'https://www.krec.ks.gov/'},
+  {label:'Consumer Financial Protection Bureau - closing on a home',url:'https://www.consumerfinance.gov/owning-a-home/close/'}
+ ]
+},
+
 ];
 
 const homebuyingSources:GuideSource[]=[
@@ -33,6 +79,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-land-pottawatomie-county',
+ contentVersion:2,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'A practical due-diligence checklist for buying acreage, a homesite or development land in Pottawatomie County.',
@@ -40,9 +87,9 @@ export const guides:Guide[]=[
  intro:'Buying land is different from buying a finished home. In Pottawatomie County, zoning, water, sanitation, road access, floodplain status and subdivision rules can all affect whether a parcel is usable for your plans.',
  sections:[
   {heading:'Start with the end use',body:'Decide what you want the property to do before you decide what it is worth. Building a home, adding a shop, keeping livestock, splitting the property, hunting or holding land for future development can create very different requirements.'},
-  {heading:'Verify the zoning and dwelling rules',body:'Do not rely on an MLS description such as “buildable acreage.” Confirm the current zoning district, permitted uses, minimum tract requirements and whether the property is affected by subdivision rules. In A1, the County generally allows two non-farm dwellings per quarter-quarter section, while additional residential development can trigger subdivision requirements and current County review.'},
-  {heading:'Verify water and wastewater',body:'For A1 property, the County generally uses 3 acres with rural water and private septic or 5 acres with an individual well and private septic as the starting point for residential tract size. That does not guarantee a building permit. Confirm actual water availability and whether the proposed homesite can support an approved wastewater system.'},
-  {heading:'Verify road access',body:'Legal access is not necessarily construction-ready access. Check road frontage, recorded easements, driveway location, county-road entrance requirements, road standards and emergency access. If the property is being created through a split or subdivision, access requirements can become more significant.'},
+  {heading:'Check zoning and the dwelling count',body:'Do not rely on an MLS description such as “buildable acreage.” Confirm the zoning district, permitted uses, and how many dwellings already exist within the original quarter-quarter section. In the A1 Agricultural District, the current regulations permit two non-farm dwellings per quarter-quarter section. The County’s subdivision regulations address residential development beyond two houses, including platting and road provisions. A third dwelling is not automatically approved simply because a parcel is large enough. The County must determine whether the proposed use is permitted and which exceptions, if any, apply.'},
+  {heading:'Verify water and wastewater',body:'For A1 property, the regulations generally call for at least 3 acres where rural water service is available or 5 acres where an individual well will serve the tract. The final tract-size determination depends on water availability and sanitary disposal needs as determined by the County Sanitarian. These are starting points, not a guarantee that a proposed homesite will be approved. Confirm the actual water source and obtain the County’s determination on wastewater feasibility before closing.'},
+  {heading:'Verify road access and road standards',body:'Legal access is not necessarily construction-ready access. Check road frontage, recorded easements, driveway location, county-road entrance requirements, road standards and emergency access. Article 4 addresses the third dwelling and subdivision road requirements, including a continuously paved County road to subdivision entrances. Do not assume that an existing gravel drive or a nearby paved road satisfies the County’s requirements. Ask Planning and Zoning and the County Engineer about the specific parcel and proposed access.'},
   {heading:'Check the land itself',body:'Walk the property and look at topography, drainage, floodplain, timber, ponds, utility corridors, old structures, fence condition and likely building areas. A 20-acre tract can have less practical usable ground than a smaller, better-shaped parcel.'},
   {heading:'Price the work, not just the dirt',body:'Compare the purchase price plus driveway, utility extensions, water connection, septic work, fencing, clearing, grading and outbuilding costs. Two parcels with the same price per acre can have very different total costs to make them useful.'}
  ],
@@ -50,36 +97,39 @@ export const guides:Guide[]=[
 },
 {
  slug:'rural-water-vs-private-well',
+ contentVersion:2,
  title:'Rural Water vs. Private Well in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'What buyers should investigate when rural property has rural water or a private well.',
  updated:'Reviewed October 2026',
  intro:'Water is one of the first things to investigate when buying rural property. The choice between a rural-water connection and a private well affects construction, maintenance, water quality and long-term costs.',
  sections:[
-  {heading:'Rural water',body:'Rural water can eliminate private-well equipment and maintenance, but the buyer still needs to verify that service is actually available to the parcel. Ask the district about the benefit unit or connection requirement, meter, tap and construction costs, and who is responsible for bringing service to the homesite.'},
+  {heading:'Rural water service',body:'A rural-water line near a property does not mean the property already has a connection or that service can be extended at a predictable cost. Confirm that the parcel is inside the district’s service area and ask the district to explain its benefit-unit requirement, feasibility review, meter, tap, line extension and connection process. For Rural Water District No. 4 in Pottawatomie County, the figures provided to SMRE are approximately $4,000 for a benefit unit and approximately $150 for a feasibility study. Treat these as approximate planning figures, not guaranteed current charges. Confirm the actual amount, payment timing and connection requirements directly with the district before relying on them.'},
   {heading:'Private wells',body:'For an existing well, investigate age, depth, production, pump equipment, pressure system and water-quality history. For vacant land, do not assume a well can be drilled simply because neighboring properties have wells. The proposed homesite still has to satisfy the County’s zoning and sanitary requirements.'},
-  {heading:'Water availability can affect acreage requirements',body:'Pottawatomie County’s A1 rules generally use 3 acres where rural water is available and 5 acres where an individual well is used, subject to the County’s water and sanitary determinations. That makes water availability part of the land-use analysis, not just a utility question.'},
+  {heading:'Acreage requirements and water availability',body:'Pottawatomie County’s A1 regulations generally call for a minimum tract size of 3 acres if rural water service is available or 5 acres if the tract will use an individual well. The final determination is based on water availability and sanitary disposal needs as determined by the County Sanitarian. A tract meeting one of these acreage figures is not automatically approved for a home; zoning, wastewater feasibility, access, setbacks and floodplain conditions still matter.'},
   {heading:'Ask for the numbers before closing',body:'A water line visible from the road is not the same thing as a paid connection to the property. Get written or direct confirmation of service availability and estimated connection costs before relying on it in your purchase decision.'}
  ],
  sources:countySources
 },
 {
  slug:'septic-systems-rural-kansas',
+ contentVersion:2,
  title:'What to Know About Septic Systems in Rural Kansas',
  category:'LAND & ACREAGE',
  description:'The septic, soil and site questions to ask before buying rural property in Northeast Kansas.',
  updated:'Reviewed October 2026',
  intro:'A rural property without public sewer needs an approved wastewater solution. The important question is not simply whether a property has septic, but whether the existing or proposed system is appropriate for the site and intended use.',
  sections:[
-  {heading:'Existing systems',body:'For an existing home, locate the tank and lateral field if possible and ask about installation, pumping and repairs. A septic inspection can identify conditions that a normal home inspection may not evaluate in detail.'},
-  {heading:'Vacant land',body:'For vacant land, establish septic feasibility before treating the parcel as a buildable homesite. Pottawatomie County uses soil/profile and sanitary review processes, and subdivision review can require soils, drainage and sanitary information. The exact process depends on the property and proposed use.'},
-  {heading:'Do not confuse a soil test with approval',body:'A favorable soil or profile result is useful, but it is not the same as receiving every approval needed to build. Water source, setbacks, site layout, road access and zoning still matter.'},
+  {heading:'Existing septic systems',body:'For an existing home, ask where the tank and lateral field are located, when the tank was last pumped, whether there are service or repair records, and whether the owner has noticed slow drains, odors, wet areas or backups. Pottawatomie County’s facility inspection policy says an inspection for a sale or refinance requires an application and generally requires the septic tank to be pumped and inspected, with a report submitted to Environmental Health. If the tank was pumped within the prior year and proof is available, the pumping requirement may be waived. A standard home inspection is not a substitute for a septic evaluation.'},
+  {heading:'Vacant land and soil profile examinations',body:'For vacant land, establish wastewater feasibility before treating the parcel as a buildable homesite. The local process described to SMRE uses a soil profile examination rather than a traditional percolation test. The test holes need to be excavated with a mini excavator or backhoe; an auger is not used for this examination. The County Sanitarian evaluates the soil and site conditions and determines what may be suitable. The exact requirements depend on the parcel, proposed homesite and intended wastewater system.'},
+  {heading:'Who handles the County review?',body:'Pottawatomie County lists Scott Schwinn as County Sanitarian. Buyers can contact the County Environmental Health office directly, or ask an agent at St. Mary’s Real Estate to help coordinate scheduling a soil test. A favorable soil profile is only one part of the review. Water source, setbacks, proposed system design, site layout, road access and zoning still matter.'},
   {heading:'Make the due-diligence period useful',body:'If septic feasibility is a major reason for buying the property, use the contract period to complete the actual investigation. Waiting until after closing turns a land-use question into an expensive problem.'}
  ],
  sources:countySources
 },
 {
  slug:'buying-acreage-near-st-marys',
+ contentVersion:2,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
  description:'A practical checklist for buyers considering homes, farms and acreage around St. Marys.',
@@ -87,8 +137,8 @@ export const guides:Guide[]=[
  intro:'Acreage around St. Marys can offer more space, outbuildings and privacy, but rural property comes with a different set of questions than an in-town home.',
  sections:[
   {heading:'Decide what you actually need',body:'Start with the reason you want acreage. A buyer looking for room for a shop has different priorities than someone looking for pasture, hunting ground or a future homesite. That should drive the search instead of starting with an arbitrary number of acres.'},
-  {heading:'Evaluate the homesite, not just the parcel',body:'Look at drainage, topography, driveway access, utility locations, trees, outbuildings and the practical location of a future or existing home. Check floodplain maps and required setbacks before assuming every part of the property is equally usable.'},
-  {heading:'Investigate rural utilities early',body:'Confirm rural water or well options, electric service, septic feasibility and internet availability. Rural infrastructure can be close by without being inexpensive to connect.'},
+  {heading:'Evaluate the homesite and the existing improvements',body:'Look at drainage, topography, driveway access, utility locations, trees, outbuildings and the practical location of a future or existing home. For an existing house, look beyond the interior: roof, foundation, heating and cooling, water supply, septic, electrical service, barns, shops, fencing, gates and drainage all affect ownership costs. Check floodplain maps, easements and setbacks before assuming every part of the property is equally usable.'},
+  {heading:'Investigate rural utilities and access early',body:'Confirm rural water or private-well options, electric service, septic feasibility, internet availability and the condition of the road or driveway. Ask who maintains private roads, shared drives, gates and culverts. Rural infrastructure can be close by without being inexpensive to connect, and the responsibility for maintaining access should be clear before closing.'},
   {heading:'Budget for the property after closing',body:'Acreage can mean additional mowing, fencing, driveway maintenance, equipment and outbuilding upkeep. Include those costs when comparing rural property with homes on smaller lots.'}
  ],
  sources:countySources
@@ -147,6 +197,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'selling-home-st-marys',
+ contentVersion:2,
  title:'Selling a Home in St. Marys',
  category:'LOCAL SELLING',
  description:'A practical guide to evaluating, preparing, pricing and marketing a home for sale in St. Marys.',
@@ -155,9 +206,9 @@ export const guides:Guide[]=[
  sections:[
   {heading:'Start with a home evaluation, not a list price',body:'Before deciding what to list for, have an agent walk through the property. A useful evaluation should consider condition, updates, layout, lot, basement, garage, outbuildings and any features that are unusual for the local market. The agent should then compare the property with recent closed sales and current competition.'},
   {heading:'A CMA should answer more than “what is my house worth?”',body:'You should come away with a realistic range, the strongest comparable sales, the current competing listings, the properties that failed to sell or took longer, and an explanation of how the agent adjusted for differences. If the value depends on repairs or updates, those should be discussed separately from the market value of the house as-is.'},
-  {heading:'Do the repairs that matter',body:'Not every improvement produces a return. Prioritize safety issues, water intrusion, major deferred maintenance, obvious condition problems and inexpensive improvements that materially improve first impressions. An agent can help you distinguish between work that is likely to help and work that is simply spending money before a sale.'},
+  {heading:'Prepare the home before it goes on the market',body:'Start with the basics: clean thoroughly, reduce clutter, address obvious maintenance, replace burned-out bulbs, clean windows, tidy landscaping and make the entry inviting. Take care of active leaks, safety issues and known defects. You do not need to remodel every room. Before spending money on major updates, compare the likely cost with what buyers in this price range expect and what similar homes offer.'},
   {heading:'Price for the buyers you actually need',body:'The right price is not necessarily the highest number someone can imagine. Overpricing can reduce early activity and force a later price reduction. Underpricing can leave money on the table. The goal is a price supported by the evidence and appropriate for the property’s likely buyer pool.'},
-  {heading:'Presentation and marketing matter',body:'Accurate photography, a clean presentation, useful property details and exposure to the right buyers all matter. Acreage, shops, unusual layouts and older homes often need more explanation than a standard subdivision house because buyers need to understand both the advantages and the tradeoffs.'},
+  {heading:'Prepare the details buyers will ask about',body:'Gather information about age and condition of the roof, HVAC, water heater, appliances, septic or sewer, well or rural-water service, major improvements, permits, warranties, utility costs and any leases or service agreements. For rural properties, organize information about acreage, boundaries, access, outbuildings, fencing, water sources and any known restrictions. Accurate details help buyers make informed decisions and reduce avoidable surprises during the contract period.'},
   {heading:'Build a net-proceeds estimate',body:'The sale price is not the amount you take home. Before listing, estimate commissions or other compensation, title and closing costs, taxes and prorations, loan payoff, negotiated concessions and any agreed repair costs. A net sheet lets you compare different pricing strategies using the number that actually matters to you.'},
   {heading:'A good first step is simple',body:'If you are considering selling, schedule a home evaluation before you decide whether to list. We can look at the property, review the relevant sales and competition, identify what is worth addressing and give you a realistic range without requiring you to commit to putting the house on the market.'}
  ],
@@ -168,13 +219,14 @@ export const guides:Guide[]=[
 },
 {
  slug:'first-time-home-buyer-northeast-kansas',
+ contentVersion:2,
  title:'Buying Your First Home in Northeast Kansas',
  category:'LOCAL BUYING',
  description:'A practical starting point for first-time buyers shopping in St. Marys, Wamego, Topeka, Manhattan and nearby communities.',
  updated:'Reviewed October 2026',
  intro:'Buying your first home gets easier when you separate the decisions. First establish a comfortable budget, then get financing lined up, then choose the areas and property types that fit your life.',
  sections:[
-  {heading:'Set a comfortable payment, not just a maximum approval',body:'A lender’s preapproval tells you what you may be able to borrow. It does not tell you what monthly payment will feel comfortable after taxes, insurance, utilities, maintenance and other obligations. Build your own budget before choosing a price range.'},
+  {heading:'Set a comfortable payment, not just a maximum approval',body:'A lender’s preapproval tells you what you may be able to borrow. It does not tell you what monthly payment will feel comfortable after property taxes, insurance, utilities, maintenance, association dues and other obligations. Build your own budget before choosing a price range. Also plan for cash needed for inspections, appraisal, earnest money and closing costs.'},
   {heading:'Get preapproved and compare lenders',body:'A preapproval can help you shop realistically and show sellers that you are prepared to buy. The CFPB recommends comparing loan offers, not just choosing a lender based on the preapproval letter. Ask about the interest rate, lender fees, points, mortgage insurance and estimated cash to close.'},
   {heading:'Look at the whole property',body:'The purchase price is only part of the decision. Consider condition, taxes, insurance, utilities, future maintenance and the cost of improvements. A cheaper older home can require more cash after closing than a higher-priced house in better condition.'},
   {heading:'Do the inspection and understand the appraisal',body:'An inspection is for evaluating the physical condition of the property. An appraisal is a valuation used by the lender. They are different processes, and a problem found during an inspection does not automatically mean the appraised value will change.'},
@@ -185,6 +237,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-land-northeast-kansas',
+ contentVersion:2,
  title:'Buying Land in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'Questions to answer before buying acreage, a homesite or investment land in Northeast Kansas.',
