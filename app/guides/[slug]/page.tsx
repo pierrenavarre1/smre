@@ -20,7 +20,7 @@ export default async function GuidePage({params}:{params:Promise<{slug:string}>}
     </div>
     {g.heroImage ? <div className="guide-hero-visual" style={{maxWidth:900,margin:'0 auto 34px',border:'1px solid #e3e2dc',borderRadius:12,overflow:'hidden',background:'#f6f5f1'}}><Image src={g.heroImage.src} alt={g.heroImage.alt} width={1200} height={675} priority style={{display:'block',width:'100%',height:'auto'}} /></div> : null}
     <div className="guide-content">{g.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
-    {g.sources?.length ? <div className="guide-source-note"><p className="eyebrow">SOURCES & FURTHER READING</p><p>Sources are provided so you can verify the information and dig deeper. Regulations, programs and market conditions can change.</p><div>{g.sources.map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.label} ↗</a>)}</div></div> : null}
+    {g.sources?.length ? <details className="guide-source-details"><summary>Sources & further reading <span>{g.sources.length}</span></summary><p>References used for this guide. Rules and programs can change, so confirm current requirements directly with the appropriate office.</p><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : null}
     <div className="guide-cta"><p className="eyebrow">HAVE A QUESTION?</p><h2>Talk through your property plans.</h2><p>Whether you’re buying, selling or looking at land, we’re happy to help you sort through the local questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
   </article>;
 }
