@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import Link from 'next/link';
 import { getAdminData } from '../lib/admin-store';
 import { AgentPortrait } from '../components/AgentPortrait';
@@ -23,9 +22,6 @@ export default async function About(){
         <p className="eyebrow">ST. MARYS, KANSAS</p>
         <h1>A local brokerage built around people and place.</h1>
         <p>St. Mary’s Real Estate is a second-generation, family-owned brokerage serving buyers and sellers from St. Marys to the Topeka–Manhattan area.</p>
-      </div>
-      <div className="about-v2-hero-image">
-        <Image src="/images/Hero for SMRE Web.png" alt="Kansas countryside and open fields" fill priority sizes="(max-width: 760px) 100vw, 50vw"/>
       </div>
     </section>
 
