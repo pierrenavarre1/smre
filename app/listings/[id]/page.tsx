@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getListing, getListingForMetadata } from '../../lib/listings';
+import { getBathroomCount } from '../../lib/mock-properties';
 import { fetchFreshMediaForListing } from '../../lib/mlsgrid';
 import { listingHref } from '../../lib/listing-url';
 import { MLSDisclosure, SourceBadge, MLS_OFFICE, MLS_PHONE } from '../../components/MLSDisclosure';
