@@ -1,5 +1,5 @@
 export type GuideSource={label:string;url:string};
-export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean;contentVersion?:number};
+export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean;contentVersion?:number;heroImage?:{src:string;alt:string};
 
 const countySources:GuideSource[]=[
   {label:'Pottawatomie County Unified Development Regulations - current articles',url:'https://www.pottcounty.org/537/Regulations'},
@@ -34,6 +34,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-land-pottawatomie-county',
+ heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
  contentVersion:2,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
@@ -52,6 +53,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'rural-water-vs-private-well',
+ heroImage:{src:'/guide-rural-water.svg',alt:'Conceptual comparison of rural water service and a private well supplying a home'},
  contentVersion:2,
  title:'Rural Water vs. Private Well in Pottawatomie County',
  category:'LAND & ACREAGE',
@@ -68,6 +70,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'septic-systems-rural-kansas',
+ heroImage:{src:'/guide-septic-profile.svg',alt:'Conceptual cutaway showing a home, septic tank, distribution line and soil absorption area'},
  contentVersion:2,
  title:'What to Know About Septic Systems in Rural Kansas',
  category:'LAND & ACREAGE',
@@ -84,6 +87,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'buying-acreage-near-st-marys',
+ heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
  contentVersion:2,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
@@ -208,6 +212,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'five-acres-pottawatomie-county',
+ heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
  contentVersion:2,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
@@ -224,6 +229,7 @@ export const guides:Guide[]=[
 },
 {
  slug:'building-on-acreage-northeast-kansas',
+ heroImage:{src:'/guide-acreage-site.svg',alt:'Conceptual rural property layout showing a house, shop, well, septic area, driveway and pond'},
  contentVersion:2,
  title:'Building on Acreage in Northeast Kansas',
  category:'LAND & ACREAGE',
