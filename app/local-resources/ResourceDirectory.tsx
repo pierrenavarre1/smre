@@ -37,11 +37,17 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
       </div>
       <div className="mobile-resource-sections">
         {groups.map(group => (
-          <details className="mobile-resource-section" id={group.id} key={group.id}>
+          <details className="mobile-resource-section" id={group.id} key={group.id} onToggle={(event) => {
+            if (!event.currentTarget.open) return;
+            const parent = event.currentTarget.parentElement;
+            parent?.querySelectorAll<HTMLDetailsElement>(".mobile-resource-section").forEach(section => {
+              if (section !== event.currentTarget) section.open = false;
+            });
+          }}>
             <summary><span>{group.title}</span><small>{group.links.length} resources</small></summary>
             <p className="mobile-resource-intro">{group.intro}</p>
             <div className="mobile-resource-list">
-              {group.links.map(([label,url,description,area]) => <details className="mobile-resource-item" key={label}><summary><span>{label}</span><small>{area}</small></summary><div className="mobile-resource-detail"><p>{description}</p><a href={url} target="_blank" rel="noopener noreferrer">Visit website <span aria-hidden="true">↗</span></a></div></details>)}
+              {group.links.map(([label,url,description,area]) => <a className="mobile-resource-item" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="mobile-resource-item-name">{label}<span aria-hidden="true"> ↗</span></span><span className="mobile-resource-item-description">{description}</span><span className="mobile-resource-item-area">{area}</span></a>)}
             </div>
           </details>
         ))}
