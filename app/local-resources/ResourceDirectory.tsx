@@ -11,7 +11,11 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
         {areas.map(area => <a className="area-shortcut" href={`#desktop-${area.id}`} key={area.id}>{area.name}<small>{area.desc}</small></a>)}
       </nav>
       <nav className="mobile-resource-categories" aria-label="Browse resource categories">
-        {areas.map(area => <a className="mobile-resource-category" href={`#${area.id}`} key={area.id}><span>{area.name}</span><small>{area.desc}</small></a>)}
+        {areas.map((area, index) => {
+          const icons = ["⌂", "⚡", "⚒", "▦", "▤", "♧", "◇", "KS"];
+          const labels = ["Property", "Utilities", "Contractors", "Events", "Schools", "Community", "Services", "Kansas"];
+          return <a className="mobile-resource-category" href={`#${area.id}`} key={area.id}><span className="mobile-resource-category-icon" aria-hidden="true">{icons[index]}</span><strong>{labels[index]}</strong></a>;
+        })}
       </nav>
       <div className="desktop-resource-sections">
         {groups.map(group => (
