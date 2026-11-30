@@ -79,7 +79,37 @@ export function ReviewsCarousel(){
   const rating=data.rating || 0;
 
   return <section ref={ref} className="reviews-section section container" aria-label="Google client reviews">
-    <style>{`.reviews-section .reviews-rating > span,.reviews-section .stars{color:#D4A017}`}</style>
+    <style>{`
+      .reviews-section{padding-top:clamp(34px,4vw,54px);padding-bottom:clamp(38px,4vw,58px)}
+      .reviews-section .reviews-head{display:flex;align-items:center;justify-content:space-between;gap:28px;padding-bottom:22px;border-bottom:1px solid #e1e3e8}
+      .reviews-section .reviews-head h2{font:400 clamp(28px,3.2vw,38px)/1.14 var(--serif);letter-spacing:-.025em;color:var(--navy);margin:0;max-width:600px}
+      .reviews-section .reviews-rating{flex:0 0 auto;min-width:170px;padding:15px 20px;background:#f6f5f1;border-left:3px solid #c7a66a;display:grid;gap:2px}
+      .reviews-section .reviews-rating strong{font:400 34px/1.05 var(--serif);color:var(--navy)}
+      .reviews-section .reviews-rating>span,.reviews-section .stars{color:#b78a28;letter-spacing:.08em}
+      .reviews-section .reviews-rating small{font-size:11px;color:#66707d}
+      .reviews-section .review-stage{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;gap:16px;margin:24px auto 0;max-width:900px}
+      .reviews-section .review-carousel-viewport{min-width:0;overflow:hidden}
+      .reviews-section .review-quote{margin:0;min-height:160px;padding:30px 38px;background:#fff;border:1px solid #e4e6ea;box-shadow:0 5px 20px rgba(15,20,71,.045);display:flex;flex-direction:column;justify-content:center;gap:12px}
+      .reviews-section .review-quote .stars{font-size:15px}
+      .reviews-section .review-quote p{font-size:16px;line-height:1.75;color:#394252;margin:0}
+      .reviews-section .review-quote footer{font-size:12px;color:#68717e;padding-top:5px}
+      .reviews-section .review-arrow{width:40px;height:40px;border:1px solid #d9dde4;border-radius:50%;background:#fff;color:var(--navy);font-size:18px;cursor:pointer;transition:background .15s,border-color .15s}
+      .reviews-section .review-arrow:hover{background:#f5f2eb;border-color:#c7a66a}
+      .reviews-section .review-dots{display:flex;justify-content:center;gap:7px;margin:18px 0 10px}
+      .reviews-section .reviews-source{text-align:center;margin-top:12px}
+      .reviews-section .reviews-source a{font-size:12px;font-weight:650;color:var(--navy);text-decoration:underline;text-underline-offset:3px}
+      .reviews-section .review-loading{margin:22px auto 0;max-width:900px;padding:22px 26px;background:#f6f5f1;color:#626b77;font-size:13px}
+      @media(max-width:650px){
+        .reviews-section .reviews-head{align-items:flex-start;flex-direction:column;gap:14px}
+        .reviews-section .reviews-rating{min-width:0;width:100%;grid-template-columns:auto auto;align-items:center;column-gap:12px;padding:12px 15px}
+        .reviews-section .reviews-rating strong{grid-row:span 2;font-size:30px}
+        .reviews-section .reviews-rating small{grid-column:2}
+        .reviews-section .review-stage{grid-template-columns:30px minmax(0,1fr) 30px;gap:5px;margin-top:18px}
+        .reviews-section .review-arrow{width:30px;height:30px;font-size:15px}
+        .reviews-section .review-quote{min-height:180px;padding:22px 18px;gap:10px}
+        .reviews-section .review-quote p{font-size:14px;line-height:1.65}
+      }
+    `}</style>
     <div className="reviews-head">
       <div><h2>Here's what our clients say about us.</h2></div>
       <div className="reviews-rating"><strong>{rating ? rating.toFixed(1) : '—'}</strong><span>★ ★ ★ ★ ★</span><small>{data.userRatingCount ? `${data.userRatingCount} Google reviews` : 'Google reviews'}</small></div>
