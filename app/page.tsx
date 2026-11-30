@@ -88,7 +88,7 @@ export default async function Home(){
       <div className="home-hero-overlay" />
       <div className="container home-hero-inner">
         <h1><span className="hero-heading-main">Northeast Kansas Real Estate</span></h1>
-        <p className="hero-copy">Serving Topeka, Manhattan and surrounding communities.</p>
+        <p className="hero-copy">Residential, land and acreage real estate throughout St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.</p>
         <HomeLeadButtons />
         <HomeSearch />
       </div>
