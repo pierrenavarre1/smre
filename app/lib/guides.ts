@@ -1,5 +1,5 @@
 export type GuideSource={label:string;url:string};
-export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean;contentVersion?:number;heroImage?:{src:string;alt:string};
+export type Guide={slug:string;title:string;category:string;description:string;intro:string;updated:string;sections:{heading:string;body:string}[];sources?:GuideSource[];draft?:boolean;contentVersion?:number;heroImage?:{src:string;alt:string}};
 
 const countySources:GuideSource[]=[
   {label:'Pottawatomie County Unified Development Regulations - current articles',url:'https://www.pottcounty.org/537/Regulations'},
