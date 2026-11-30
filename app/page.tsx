@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getListings, sortListingsByPriority } from './lib/listings';
@@ -11,6 +12,10 @@ import { getAdminData } from './lib/admin-store';
 
 const heroImage = '/images/Hero for SMRE Web.png';
 const serviceAreas = [{name:'St. Marys',slug:'st-marys'},{name:'Wamego',slug:'wamego'},{name:'Rossville',slug:'rossville'},{name:'Silver Lake',slug:'silver-lake'},{name:'Manhattan',slug:'manhattan'},{name:'Topeka',slug:'topeka'}];
+
+export const metadata: Metadata = {
+  alternates: { canonical: '/' }
+};
 
 export const revalidate = 60;
 
