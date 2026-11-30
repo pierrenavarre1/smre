@@ -1,4 +1,4 @@
-import type { RESOProperty, RESOMedia, PropertyType, MLSSource } from './mock-properties';
+import { getBathroomCount, type RESOProperty, type RESOMedia, type PropertyType, type MLSSource } from './mock-properties';
 import { del, get, put } from '@vercel/blob';
 import { readMLSCache } from './mls-store';
 
@@ -733,9 +733,13 @@ export function normalizeMLSGridProperty(record: MlsGridRecord, source = 'sunflo
   const listPrice = asNumber(record.ListPrice);
   const livingArea = livingAreaInSquareFeet(record);
   const lotSqFt = asNumber(record.LotSizeSquareFeet || record.LotSizeSquareFeetTotal || record.LotSizeSqFt);
-  const totalBaths = asNumber(record.BathroomsTotalInteger) || asNumber(record.BathroomsTotal) || asNumber(record.BathroomsFull);
-  const fullBaths = asNumber(record.BathroomsFull) || asNumber(record.BathroomsTotalInteger) || asNumber(record.BathroomsTotal);
-  const halfBaths = asNumber(record.BathroomsHalf ?? record.BathroomsPartial ?? record.BathroomsThreeQuarter);
+  const fullBaths = record.BathroomsFull == null ? undefined : asNumber(record.BathroomsFull);
+  const halfBaths = record.BathroomsHalf == null ? undefined : asNumber(record.BathroomsHalf);
+  const totalBaths = getBathroomCount({
+    BathroomsTotalInteger: asNumber(record.BathroomsTotalInteger) || asNumber(record.BathroomsTotal),
+    BathroomsFull: fullBaths,
+    BathroomsHalf: halfBaths
+  });
   const originalId = String(record.ListingId || record.ListingKey || '');
   const sourceKey = source.toLowerCase();
   const internalId = sourceKey + ':' + originalId;
