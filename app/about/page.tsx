@@ -75,7 +75,7 @@ export default async function About(){
     <section className="about-v2-areas">
       <div className="container about-v2-areas-inner">
         <div><p className="eyebrow">OUR SERVICE AREA</p><h2>Rooted in St. Marys. Working across Northeast Kansas.</h2></div>
-        <div><div className="about-v2-area-links">{areas.map(area=><Link href={`/communities/${area.slug}`} key={area.slug}>{area.name}</Link>)}</div>
+        <div className="about-v2-area-resources"><div className="about-v2-area-links">{areas.map(area=><Link href={`/communities/${area.slug}`} key={area.slug}>{area.name}</Link>)}</div>
       </div>
     </section>
 
