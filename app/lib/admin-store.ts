@@ -35,8 +35,27 @@ const seed:AdminData={
 
 function normalize(data:Partial<AdminData>):AdminData{
  const s={...seed.settings,...(data.settings||{})};
- const agents=(data.agents||seed.agents).map((a:any)=>({...seed.agents.find(x=>x.slug===a.slug),...a}));
- const guides=(data.guides||seed.guides).map((g:any)=>({...seed.guides.find(x=>x.slug===g.slug),...g}));
+ const agents=(data.agents||seed.agents).map((a:any)=>{
+  const seedAgent=seed.agents.find(x=>x.slug===a.slug);
+  const merged={...seedAgent,...a};
+  // Replace the retired Easy Agent Pro portrait URL for James with the current
+  // profile image. Preserve any newer image chosen later in the admin editor.
+  if(a.slug==='james-frazier' && typeof a.photo==='string' && a.photo.includes('James-profile-photo-2.jpg')){
+   merged.photo=seedAgent?.photo||a.photo;
+  }
+  return merged;
+ });
+ const savedGuides=data.guides||seed.guides;
+ const guides=savedGuides.map((g:any)=>{
+  const seedGuide=seed.guides.find(x=>x.slug===g.slug);
+  if(!seedGuide)return g;
+  // Versioned editorial updates migrate existing Blob-backed guides once while
+  // preserving later edits made through the admin guide editor.
+  if(seedGuide.contentVersion && (g.contentVersion||0)<seedGuide.contentVersion)return {...g,...seedGuide};
+  return {...seedGuide,...g};
+ });
+ const savedGuideSlugs=new Set(guides.map((g:any)=>g.slug));
+ for(const seedGuide of seed.guides){if(seedGuide.contentVersion && !savedGuideSlugs.has(seedGuide.slug))guides.push(seedGuide);}
  const leads=(data.leads||[]).map((l:any)=>({status:'new',...l}));
  const testimonials=(data.testimonials||seed.testimonials).map((t:any)=>({featured:false,sort:99,...t}));
  return {...seed,...data,settings:{...s,featuredCount:Number(s.featuredCount)||6},agents,guides,leads,testimonials};

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+<title id="title">How a conventional septic system works</title>
+<desc id="desc">A simplified side view of a home, septic tank, distribution box and soil absorption field.</desc>
+<rect width="1200" height="675" fill="#fbfaf7"/>
+<text x="72" y="78" fill="#142044" font-family="Georgia,serif" font-size="42">How a septic system works</text>
+<text x="72" y="118" fill="#687181" font-family="Arial,sans-serif" font-size="19">A simplified view of the main parts of a conventional system</text>
+<rect x="72" y="180" width="1056" height="340" rx="16" fill="#fff" stroke="#dfe3e8" stroke-width="2"/>
+<rect x="72" y="350" width="1056" height="170" rx="0" fill="#e9e0d2"/>
+<path d="M72 350H1128" stroke="#687c59" stroke-width="5"/>
+<path d="M72 468H1128" stroke="#b7a88f" stroke-width="2" stroke-dasharray="9 10"/>
+<path d="M170 347V260L238 208L306 260V347Z" fill="#fff" stroke="#142044" stroke-width="4"/>
+<path d="M224 347V296H252V347" fill="#dceaf0" stroke="#142044" stroke-width="2"/>
+<text x="238" y="390" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="18" font-weight="700">Home</text>
+<path d="M306 322H410V390H468" fill="none" stroke="#4e91ad" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="468" y="370" width="220" height="108" rx="12" fill="#f8f8f5" stroke="#142044" stroke-width="4"/>
+<path d="M480 425H676" stroke="#4e91ad" stroke-width="4"/>
+<text x="578" y="410" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="20" font-weight="700">Septic tank</text>
+<text x="578" y="453" text-anchor="middle" fill="#687181" font-family="Arial,sans-serif" font-size="15">Solids settle here</text>
+<path d="M688 420H758V365H808" fill="none" stroke="#4e91ad" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="808" y="340" width="58" height="52" rx="7" fill="#f8f8f5" stroke="#142044" stroke-width="3"/>
+<text x="837" y="322" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="15">Distribution</text>
+<path d="M866 366H1050M890 366V425M944 366V425M998 366V425M1050 366V425" fill="none" stroke="#4e91ad" stroke-width="6" stroke-linecap="round"/>
+<path d="M875 435H1065" stroke="#b99b68" stroke-width="3" stroke-dasharray="7 8"/>
+<text x="970" y="475" text-anchor="middle" fill="#142044" font-family="Arial,sans-serif" font-size="17" font-weight="700">Soil absorption field</text>
+<text x="600" y="585" text-anchor="middle" fill="#687181" font-family="Arial,sans-serif" font-size="17">Actual system layout, soil suitability, setbacks and approval are property-specific.</text>
+<text x="600" y="620" text-anchor="middle" fill="#9299a2" font-family="Arial,sans-serif" font-size="14">Conceptual illustration only, not a construction plan.</text>
+</svg>
