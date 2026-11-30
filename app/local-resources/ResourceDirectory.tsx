@@ -1,5 +1,7 @@
 "use client";
 
+import { CalendarDays, GraduationCap, Hammer, Home, MapPinned, Store, Trees, Zap } from "lucide-react";
+
 type Area = { name: string; id: string; desc: string };
 type ResourceLink = [string, string, string, string];
 type ResourceGroup = { id: string; title: string; intro: string; links: ResourceLink[] };
@@ -12,14 +14,15 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
       </nav>
       <nav className="mobile-resource-categories" aria-label="Jump to resource lists">
         {areas.map((area, index) => {
-          const icons = ["⌂", "⚡", "⚒", "▦", "▤", "♧", "◇", "KS"];
+          const icons = [Home, Zap, Hammer, CalendarDays, GraduationCap, Trees, Store, MapPinned];
           const labels = ["Property", "Utilities", "Contractors", "Events", "Schools", "Community", "Services", "Kansas"];
+          const Icon = icons[index];
           return <a className="mobile-resource-category" href={`#${area.id}`} key={area.id} onClick={(event) => {
             event.preventDefault();
             const target = document.getElementById(area.id);
             if (target instanceof HTMLDetailsElement) target.open = true;
             target?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}><span className="mobile-resource-category-icon" aria-hidden="true">{icons[index]}</span><strong>{labels[index]}</strong><span className="mobile-resource-category-hint">View resources</span></a>;
+          }}><Icon className="mobile-resource-category-icon" size={24} strokeWidth={1.8} aria-hidden="true" /><strong>{labels[index]}</strong></a>;
         })}
       </nav>
       <div className="desktop-resource-sections">
