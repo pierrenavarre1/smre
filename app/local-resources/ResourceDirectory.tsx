@@ -6,6 +6,11 @@ type Area = { name: string; id: string; desc: string };
 type ResourceLink = [string, string, string, string];
 type ResourceGroup = { id: string; title: string; intro: string; links: ResourceLink[] };
 
+function splitResourceDescription(description: string) {
+  const match = description.match(/^(.*?)(?:\\s*Phone:\\s*)(.+)$/i);
+  return match ? { description: match[1].trim(), phone: match[2].trim() } : { description, phone: "" };
+}
+
 export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: ResourceGroup[] }) {
   return (
     <>
@@ -30,7 +35,7 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
           <section className="resource-section" id={`desktop-${group.id}`} key={group.id}>
             <div className="resource-section-heading"><h2>{group.title}</h2><p>{group.intro}</p></div>
             <div className="resource-list">
-              {group.links.map(([label,url,description,area]) => <a className="resource-row" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="resource-row-main"><strong>{label}<span aria-hidden="true"> ↗</span></strong><small>{description}</small></span><span className="resource-row-area">{area}</span></a>)}
+              {group.links.map(([label,url,description,area]) => { const details = splitResourceDescription(description); return <a className="resource-row" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="resource-row-main"><strong>{label}</strong><small>{details.description}</small>{details.phone && <span className="resource-row-phone">Phone: {details.phone}</span>}</span><span className="resource-row-meta"><span className="resource-row-area">{area}</span><span className="resource-row-link">{url.includes("google.com/maps") ? "View listing" : "Website"}</span></span></a>; })}
             </div>
           </section>
         ))}
@@ -43,11 +48,12 @@ export function ResourceDirectory({ areas, groups }: { areas: Area[]; groups: Re
             parent?.querySelectorAll<HTMLDetailsElement>(".mobile-resource-section").forEach(section => {
               if (section !== event.currentTarget) section.open = false;
             });
+            event.currentTarget.scrollIntoView({ behavior: "smooth", block: "start" });
           }}>
             <summary><span>{group.title}</span><small>{group.links.length} resources</small></summary>
             <p className="mobile-resource-intro">{group.intro}</p>
             <div className="mobile-resource-list">
-              {group.links.map(([label,url,description,area]) => <a className="mobile-resource-item" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="mobile-resource-item-name">{label}<span aria-hidden="true"> ↗</span></span><span className="mobile-resource-item-description">{description}</span><span className="mobile-resource-item-area">{area}</span></a>)}
+              {group.links.map(([label,url,description,area]) => { const details = splitResourceDescription(description); return <a className="mobile-resource-item" href={url} target="_blank" rel="noopener noreferrer" key={label}><span className="mobile-resource-item-name">{label}</span><span className="mobile-resource-item-description">{details.description}</span>{details.phone && <span className="mobile-resource-item-phone">Phone: {details.phone}</span>}<span className="mobile-resource-item-area">{area}</span><span className="mobile-resource-item-link">{url.includes("google.com/maps") ? "View business listing" : "Visit website"}</span></a>; })}
             </div>
           </details>
         ))}
