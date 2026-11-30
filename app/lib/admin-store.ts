@@ -46,7 +46,7 @@ function normalize(data:Partial<AdminData>):AdminData{
   return {...seedGuide,...g};
  });
  const savedGuideSlugs=new Set(guides.map((g:any)=>g.slug));
- for(const seedGuide of seed.guides){if(!savedGuideSlugs.has(seedGuide.slug))guides.push(seedGuide);}
+ for(const seedGuide of seed.guides){if(seedGuide.contentVersion && !savedGuideSlugs.has(seedGuide.slug))guides.push(seedGuide);}
  const leads=(data.leads||[]).map((l:any)=>({status:'new',...l}));
  const testimonials=(data.testimonials||seed.testimonials).map((t:any)=>({featured:false,sort:99,...t}));
  return {...seed,...data,settings:{...s,featuredCount:Number(s.featuredCount)||6},agents,guides,leads,testimonials};
