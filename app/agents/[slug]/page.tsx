@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import { AgentPortrait } from '../../components/AgentPortrait';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getListings } from '../../lib/listings';
@@ -14,7 +14,7 @@ export default async function AgentPage({params}:{params:Promise<{slug:string}>}
   return <section className="section container">
     <Link href="/agents" className="back">← Team</Link>
     <div className="agent-hero">
-      <Image src={person.photo} alt={`${person.name} - ${person.role}`} width={700} height={700} className="agent-photo" unoptimized />
+      <AgentPortrait src={person.photo} alt={`${person.name} - ${person.role}`} name={person.name} />
       <div>
         <p className="eyebrow">{person.role}</p><h1>{person.name}</h1>
         <p className="agent-bio">{person.bio}</p>
