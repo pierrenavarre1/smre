@@ -35,7 +35,7 @@ async function getBusinessProfileReviews(){
       return null;
     }
     const tokenData=await tokenResponse.json();
-    const parent=`accounts/${accountId.replace(/^accounts\\//,'')}/locations/${locationId.replace(/^locations\\//,'')}`;
+    const parent=`accounts/${accountId.replace(/^accounts\//,'')}/locations/${locationId.replace(/^locations\//,'')}`;
     const url=new URL(`https://mybusiness.googleapis.com/v4/${parent}/reviews`);
     url.searchParams.set('pageSize','50');
     url.searchParams.set('orderBy','updateTime desc');
