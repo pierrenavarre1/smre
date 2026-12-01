@@ -19,7 +19,7 @@ export const guides:Guide[]=[
  slug:'pottawatomie-county-building-permits-zoning',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1800&q=88",alt:"Residential construction site with building work underway"},title:'Pottawatomie County Building Permits, Zoning & Building Codes',
+ heroImage:{src:"https://images.unsplash.com/photo-1590725121839-892b458a74fe?auto=format&fit=crop&w=2000&q=90",alt:"A residential house being built, showing the construction stage relevant to permits and building-code review"},title:'Pottawatomie County Building Permits, Zoning & Building Codes',
  category:'COUNTY REGULATIONS',
  description:'What buyers and landowners should know about permits, zoning, building codes and rural construction in Pottawatomie County.',
  updated:'Reviewed October 2026',
@@ -39,7 +39,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=88",alt:"Wide rural acreage and open fields"},contentVersion:3,
+ heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Open agricultural land and fields viewed across a rural landscape"},contentVersion:3,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'A practical due-diligence checklist for buying acreage, a homesite or development land in Pottawatomie County.',
@@ -59,7 +59,7 @@ export const guides:Guide[]=[
  slug:'rural-water-vs-private-well',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1548337138-e87d889cc369?auto=format&fit=crop&w=1800&q=88",alt:"Water infrastructure and water supply equipment"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Water%20well%20and%20the%20building%20with%20pumps%20for%20water%20supply.jpg",alt:"A water well and pump building used for water supply"},contentVersion:3,
  title:'Rural Water vs. Private Well in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'What buyers should investigate when rural property has rural water or a private well.',
@@ -77,7 +77,7 @@ export const guides:Guide[]=[
  slug:'septic-systems-rural-kansas',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1516937941344-00b4e0337589?auto=format&fit=crop&w=1800&q=88",alt:"Excavation and utility work at a rural property"},contentVersion:3,
+ heroImage:{src:"https://chongrisengineering.com/wp-content/uploads/2023/01/image_6483441-1.jpg",alt:"An excavated septic leach field with drainage chambers and pipework being installed"},contentVersion:3,
  title:'What to Know About Septic Systems in Rural Kansas',
  category:'LAND & ACREAGE',
  description:'The septic, soil and site questions to ask before buying rural property in Northeast Kansas.',
@@ -96,7 +96,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=88",alt:"A broad view of open rural countryside and acreage"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/John%20Fenton%20Pratt%20Ranch%20house.jpg",alt:"A Kansas ranch house surrounded by rural property"},contentVersion:3,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
  description:'A practical checklist for buyers considering homes, farms and acreage around St. Marys.',
@@ -114,7 +114,7 @@ export const guides:Guide[]=[
  slug:'st-marys-housing-market',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1800&q=88",alt:"Residential home exterior"},title:'St. Marys, KS Housing Market',
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/3716%20Springfield%20House.jpg",alt:"A residential house in Kansas"},title:'St. Marys, KS Housing Market',
  category:'LOCAL MARKET',
  description:'A current, data-backed look at the St. Marys residential market, with context for what the numbers do and do not tell you.',
  updated:'Market snapshot: August 2026',
@@ -135,7 +135,7 @@ export const guides:Guide[]=[
  slug:'wamego-housing-market',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1800&q=88",alt:"Neighborhood home exterior"},title:'Wamego, KS Housing Market',
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/624%20Pierre%20St%20Manhattan%20KS.jpg",alt:"A residential property in Manhattan, Kansas, representing the nearby regional housing market"},title:'Wamego, KS Housing Market',
  category:'LOCAL MARKET',
  description:'A current public-data snapshot of the Wamego housing market and what local buyers and sellers should take from it.',
  updated:'Market snapshot: August 2026',
@@ -156,7 +156,7 @@ export const guides:Guide[]=[
  slug:'buying-home-between-topeka-and-manhattan',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88",alt:"Bright, finished home interior"},title:'Buying a Home Between Topeka and Manhattan',
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Home%20inspection%20-%20DPLA%20-%20b14c6021880d517379c3909b81ff6599.jpg",alt:"A couple inspecting the interior of a house"},title:'Buying a Home Between Topeka and Manhattan',
  category:'LOCAL BUYING',
  description:'How to approach a home search across St. Marys, Wamego, Topeka, Manhattan and the communities between them.',
  updated:'Reviewed October 2026',
@@ -172,7 +172,7 @@ export const guides:Guide[]=[
  slug:'selling-home-st-marys',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1560520653-9e0e4c89eb11?auto=format&fit=crop&w=1800&q=88",alt:"Home sale and real estate transaction"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Allen%20House%20-%2054098662201.jpg",alt:"A professionally photographed residential home exterior"},contentVersion:3,
  title:'Selling a Home in St. Marys',
  category:'LOCAL SELLING',
  description:'A practical guide to evaluating, preparing, pricing and marketing a home for sale in St. Marys.',
@@ -196,7 +196,7 @@ export const guides:Guide[]=[
  slug:'first-time-home-buyer-northeast-kansas',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1560185008-b033106af5c3?auto=format&fit=crop&w=1800&q=88",alt:"Welcoming front entrance of a home"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Living%20Room%20-%20House.jpg",alt:"A bright living room inside a residential home"},contentVersion:3,
  title:'Buying Your First Home in Northeast Kansas',
  category:'LOCAL BUYING',
  description:'A practical starting point for first-time buyers shopping in St. Marys, Wamego, Topeka, Manhattan and nearby communities.',
@@ -216,7 +216,7 @@ export const guides:Guide[]=[
  slug:'buying-land-northeast-kansas',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=88",alt:"Expansive open landscape and rural land"},contentVersion:3,
+ heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Open rural fields and agricultural land"},contentVersion:3,
  title:'Buying Land in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'Questions to answer before buying acreage, a homesite or investment land in Northeast Kansas.',
@@ -235,7 +235,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=1800&q=88",alt:"Rural home with surrounding land"},contentVersion:3,
+ heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Rural acreage with open fields and room for a homesite"},contentVersion:3,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
  description:'Five acres can mean very different things depending on zoning, utilities, access and the property itself.',
@@ -254,7 +254,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=1800&q=88",alt:"Construction workers and building site"},contentVersion:3,
+ heroImage:{src:"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=2000&q=90",alt:"Construction workers and heavy equipment at a building site"},contentVersion:3,
  title:'Building on Acreage in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'A practical look at zoning, dwelling limits, roads, water, septic and site planning before building on rural land in Northeast Kansas.',
@@ -275,7 +275,7 @@ export const guides:Guide[]=[
  slug:'home-selling-process-step-by-step',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1800&q=88",alt:"Staged living space prepared for a home sale"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Family-room-700.jpg",alt:"A staged family room prepared for a home to be shown to buyers"},contentVersion:3,
  title:'Understanding the Home-Selling Process',
  category:'LOCAL SELLING',
  description:'A step-by-step explanation of preparing, listing, negotiating and closing on a home in Northeast Kansas.',
