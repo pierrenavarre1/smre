@@ -17,7 +17,7 @@ export default async function GuidePage({params}:{params:Promise<{slug:string}>}
     <div className="guide-detail-intro">
       <p className="eyebrow">{g.category}</p><h1>{g.title}</h1><SharePage title={`${g.title} | St. Mary’s Real Estate`} description={g.description}/><p className="guide-intro">{g.intro}</p><p className="guide-updated">{g.updated}</p>
     </div>
-    {g.heroImage ? <figure className="guide-hero-visual"><img src={g.heroImage.src} alt={g.heroImage.alt} fetchPriority="high" /><figcaption>Photograph via Wikimedia Commons</figcaption></figure> : null}
+    {g.heroImage ? <figure className="guide-hero-visual"><img src={g.heroImage.src} alt={g.heroImage.alt} fetchPriority="high" /></figure> : null}
     <div className="guide-content">{g.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
     {g.sources?.length ? <details className="guide-source-details"><summary>Sources & further reading <span>{g.sources.length}</span></summary><p>References used for this guide. Rules and programs can change, so confirm current requirements directly with the appropriate office.</p><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : null}
     <div className="guide-cta"><p className="eyebrow">HAVE A QUESTION?</p><h2>Talk through your property plans.</h2><p>Whether you’re buying, selling or looking at land, we’re happy to help you sort through the local questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
