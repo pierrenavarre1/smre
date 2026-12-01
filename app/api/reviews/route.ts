@@ -2,6 +2,14 @@ import { NextResponse } from 'next/server';
 
 type Review = { author:string; rating:number; text:string; relativeTime?:string; id?:string };
 
+const EXCLUDED_REVIEW = 'Amazing experience, great customer service! Awesome people and great quality product!';
+
+function cleanReviews(reviews:Review[], limit=20){
+  return reviews
+    .filter((review)=>review.text.trim().length>0 && review.text.trim()!==EXCLUDED_REVIEW)
+    .slice(0,limit);
+}
+
 async function getBusinessProfileReviews(){
   const clientId=process.env.GOOGLE_BUSINESS_CLIENT_ID;
   const clientSecret=process.env.GOOGLE_BUSINESS_CLIENT_SECRET;
@@ -27,7 +35,7 @@ async function getBusinessProfileReviews(){
       return null;
     }
     const tokenData=await tokenResponse.json();
-    const parent=`accounts/${accountId.replace(/^accounts\//,'')}/locations/${locationId.replace(/^locations\//,'')}`;
+    const parent=`accounts/${accountId.replace(/^accounts\\//,'')}/locations/${locationId.replace(/^locations\\//,'')}`;
     const url=new URL(`https://mybusiness.googleapis.com/v4/${parent}/reviews`);
     url.searchParams.set('pageSize','50');
     url.searchParams.set('orderBy','updateTime desc');
@@ -40,13 +48,13 @@ async function getBusinessProfileReviews(){
       return null;
     }
     const data=await response.json();
-    const reviews=(data.reviews||[]).map((r:any)=>({
+    const reviews=cleanReviews((data.reviews||[]).map((r:any)=>({
       id:r.reviewId,
       author:r.reviewer?.displayName||'Google reviewer',
       rating:r.starRating==='FIVE'?5:r.starRating==='FOUR'?4:r.starRating==='THREE'?3:r.starRating==='TWO'?2:1,
       text:r.comment||'',
       relativeTime:r.createTime?new Date(r.createTime).toLocaleDateString('en-US',{month:'short',year:'numeric'}):'',
-    })).slice(0,10);
+    })));
     return {
       rating:data.averageRating||0,
       userRatingCount:data.totalReviewCount||0,
@@ -82,13 +90,13 @@ async function getPlacesReviews(){
           rating:result.rating||0,
           userRatingCount:result.user_ratings_total||0,
           googleMapsUri:result.url||`https://www.google.com/maps/place/?q=place_id:${placeId}`,
-          reviews:(result.reviews||[]).map((r:any)=>({
+          reviews:cleanReviews((result.reviews||[]).map((r:any)=>({
             id:r.time?String(r.time):undefined,
             author:r.author_name||'Google reviewer',
             rating:r.rating||5,
             text:r.text||'',
             relativeTime:r.relative_time_description||'',
-          })),
+          }))),
           live:true,
           source:'google-places-newest',
         };
@@ -114,13 +122,13 @@ async function getPlacesReviews(){
       return null;
     }
     const data=await response.json();
-    const reviews=(data.reviews||[]).map((r:any)=>({
+    const reviews=cleanReviews((data.reviews||[]).map((r:any)=>({
       id:r.name,
       author:r.authorAttribution?.displayName || 'Google reviewer',
       rating:r.rating || 5,
       text:r.text?.text || '',
       relativeTime:r.relativePublishTimeDescription || '',
-    }));
+    })));
     return {
       rating:data.rating||0,
       userRatingCount:data.userRatingCount||0,
