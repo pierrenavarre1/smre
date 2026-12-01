@@ -289,3 +289,5 @@
     font-size: 13px;
   }
 }
+
+.agent-bio p,.person-bio p{margin:0 0 1em}.agent-bio p:last-child,.person-bio p:last-child{margin-bottom:0}
