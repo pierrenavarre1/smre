@@ -235,7 +235,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20Pasture%20In%20Eastern%20Kansas.jpg",alt:"A pasture entrance in northeast Kansas, illustrating rural acreage and usable land"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Smoky%20Hills%20rangeland.jpg",alt:"Open Kansas rangeland with rolling pasture, representing the usable ground and layout of a five-acre rural parcel"},contentVersion:3,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
  description:'Five acres can mean very different things depending on zoning, utilities, access and the property itself.',
