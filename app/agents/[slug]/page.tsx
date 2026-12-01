@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { AgentBio } from '../../components/AgentBio';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getListings } from '../../lib/listings';
@@ -17,7 +18,7 @@ export default async function AgentPage({params}:{params:Promise<{slug:string}>}
       <Image src={person.photo} alt={`${person.name} - ${person.role}`} width={700} height={700} className="agent-photo" unoptimized />
       <div>
         <p className="eyebrow">{person.role}</p><h1>{person.name}</h1>
-        <p className="agent-bio">{person.bio}</p>
+        <AgentBio className="agent-bio" text={person.bio} />
         <p className="agent-snapshot">{person.snapshot}</p>
         <p className="agent-snapshot"><strong>Areas:</strong> {person.market}</p>
         <div className="agent-contact"><a className="button button-dark" href={`tel:${person.phone.replace(/\D/g,'')}`}>Call {person.phone}</a><Link className="button button-light" href="/contact">Send a message</Link></div>
