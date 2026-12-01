@@ -395,3 +395,11 @@
 .guide-hero-visual figcaption{padding:7px 12px;font-size:10px;color:var(--muted);background:#fff}
 @media(max-width:800px){.guides-hero{grid-template-columns:1fr;gap:20px}.guides-hero-photo{height:230px}}
 @media(max-width:600px){.guides-hero-photo{height:190px}.guide-card-photo{height:180px;margin:-19px -19px 16px}}
+
+/* Guides landing header spacing and layout correction */
+.guides-page .guides-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:44px;width:100%;max-width:none;padding:0 0 34px;margin:0 0 40px;border-bottom:1px solid var(--line)}
+.guides-page .guides-hero-copy{min-width:0;align-self:center}
+.guides-page .guides-hero-photo{width:100%;height:300px;min-width:0}
+.guides-page .guides-hero-copy h1{margin:0 0 18px}
+.guides-page .guides-hero-copy p{margin:0;max-width:470px}
+@media(max-width:800px){.guides-page .guides-hero{grid-template-columns:1fr;gap:22px}.guides-page .guides-hero-photo{height:240px}}
