@@ -29,7 +29,7 @@ export default async function Guides(){
         <h1>Real Estate Guides</h1>
         <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
       </div>
-      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg" alt="Open Kansas farmland and rolling fields" /></div>
+      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20Pasture%20In%20Eastern%20Kansas.jpg" alt="Open Kansas farmland and rolling fields" /></div>
     </header>
     <div className="guides-sections">
       {sections.map(section=><section className="guide-category" key={section.category}>
