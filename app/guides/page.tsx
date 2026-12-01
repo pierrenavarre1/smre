@@ -23,14 +23,17 @@ export default async function Guides(){
   const other=published.filter(g=>!used.has(g.slug));
   if(other.length)sections.push({title:'More Guides',category:'OTHER',items:other} as any);
 
-  return <section className="section container guides-page">
+  return <div className="guides-page">
     <header className="guides-hero">
-      <div className="guides-hero-copy">
-        <h1>Real Estate Guides</h1>
-        <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
+      <div className="guides-hero-inner">
+        <div className="guides-hero-copy">
+          <h1>Real Estate Guides</h1>
+          <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
+        </div>
+        <div className="guides-hero-image" role="img" aria-label="Open Kansas pasture and agricultural land" />
       </div>
-      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20Pasture%20In%20Eastern%20Kansas.jpg" alt="Open Kansas farmland and rolling fields" /></div>
     </header>
+    <div className="guides-content">
     <div className="guides-sections">
       {sections.map(section=><section className="guide-category" key={section.category}>
         <div className="guide-category-heading">
@@ -41,5 +44,6 @@ export default async function Guides(){
         </Link>)}</div>
       </section>)}
     </div>
-  </section>;
+    </div>
+  </div>;
 }
