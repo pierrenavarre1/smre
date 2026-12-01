@@ -96,7 +96,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1800&q=88",alt:"Open countryside and rural acreage"},contentVersion:3,
+ heroImage:{src:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=88",alt:"A broad view of open rural countryside and acreage"},contentVersion:3,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
  description:'A practical checklist for buyers considering homes, farms and acreage around St. Marys.',
