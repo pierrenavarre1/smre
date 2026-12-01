@@ -39,7 +39,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Open agricultural land and fields viewed across a rural landscape"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas%20Farmland%204891555781.jpg",alt:"Wide view of Kansas farmland and open agricultural fields"},contentVersion:3,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'A practical due-diligence checklist for buying acreage, a homesite or development land in Pottawatomie County.',
@@ -216,7 +216,7 @@ export const guides:Guide[]=[
  slug:'buying-land-northeast-kansas',
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Open rural fields and agricultural land"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/NRCSKS02042%20-%20Kansas%20%284265%29%28NRCS%20Photo%20Gallery%29.jpg",alt:"Kansas cultivated field bordered by native prairie and riparian habitat"},contentVersion:3,
  title:'Buying Land in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'Questions to answer before buying acreage, a homesite or investment land in Northeast Kansas.',
@@ -235,7 +235,7 @@ export const guides:Guide[]=[
 
  
  
- heroImage:{src:"https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=90",alt:"Rural acreage with open fields and room for a homesite"},contentVersion:3,
+ heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Cow%20Pasture%20In%20Eastern%20Kansas.jpg",alt:"A pasture entrance in northeast Kansas, illustrating rural acreage and usable land"},contentVersion:3,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
  description:'Five acres can mean very different things depending on zoning, utilities, access and the property itself.',
