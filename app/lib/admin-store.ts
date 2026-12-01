@@ -1,5 +1,5 @@
 import { get, put } from '@vercel/blob';
-import { unstable_cache, revalidateTag } from 'next/cache';
+import { unstable_cache, revalidatePath, revalidateTag } from 'next/cache';
 import { agents as seedAgents, type AgentProfile } from './agents';
 import { guides as seedGuides, type Guide } from './guides';
 
@@ -41,13 +41,11 @@ function normalize(data:Partial<AdminData>):AdminData{
  const testimonials=(data.testimonials||seed.testimonials).map((t:any)=>({featured:false,sort:99,...t}));
  return {...seed,...data,settings:{...s,featuredCount:Number(s.featuredCount)||6},agents,guides,leads,testimonials};
 }
-const ADMIN_CACHE_MS=60_000;
-let adminMemoryCache:{data:AdminData;expiresAt:number}|null=null;
 
 async function read(){
  // Cached reads are suitable for page rendering, but never for lead writes.
  // A stale function cache must not overwrite a newer lead archive.
- const result=await get(PATH,{access:'private',useCache:true});
+ const result=await get(PATH,{access:'private',useCache:false});
  if(!result)return null;
  return JSON.parse(await new Response(result.stream).text()) as AdminData;
 }
@@ -57,14 +55,12 @@ async function readFresh(){
  if(!result)return null;
  return JSON.parse(await new Response(result.stream).text()) as AdminData;
 }
-const readCached=unstable_cache(read,['smre-admin-data'],{revalidate:60});
+const readCached=unstable_cache(read,['smre-admin-data'],{revalidate:60,tags:['smre-admin-data']});
 export async function getAdminData(){
- if(adminMemoryCache && adminMemoryCache.expiresAt>Date.now()) return adminMemoryCache.data;
  const existing=await readCached();
- if(existing){const data=normalize(existing);adminMemoryCache={data,expiresAt:Date.now()+ADMIN_CACHE_MS};return data;}
+ if(existing)return normalize(existing);
  const data={...seed,updatedAt:new Date().toISOString()};
  await put(PATH,JSON.stringify(data),{access:'private',allowOverwrite:true});
- adminMemoryCache={data,expiresAt:Date.now()+ADMIN_CACHE_MS};
  return data;
 }
 export async function saveAdminData(input:AdminData){
@@ -77,7 +73,10 @@ export async function saveAdminData(input:AdminData){
  const leads=[...incoming.leads,...currentLeads.filter(lead=>!incomingIds.has(lead.id))].slice(0,1000);
  const data=normalize({...incoming,leads,updatedAt:new Date().toISOString()});
  await put(PATH,JSON.stringify(data),{access:'private',allowOverwrite:true});
- revalidateTag('smre-admin-data');adminMemoryCache={data,expiresAt:Date.now()+ADMIN_CACHE_MS};return data;
+ revalidateTag('smre-admin-data');
+ revalidatePath('/agents');
+ revalidatePath('/agents/[slug]','page');
+ return data;
 }
 export async function addLead(input:Omit<AdminLead,'id'|'createdAt'|'status'>){
  const current=await readFresh();
