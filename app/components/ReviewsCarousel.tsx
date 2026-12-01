@@ -72,7 +72,8 @@ export function ReviewsCarousel(){
     setPhysicalIndex(index=>index+direction);
   };
 
-  const finishTransition=()=>{
+  const finishTransition=(event:React.TransitionEvent<HTMLDivElement>)=>{
+    if(event.target!==event.currentTarget || event.propertyName!=='transform')return;
     if(count<2)return;
     if(physicalIndex===0){
       setTransitionEnabled(false);
@@ -167,7 +168,7 @@ export function ReviewsCarousel(){
       <div className="review-stage">
         <button className="review-arrow" aria-label="Previous review" onClick={()=>advance(-1)}>←</button>
         <div className="review-carousel-viewport" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd} aria-label="Client reviews">
-          <div className="review-track" onTransitionEnd={finishTransition} style={{transform:`translateX(-${physicalIndex*100/(count+2)}%)`,transition:transitionEnabled?'transform 550ms ease':'none'}}>
+          <div className="review-track" onTransitionEnd={finishTransition} style={{transform:`translateX(-${physicalIndex*100}%)`,transition:transitionEnabled?'transform 550ms ease':'none'}}>
           {slides.map((item,i)=><div className="review-slide" key={`${item.id || item.author}-slide-${i}`}>
             <blockquote className="review-quote">
               <div className="stars" aria-label={`${item.rating} out of 5 stars`}>{'★'.repeat(Math.max(0,Math.round(item.rating)))}</div>
