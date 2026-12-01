@@ -381,3 +381,5 @@
 .about-v2-more-areas{font-size:12px;line-height:1.6;color:var(--muted);margin:13px 0 0}
 @media(max-width:900px){.about-v2-feedback-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.about-v2-feedback{padding-top:0;padding-bottom:42px}.about-v2-feedback-grid{grid-template-columns:1fr;gap:10px}.about-v2-feedback-grid blockquote{padding:18px}}
+
+.agent-bio p,.person-bio p{margin:0 0 1em}.agent-bio p:last-child,.person-bio p:last-child{margin-bottom:0}
