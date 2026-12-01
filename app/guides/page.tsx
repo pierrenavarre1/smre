@@ -24,7 +24,7 @@ export default async function Guides(){
   if(other.length)sections.push({title:'More Guides',category:'OTHER',items:other} as any);
 
   return <section className="section container guides-page">
-    <header className="guides-hero">
+    <header className="guides-hero">\n      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg" alt="Open Kansas farmland and rolling fields" /></div>
       <div className="guides-hero-copy">
         <h1>Real Estate Guides</h1>
         <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
@@ -36,7 +36,7 @@ export default async function Guides(){
           <div className="guide-category-title"><h2>{section.title}</h2><span>{section.items.length} {section.items.length===1?'guide':'guides'}</span></div>
         </div>
         <div className="guide-grid">{section.items.map(g=><Link href={`/guides/${g.slug}`} className="guide-card" key={g.slug}>
-          <h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
+          <div className="guide-card-photo"><img src={g.heroImage?.src || "/images/Hero for SMRE Web.png"} alt={g.heroImage?.alt || "Northeast Kansas real estate"} loading="lazy" /></div><h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
         </Link>)}</div>
       </section>)}
     </div>
