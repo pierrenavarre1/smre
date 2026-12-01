@@ -18,7 +18,8 @@ export const guides:Guide[]=[
 {
  slug:'pottawatomie-county-building-permits-zoning',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Architecture-villa-house-building-home-construction-542165.jpg",alt:"A house under construction, illustrating permitting and building work"},title:'Pottawatomie County Building Permits, Zoning & Building Codes',
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Architecture-villa-house-building-home-construction-542165.jpg",alt:"A house under construction, illustrating permitting and building work"},title:'Pottawatomie County Building Permits, Zoning & Building Codes',
  category:'COUNTY REGULATIONS',
  description:'What buyers and landowners should know about permits, zoning, building codes and rural construction in Pottawatomie County.',
  updated:'Reviewed October 2026',
@@ -37,7 +38,8 @@ export const guides:Guide[]=[
  slug:'buying-land-pottawatomie-county',
 
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
  title:'Buying Land in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'A practical due-diligence checklist for buying acreage, a homesite or development land in Pottawatomie County.',
@@ -56,7 +58,8 @@ export const guides:Guide[]=[
 {
  slug:'rural-water-vs-private-well',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Water_well_and_the_building_with_pumps_for_water_supply.jpg",alt:"A water well and pump building"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Water_well_and_the_building_with_pumps_for_water_supply.jpg",alt:"A water well and pump building"},contentVersion:2,
  title:'Rural Water vs. Private Well in Pottawatomie County',
  category:'LAND & ACREAGE',
  description:'What buyers should investigate when rural property has rural water or a private well.',
@@ -73,7 +76,8 @@ export const guides:Guide[]=[
 {
  slug:'septic-systems-rural-kansas',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Drain_field_in_progress.jpg",alt:"A residential septic drain field under construction"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Drain_field_in_progress.jpg",alt:"A residential septic drain field under construction"},contentVersion:2,
  title:'What to Know About Septic Systems in Rural Kansas',
  category:'LAND & ACREAGE',
  description:'The septic, soil and site questions to ask before buying rural property in Northeast Kansas.',
@@ -91,7 +95,8 @@ export const guides:Guide[]=[
  slug:'buying-acreage-near-st-marys',
 
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
  title:'Buying Acreage Near St. Marys, Kansas',
  category:'LOCAL BUYING',
  description:'A practical checklist for buyers considering homes, farms and acreage around St. Marys.',
@@ -108,7 +113,8 @@ export const guides:Guide[]=[
 {
  slug:'st-marys-housing-market',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Exterior_of_house.jpg",alt:"Exterior of a residential home"},title:'St. Marys, KS Housing Market',
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Exterior_of_house.jpg",alt:"Exterior of a residential home"},title:'St. Marys, KS Housing Market',
  category:'LOCAL MARKET',
  description:'A current, data-backed look at the St. Marys residential market, with context for what the numbers do and do not tell you.',
  updated:'Market snapshot: August 2026',
@@ -128,7 +134,8 @@ export const guides:Guide[]=[
 {
  slug:'wamego-housing-market',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Houses_for_sale_sign.jpg",alt:"Homes for sale sign"},title:'Wamego, KS Housing Market',
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Houses_for_sale_sign.jpg",alt:"Homes for sale sign"},title:'Wamego, KS Housing Market',
  category:'LOCAL MARKET',
  description:'A current public-data snapshot of the Wamego housing market and what local buyers and sellers should take from it.',
  updated:'Market snapshot: August 2026',
@@ -148,7 +155,8 @@ export const guides:Guide[]=[
 {
  slug:'buying-home-between-topeka-and-manhattan',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Living_Room_-_House.jpg",alt:"Interior living room in a home"},title:'Buying a Home Between Topeka and Manhattan',
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Living_Room_-_House.jpg",alt:"Interior living room in a home"},title:'Buying a Home Between Topeka and Manhattan',
  category:'LOCAL BUYING',
  description:'How to approach a home search across St. Marys, Wamego, Topeka, Manhattan and the communities between them.',
  updated:'Reviewed October 2026',
@@ -163,7 +171,8 @@ export const guides:Guide[]=[
 {
  slug:'selling-home-st-marys',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/For_Sale_Sign.jpg",alt:"For sale sign in a yard"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/For_Sale_Sign.jpg",alt:"For sale sign in a yard"},contentVersion:2,
  title:'Selling a Home in St. Marys',
  category:'LOCAL SELLING',
  description:'A practical guide to evaluating, preparing, pricing and marketing a home for sale in St. Marys.',
@@ -186,7 +195,8 @@ export const guides:Guide[]=[
 {
  slug:'first-time-home-buyer-northeast-kansas',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/House_for_sale.jpg",alt:"A house offered for sale"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/House_for_sale.jpg",alt:"A house offered for sale"},contentVersion:2,
  title:'Buying Your First Home in Northeast Kansas',
  category:'LOCAL BUYING',
  description:'A practical starting point for first-time buyers shopping in St. Marys, Wamego, Topeka, Manhattan and nearby communities.',
@@ -205,7 +215,8 @@ export const guides:Guide[]=[
 {
  slug:'buying-land-northeast-kansas',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
  title:'Buying Land in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'Questions to answer before buying acreage, a homesite or investment land in Northeast Kansas.',
@@ -223,7 +234,8 @@ export const guides:Guide[]=[
  slug:'five-acres-pottawatomie-county',
 
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg",alt:"Kansas farmland and open acreage"},contentVersion:2,
  title:'What Does 5 Acres Actually Get You in Pottawatomie County?',
  category:'LAND & ACREAGE',
  description:'Five acres can mean very different things depending on zoning, utilities, access and the property itself.',
@@ -241,7 +253,8 @@ export const guides:Guide[]=[
  slug:'building-on-acreage-northeast-kansas',
 
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/HouseUnderConstruction.jpg",alt:"A house under construction"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/HouseUnderConstruction.jpg",alt:"A house under construction"},contentVersion:2,
  title:'Building on Acreage in Northeast Kansas',
  category:'LAND & ACREAGE',
  description:'A practical look at zoning, dwelling limits, roads, water, septic and site planning before building on rural land in Northeast Kansas.',
@@ -261,7 +274,8 @@ export const guides:Guide[]=[
 {
  slug:'home-selling-process-step-by-step',
  
- heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Houses_for_sale_sign.jpg",alt:"Homes for sale sign"},contentVersion:2,
+ 
+ contentVersion:3,heroImage:{src:"https://commons.wikimedia.org/wiki/Special:FilePath/Houses_for_sale_sign.jpg",alt:"Homes for sale sign"},contentVersion:2,
  title:'Understanding the Home-Selling Process',
  category:'LOCAL SELLING',
  description:'A step-by-step explanation of preparing, listing, negotiating and closing on a home in Northeast Kansas.',
