@@ -50,10 +50,24 @@ export function ReviewsCarousel(){
   const activeIndex=count ? Math.min(currentIndex,count-1) : 0;
   const slides=count>1 ? [reviews[count-1],...reviews,reviews[0]] : reviews;
 
+  const jumpToSlide=(slideIndex:number)=>{
+    const viewport=viewportRef.current;
+    if(!viewport)return;
+    const previousBehavior=viewport.style.scrollBehavior;
+    const previousSnap=viewport.style.scrollSnapType;
+    viewport.style.scrollBehavior='auto';
+    viewport.style.scrollSnapType='none';
+    viewport.scrollLeft=slideIndex*viewport.clientWidth;
+    window.requestAnimationFrame(()=>{
+      viewport.style.scrollSnapType=previousSnap || 'x mandatory';
+      viewport.style.scrollBehavior=previousBehavior || 'smooth';
+    });
+  };
+
   useEffect(()=>{
     const viewport=viewportRef.current;
     if(!viewport || !count)return;
-    viewport.scrollLeft=viewport.clientWidth;
+    jumpToSlide(1);
   },[count]);
 
   const scrollToSlide=(slideIndex:number)=>{
@@ -99,10 +113,10 @@ export function ReviewsCarousel(){
     let next=rawIndex-1;
     if(count>1 && rawIndex===0){
       next=count-1;
-      node.scrollLeft=count*node.clientWidth;
+      jumpToSlide(count);
     } else if(count>1 && rawIndex===count+1){
       next=0;
-      node.scrollLeft=node.clientWidth;
+      jumpToSlide(1);
     } else {
       next=Math.max(0,Math.min(count-1,next));
     }
