@@ -24,11 +24,12 @@ export default async function Guides(){
   if(other.length)sections.push({title:'More Guides',category:'OTHER',items:other} as any);
 
   return <section className="section container guides-page">
-    <header className="guides-hero">\n      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg" alt="Open Kansas farmland and rolling fields" /></div>
+    <header className="guides-hero">
       <div className="guides-hero-copy">
         <h1>Real Estate Guides</h1>
         <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
       </div>
+      <div className="guides-hero-photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kansas_Farmland_4891551781.jpg" alt="Open Kansas farmland and rolling fields" /></div>
     </header>
     <div className="guides-sections">
       {sections.map(section=><section className="guide-category" key={section.category}>
