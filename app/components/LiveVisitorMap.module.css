@@ -1,0 +1,20 @@
+.panel{margin:22px 0 28px;padding:22px;border:1px solid #e0e5eb;border-radius:5px;background:#fff}
+.heading{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.heading h2{margin:0;font-family:var(--serif);font-size:24px;font-weight:400;color:var(--navy)}
+.count{display:flex;align-items:baseline;gap:8px;color:var(--navy)}
+.count strong{font:400 32px/1 var(--serif)}
+.count span,.note,.footer{font-size:12px;color:var(--muted)}
+.note{margin:10px 0 16px}
+.map{overflow:hidden;border:1px solid #e0e5eb;border-radius:4px;background:#f7f8fa}
+.map svg{display:block;width:100%;height:auto;max-height:420px}
+.land{fill:#e8edf2;stroke:#cbd4de;stroke-width:2}
+.dot{fill:#101747;stroke:#fff;stroke-width:3}
+.cities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:14px}
+.cities>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #e7eaf0;font-size:12px}
+.cities span{display:flex;align-items:center;gap:8px;min-width:0}
+.cities i{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#101747}
+.cities strong{font-variant-numeric:tabular-nums}
+.empty{padding:22px 0;text-align:center;font-size:13px;color:var(--muted)}
+.footer{margin:14px 0 0}
+@media(max-width:700px){.cities{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.panel{padding:16px}.cities{grid-template-columns:1fr}.heading h2{font-size:20px}}
