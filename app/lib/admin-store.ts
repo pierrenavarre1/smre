@@ -51,8 +51,13 @@ function normalize(data:Partial<AdminData>):AdminData{
   if(!seedGuide)return g;
   // Versioned editorial updates migrate existing Blob-backed guides once while
   // preserving later edits made through the admin guide editor.
-  if(seedGuide.contentVersion && (g.contentVersion||0)<seedGuide.contentVersion)return {...g,...seedGuide};
-  return {...seedGuide,...g};
+  const merged=seedGuide.contentVersion && (g.contentVersion||0)<seedGuide.contentVersion ? {...g,...seedGuide} : {...seedGuide,...g};
+  // Refresh guide imagery independently of editorial content so existing admin edits are preserved.
+  if(seedGuide.heroImageVersion && (g.heroImageVersion||0)<seedGuide.heroImageVersion){
+   merged.heroImage=seedGuide.heroImage;
+   merged.heroImageVersion=seedGuide.heroImageVersion;
+  }
+  return merged;
  });
  const savedGuideSlugs=new Set(guides.map((g:any)=>g.slug));
  for(const seedGuide of seed.guides){if(seedGuide.contentVersion && !savedGuideSlugs.has(seedGuide.slug))guides.push(seedGuide);}
