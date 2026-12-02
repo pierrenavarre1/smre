@@ -6,6 +6,7 @@ const PREFIX='analytics/live-visitors/';
 const TTL=2*60*1000;
 
 export async function POST(request:NextRequest){
+ if(process.env.VERCEL_ENV!=='production') return NextResponse.json({ok:true,tracked:false});
  try{
   const body=await request.json();
   const id=String(body?.id||'');
