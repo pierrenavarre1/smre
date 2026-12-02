@@ -27,7 +27,7 @@ export function LiveVisitorMap(){
     <text x="25" y="420" fill="#7b8492" fontSize="11">Approximate visitor city distribution · not street-level</text>
    </svg>
   </div>
-  {feed.cities.length?<div className="live-visitors-city-list">{feed.cities.sort((a,b)=>b.count-a.count).map(c=><div key={c.city+c.region+c.country}><span><i/>{c.city}{c.region?', '+c.region:''}{c.country&&c.country!=='US'?', '+c.country:''}</span><strong>{c.count}</strong></div>)}</div>:<p className="admin-muted live-visitors-empty">{feed.unavailable?'Live visitor storage is not available in this deployment yet.':'No active visitors with a city location right now.'}</p>}
-  <p className="admin-analytics-footnote">{updated?'Last checked '+updated.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}:'Waiting for first update…'}</p>
+  {feed.cities.length?<div className="live-visitors-city-list">{[...feed.cities].sort((a,b)=>b.count-a.count).map(c=><div key={c.city+c.region+c.country}><span><i/>{c.city}{c.region?', '+c.region:''}{c.country&&c.country!=='US'?', '+c.country:''}</span><strong>{c.count}</strong></div>)}</div>:<p className="admin-muted live-visitors-empty">{feed.unavailable?'Live visitor storage is not available in this deployment yet.':'No active visitors with a city location right now.'}</p>}
+  <p className="admin-analytics-footnote">{updated ? 'Last checked '+updated.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}) : 'Waiting for first update…'}</p>
  </section>;
 }
