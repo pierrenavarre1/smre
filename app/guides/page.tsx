@@ -30,7 +30,7 @@ export default async function Guides(){
           <h1>Real Estate Guides</h1>
           <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
         </div>
-        <div className="guides-hero-image" role="img" aria-label="Open Kansas pasture and agricultural land" />
+        <div className="guides-hero-image" role="img" aria-label="A welcoming Northeast Kansas home with a covered porch and mature landscaping" />
       </div>
     </header>
     <div className="guides-content">
@@ -40,7 +40,7 @@ export default async function Guides(){
           <div className="guide-category-title"><h2>{section.title}</h2><span>{section.items.length} {section.items.length===1?'guide':'guides'}</span></div>
         </div>
         <div className="guide-grid">{section.items.map(g=><Link href={`/guides/${g.slug}`} className="guide-card" key={g.slug}>
-          <div className="guide-card-photo"><img src={g.heroImage?.src || "/images/Hero for SMRE Web.png"} alt={g.heroImage?.alt || "Northeast Kansas real estate"} loading="lazy" /></div><h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
+          <div className="guide-card-photo"><img src={g.heroImage?.src || "/images/guides/real-estate-guides-hero.png"} alt={g.heroImage?.alt || "Northeast Kansas real estate"} loading="lazy" /></div><h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
         </Link>)}</div>
       </section>)}
     </div>
