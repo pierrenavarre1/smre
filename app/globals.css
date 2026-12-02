@@ -406,7 +406,7 @@
 
 /* Guides page hero now follows the Local Resources split-hero treatment */
 .guides-page{padding:0 0 82px}
-.guides-hero{background:#f5f2eb;position:relative;display:block;width:100%;max-width:none;margin:0 0 40px;padding:0;border:0}
+.guides-hero{background:#f5f2eb;position:relative;display:block;width:100%;max-width:none;margin:0;padding:0;border:0}
 .guides-hero-inner{width:100%;min-height:430px;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0;align-items:stretch}
 .guides-hero-copy{padding:70px max(28px,calc((100vw - 1160px)/2)) 64px max(28px,calc((100vw - 1160px)/2));align-self:center}
 .guides-hero-copy h1{font:400 clamp(40px,5.2vw,64px)/1.03 var(--serif);letter-spacing:-.04em;color:var(--navy);margin:0 0 18px;max-width:600px}
