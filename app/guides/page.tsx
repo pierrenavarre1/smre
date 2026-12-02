@@ -29,7 +29,7 @@ export default async function Guides(){
         <div className="guides-hero-copy">
           <h1>Real Estate Guides</h1>
           <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
-          <GuideTopicLinks />    </nav>
+          <GuideTopicLinks />
         </div>
         <div className="guides-hero-image" role="img" aria-label="A welcoming Northeast Kansas home with a covered porch and mature landscaping" />
       </div>
