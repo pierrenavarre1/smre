@@ -31,15 +31,15 @@ export default async function Guides(){
           <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
           <nav className="guides-topic-links" aria-label="Browse guide topics">
             <a href="#guide-category-local-buying">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></svg>
               <span>Buying</span>
             </a>
             <a href="#guide-category-local-selling">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="15" r="4" /><path d="m11 12 8-8m-3 0h3v3M5 18l-2 2" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4" /><path d="m11 11 9 9m-4-4 2-2m-5-1 2-2" /></svg>
               <span>Selling</span>
             </a>
             <a href="#guide-category-land-acreage">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20c2-4 4-6 7-6s5 2 7 6M7 14c-2-2-2-5 0-7 2 2 2 5 0 7ZM16 13c-1-3 0-6 3-8 1 3 0 6-3 8ZM12 20V11" /></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-7" /><path d="M7 15a5 5 0 0 1-1-9.9A6 6 0 0 1 17.5 4 5 5 0 0 1 18 14.9" /><path d="M8 12h8" /></svg>
               <span>Land &amp; acreage</span>
             </a>
           </nav>
