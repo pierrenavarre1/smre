@@ -438,3 +438,32 @@
   .guides-hero-inner{width:100%}
   .guides-hero-copy{padding:32px 20px 24px}
 }
+
+
+/* Final desktop guides hero alignment: equal-height split with balanced copy. */
+@media(min-width:851px){
+  .guides-page .guides-hero-inner{
+    height:420px;
+    min-height:420px;
+    align-items:stretch;
+  }
+  .guides-page .guides-hero-copy{
+    box-sizing:border-box;
+    height:420px;
+    min-height:420px;
+    align-self:stretch;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    padding:48px max(28px,calc((50vw - 580px)/2));
+  }
+  .guides-page .guides-hero-image{
+    display:block;
+    width:100%;
+    height:420px;
+    min-height:420px;
+    align-self:stretch;
+    background-size:cover;
+    background-position:center;
+  }
+}
