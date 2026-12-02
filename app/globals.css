@@ -661,3 +661,21 @@
     height:17px;
   }
 }
+
+
+/* Live visitor city map in Admin Analytics */
+.live-visitors-panel{margin:22px 0 28px}
+.live-visitors-count{display:flex;align-items:baseline;gap:8px;color:var(--navy)}
+.live-visitors-count strong{font:400 32px/1 var(--serif)}
+.live-visitors-count span{font-size:11px;color:var(--muted)}
+.live-visitors-note{font-size:12px;margin:0 0 15px}
+.live-visitors-map{width:100%;overflow:hidden;border:1px solid #e0e5eb;border-radius:4px;background:#f7f8fa}
+.live-visitors-map svg{display:block;width:100%;height:auto;max-height:440px}
+.live-visitors-city-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px;margin-top:15px}
+.live-visitors-city-list>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:12px}
+.live-visitors-city-list span{display:flex;align-items:center;gap:8px;min-width:0}
+.live-visitors-city-list i{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#0f1447}
+.live-visitors-city-list strong{font-variant-numeric:tabular-nums}
+.live-visitors-empty{padding:22px 0;text-align:center;font-size:13px}
+@media(max-width:700px){.live-visitors-city-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.live-visitors-city-list{grid-template-columns:1fr}}
