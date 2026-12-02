@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { GuideCardLink, GuideTopicLinks } from '../components/GuideAnalyticsLinks';
 import { getAdminData } from '../lib/admin-store';
 
 export const metadata={title:'Real Estate Guides',description:'Practical guides for buying, selling and owning property in St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.'};
@@ -29,20 +29,7 @@ export default async function Guides(){
         <div className="guides-hero-copy">
           <h1>Real Estate Guides</h1>
           <p>Practical answers for buying, selling and owning property across Northeast Kansas.</p>
-          <nav className="guides-topic-links" aria-label="Browse guide topics">
-            <a href="#guide-category-local-buying">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7" /><path d="M5 9v11h14V9M9 20v-6h6v6" /></svg>
-              <span>Buying</span>
-            </a>
-            <a href="#guide-category-local-selling">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4" /><path d="m11 11 9 9m-4-4 2-2m-5-1 2-2" /></svg>
-              <span>Selling</span>
-            </a>
-            <a href="#guide-category-land-acreage">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-7" /><path d="M7 15a5 5 0 0 1-1-9.9A6 6 0 0 1 17.5 4 5 5 0 0 1 18 14.9" /><path d="M8 12h8" /></svg>
-              <span>Land &amp; acreage</span>
-            </a>
-          </nav>
+          <GuideTopicLinks />    </nav>
         </div>
         <div className="guides-hero-image" role="img" aria-label="A welcoming Northeast Kansas home with a covered porch and mature landscaping" />
       </div>
@@ -53,9 +40,9 @@ export default async function Guides(){
         <div className="guide-category-heading">
           <div className="guide-category-title"><h2>{section.title}</h2><span>{section.items.length} {section.items.length===1?'guide':'guides'}</span></div>
         </div>
-        <div className="guide-grid">{section.items.map(g=><Link href={`/guides/${g.slug}`} className="guide-card" key={g.slug}>
+        <div className="guide-grid">{section.items.map(g=><GuideCardLink href={`/guides/${g.slug}`} slug={g.slug} title={g.title} className="guide-card" key={g.slug}>
           <div className="guide-card-photo"><img src={g.heroImage?.src || "/images/guides/real-estate-guides-hero.png"} alt={g.heroImage?.alt || "Northeast Kansas real estate"} loading="lazy" /></div><h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
-        </Link>)}</div>
+        </GuideCardLink>)}</div>
       </section>)}
     </div>
     </div>
