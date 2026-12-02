@@ -546,3 +546,68 @@
     padding:24px 20px 0;
   }
 }
+
+
+/* Guides index: give the photography more presence and the cards more room. */
+.guides-page .guide-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+.guides-page .guide-card{
+  min-height:0;
+  padding:0;
+  border:1px solid #e3e4e5;
+  border-radius:4px;
+  overflow:hidden;
+  background:#fff;
+  display:flex;
+  flex-direction:column;
+}
+.guides-page .guide-card-photo{
+  height:205px;
+  margin:0;
+  flex:0 0 auto;
+  background:#f2f2ef;
+}
+.guides-page .guide-card-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .35s ease;
+}
+.guides-page .guide-card:hover .guide-card-photo img{
+  transform:scale(1.025);
+}
+.guides-page .guide-card h3{
+  padding:0 25px;
+  margin:22px 0 12px;
+  font-size:25px;
+  line-height:1.18;
+}
+.guides-page .guide-card>p{
+  padding:0 25px;
+  font-size:14px;
+  line-height:1.65;
+}
+.guides-page .guide-card .guide-link{
+  margin: auto 25px 0;
+  padding:25px 0 24px;
+  font-size:12px;
+}
+.guides-page .guide-card:hover{
+  background:#fff;
+  border-color:#c9b17f;
+  box-shadow:0 8px 24px rgba(22,31,52,.07);
+}
+@media(max-width:900px){
+  .guides-page .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .guides-page .guide-card-photo{height:190px}
+}
+@media(max-width:600px){
+  .guides-page .guide-grid{grid-template-columns:1fr;gap:16px}
+  .guides-page .guide-card-photo{height:220px}
+  .guides-page .guide-card h3{font-size:24px;padding:0 20px;margin:19px 0 10px}
+  .guides-page .guide-card>p{padding:0 20px}
+  .guides-page .guide-card .guide-link{margin-left:20px;margin-right:20px;padding:20px 0}
+}
