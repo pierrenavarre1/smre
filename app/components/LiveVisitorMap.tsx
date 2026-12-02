@@ -13,7 +13,7 @@ export function LiveVisitorMap(){
   load();const timer=window.setInterval(load,20000);
   return()=>{alive=false;window.clearInterval(timer)};
  },[]);
- const positions=feed.cities.map(c=>({...c,x:Math.max(28,Math.min(730,(c.lon+125)*11.2)),y:Math.max(30,Math.min(410,(50-c.lat)*15.2))}));
+ const positions=feed.cities.map(c=>({...c,x:Math.max(28,Math.min(730,80+(c.lon+125)*10.2)),y:Math.max(30,Math.min(410,65+(50-c.lat)*12.2))}));
  return <section className="admin-analytics-panel live-visitors-panel">
   <div className="admin-analytics-panel-head"><div><p className="eyebrow">LIVE WEBSITE ACTIVITY</p><h2>Visitors right now</h2></div><div className="live-visitors-count"><strong>{feed.active}</strong><span>active now</span></div></div>
   <p className="admin-muted live-visitors-note">Approximate city locations based on network data. Updated every 20 seconds. No GPS or exact addresses are collected.</p>
