@@ -535,3 +535,14 @@
     min-height:240px;
   }
 }
+
+
+/* Give the guide categories a deliberate breathing space below the hero. */
+.guides-page .guides-content{
+  padding:32px 24px 0;
+}
+@media(max-width:560px){
+  .guides-page .guides-content{
+    padding:24px 20px 0;
+  }
+}
