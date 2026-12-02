@@ -13,6 +13,7 @@ import { ChatBubble } from './components/ChatBubble';
 import { MobileMenu } from './components/MobileMenu';
 import { ExploreMenu } from './components/ExploreMenu';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
+import { LiveVisitorHeartbeat } from './components/LiveVisitorHeartbeat';
 
 export const dynamic = 'force-dynamic';
 
@@ -106,6 +107,7 @@ window.widgetTracker("create", "WT-WOVYXUPG"); window.widgetTracker("send", "pag
         <span>Equal Housing Opportunity · MLS attribution and disclosures appear wherever IDX listings are displayed.</span>
       </div>
     </footer>
+    <LiveVisitorHeartbeat />
     <ChatBubble />
     <ExitIntentPopup />
     <Analytics />
