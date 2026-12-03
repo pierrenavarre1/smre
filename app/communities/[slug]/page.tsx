@@ -2,6 +2,40 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { SharePage } from '../../components/SharePage';
 
+const communityReading:Record<string,{label:string;href:string}[]>={
+  'st-marys':[
+    {label:'St. Marys Housing Market',href:'/guides/st-marys-housing-market'},
+    {label:'Selling a Home in St. Marys',href:'/guides/selling-home-st-marys'},
+    {label:'Home Appraisals Explained',href:'/real-estate-blog/3-things-to-know-about-the-home-appraisal'},
+    {label:'Preparing and Pricing Your Home for Sale',href:'/real-estate-blog/the-ultimate-guide-to-selling-your-home-quickly'}
+  ],
+  'wamego':[
+    {label:'Wamego Housing Market',href:'/guides/wamego-housing-market'},
+    {label:'Buying a Home Between Topeka and Manhattan',href:'/guides/buying-home-between-topeka-and-manhattan'},
+    {label:'Home Appraisals Explained',href:'/real-estate-blog/3-things-to-know-about-the-home-appraisal'}
+  ],
+  'manhattan':[
+    {label:'Buying a Home Between Topeka and Manhattan',href:'/guides/buying-home-between-topeka-and-manhattan'},
+    {label:'Homebuying Due Diligence',href:'/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important'},
+    {label:'How to Evaluate a Housing Market',href:'/real-estate-blog/top-housing-markets-to-watch-in-2025-where-should-investors-focus'}
+  ],
+  'topeka':[
+    {label:'Buying a Home Between Topeka and Manhattan',href:'/guides/buying-home-between-topeka-and-manhattan'},
+    {label:'Homebuying Due Diligence',href:'/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important'},
+    {label:'Preparing and Pricing Your Home for Sale',href:'/real-estate-blog/the-ultimate-guide-to-selling-your-home-quickly'}
+  ],
+  'rossville':[
+    {label:'Buying a Home Between Topeka and Manhattan',href:'/guides/buying-home-between-topeka-and-manhattan'},
+    {label:'Homebuying Due Diligence',href:'/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important'},
+    {label:'Preparing and Pricing Your Home for Sale',href:'/real-estate-blog/the-ultimate-guide-to-selling-your-home-quickly'}
+  ],
+  'silver-lake':[
+    {label:'Buying a Home Between Topeka and Manhattan',href:'/guides/buying-home-between-topeka-and-manhattan'},
+    {label:'Homebuying Due Diligence',href:'/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important'},
+    {label:'Home Appraisals Explained',href:'/real-estate-blog/3-things-to-know-about-the-home-appraisal'}
+  ]
+};
+
 type Community = {
   name:string; slug:string; intro:string; localFocus:string; smreFit:string;
   photo:string; photoAlt:string; schools:{label:string;href:string;note?:string}[]; amenities:{label:string;href:string}[]; highlights:string[]; attractions:{label:string;href:string}[]; resources:{label:string;href:string}[];
@@ -61,6 +95,12 @@ export default async function CommunityPage({params}:{params:Promise<{slug:strin
    .community-info-panel a{color:var(--navy);font-weight:650;text-decoration:underline;text-underline-offset:2px}
    .community-info-panel small{display:block;color:#737b85;font-size:11px;margin-top:2px}
    .community-attractions a{padding:11px 0;border-bottom:1px solid #d9dce1;font-size:13px;line-height:1.5;color:#4d5663;text-decoration:none}.community-attractions a:hover{color:var(--navy);text-decoration:underline}
+   .community-reading{padding:30px 32px;margin:0 0 38px;border:1px solid #d9dce1;background:#fff}
+   .community-reading h2{font:400 30px/1.15 var(--serif);color:var(--navy);margin:0 0 8px}
+   .community-reading>p{font-size:14px;line-height:1.7;color:#5c6470;margin:0 0 16px}
+   .community-reading-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px}
+   .community-reading-links a{display:block;padding:12px 0;border-bottom:1px solid #e2e5e8;color:var(--navy);font-size:14px;font-weight:650;line-height:1.45;text-decoration:none}
+   .community-reading-links a:hover{text-decoration:underline;text-underline-offset:3px}
    .community-listings{background:var(--navy);border:0;color:#fff}
    .community-listings h2{color:#fff}
    .community-listings p{color:#fff;opacity:.84}
@@ -84,7 +124,7 @@ export default async function CommunityPage({params}:{params:Promise<{slug:strin
    .community-more .tag-list a{border:1px solid #d9dce1;border-radius:30px;padding:9px 14px;color:var(--navy);text-decoration:none;font-size:13px}
    .community-more .tag-list a:hover{background:#f5f2eb}
    .community-footer-links{font-size:14px;color:#5c6470;margin-top:28px}
-   @media(max-width:760px){.community-hero{grid-template-columns:1fr}.community-hero-copy{padding:48px 24px 34px}.community-hero-photo{min-height:240px;order:-1}.community-content{padding:0 20px}.community-facts{grid-template-columns:1fr;margin:26px 0 24px;gap:8px}.community-attractions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}.community-columns{grid-template-columns:1fr;gap:30px;margin-bottom:34px}.community-info-grid{grid-template-columns:1fr;gap:12px}.community-info-panel{padding:22px 20px}.community-links-panel{padding:24px 20px}.community-resource-links{grid-template-columns:1fr}.community-listings{align-items:stretch;flex-direction:column;padding:22px;gap:16px}.community-listings>div{width:100%}.community-listings h2{font-size:28px;line-height:1.15}.community-listings p{font-size:15px;line-height:1.55}.community-listings .button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center}.community-attractions{grid-template-columns:1fr;gap:8px}.community-attractions a,.community-resource-links a{display:flex;align-items:center;min-height:46px;padding:12px 14px;background:#fff;border:1px solid #e0ded8;font-size:14px;line-height:1.4}.community-attractions a:after,.community-resource-links a:after{content:"";display:none}.community-resource-links{gap:8px}.community-links-panel{padding:22px 18px}.community-next{grid-template-columns:1fr;gap:12px}.community-next section{padding:22px 20px}.community-next .community-action{display:flex;width:100%;margin-top:16px;min-height:48px}}
+   @media(max-width:760px){.community-reading{padding:24px 20px}.community-reading-links{grid-template-columns:1fr}.community-hero{grid-template-columns:1fr}.community-hero-copy{padding:48px 24px 34px}.community-hero-photo{min-height:240px;order:-1}.community-content{padding:0 20px}.community-facts{grid-template-columns:1fr;margin:26px 0 24px;gap:8px}.community-attractions{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px}.community-columns{grid-template-columns:1fr;gap:30px;margin-bottom:34px}.community-info-grid{grid-template-columns:1fr;gap:12px}.community-info-panel{padding:22px 20px}.community-links-panel{padding:24px 20px}.community-resource-links{grid-template-columns:1fr}.community-listings{align-items:stretch;flex-direction:column;padding:22px;gap:16px}.community-listings>div{width:100%}.community-listings h2{font-size:28px;line-height:1.15}.community-listings p{font-size:15px;line-height:1.55}.community-listings .button{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center}.community-attractions{grid-template-columns:1fr;gap:8px}.community-attractions a,.community-resource-links a{display:flex;align-items:center;min-height:46px;padding:12px 14px;background:#fff;border:1px solid #e0ded8;font-size:14px;line-height:1.4}.community-attractions a:after,.community-resource-links a:after{content:"";display:none}.community-resource-links{gap:8px}.community-links-panel{padding:22px 18px}.community-next{grid-template-columns:1fr;gap:12px}.community-next section{padding:22px 20px}.community-next .community-action{display:flex;width:100%;margin-top:16px;min-height:48px}}
   `}</style>
   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}} />
   <section className={`community-hero${community.photo?'':' community-hero-no-photo'}`}>
@@ -104,6 +144,7 @@ export default async function CommunityPage({params}:{params:Promise<{slug:strin
     <section><h2>Buying or selling in {community.name}</h2><p>{community.localFocus}</p></section>
     <section><h2>Local guidance, practical advice</h2><p>{community.smreFit}</p></section>
    </div>
+   <section className="community-reading"><h2>Real estate articles for {community.name} buyers and sellers</h2><p>Local market information and practical advice to help you make informed property decisions.</p><div className="community-reading-links">{(communityReading[community.slug]||[]).map(item=><Link key={item.href} href={item.href}>{item.label} →</Link>)}</div></section>
    <div className="community-info-grid">
     <section className="community-info-panel"><h2>Schools</h2><ul>{community.schools.map(item=><li key={item.label}><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a>{item.note&&<small>{item.note}</small>}</li>)}</ul><p className="community-footer-links">School attendance areas and enrollment eligibility depend on the property address. Confirm directly with the district.</p></section>
     <section className="community-info-panel"><h2>Healthcare, parks & amenities</h2><ul>{community.amenities.map(item=><li key={item.label}><a href={item.href} target="_blank" rel="noopener noreferrer">{item.label}</a></li>)}</ul></section>
