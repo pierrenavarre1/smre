@@ -6,6 +6,7 @@ export type BlogSection = {
 
 export type BlogArticle = {
   slug: string;
+  image: string;
   title: string;
   cardTitle: string;
   description: string;
