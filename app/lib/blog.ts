@@ -21,6 +21,7 @@ export type BlogArticle = {
 export const blogArticles: BlogArticle[] = [
   {
     slug: 'the-real-estate-commission-a-detailed-explanation',
+    image: '/images/real-estate-commissions-explained.png',
     title: 'Real Estate Commissions Explained: What Buyers and Sellers Should Know',
     cardTitle: 'Real Estate Commissions, Explained',
     description: 'A straightforward look at how real estate compensation works, what services may be included, and what buyers and sellers should discuss before signing an agreement.',
@@ -64,6 +65,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'what-is-due-diligence-when-buying-a-home-and-why-its-so-important',
+    image: '/images/homebuying-due-diligence-checklist.png',
     title: 'Homebuying Due Diligence: What to Check Before You Close',
     cardTitle: 'What Due Diligence Really Means',
     description: 'A practical checklist for investigating a home, its condition, title, utilities, and the terms of your purchase before deadlines pass.',
@@ -102,6 +104,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'smart-strategies-to-save-for-a-down-payment-on-your-dream-home',
+    image: '/images/saving-for-a-home-down-payment.png',
     title: 'Practical Ways to Save for a Home Down Payment',
     cardTitle: 'Saving for a Down Payment',
     description: 'Build a realistic savings plan, understand loan options, and prepare for the full cost of buying a home.',
@@ -139,6 +142,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'top-housing-markets-to-watch-in-2025-where-should-investors-focus',
+    image: '/images/evaluating-a-housing-market.png',
     title: 'How to Evaluate a Housing Market Before You Invest',
     cardTitle: 'Evaluating a Housing Market',
     description: 'A practical framework for comparing housing markets, rental demand, affordability, employment, and investment risk, with a Northeast Kansas perspective.',
@@ -173,6 +177,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: '3-things-to-know-about-the-home-appraisal',
+    image: '/images/understanding-the-home-appraisal.png',
     title: 'Home Appraisals Explained: What Buyers and Sellers Should Know',
     cardTitle: 'Understanding the Home Appraisal',
     description: 'Learn what an appraiser evaluates, why an appraisal can differ from the contract price, and what options may be available when value comes in low.',
@@ -206,6 +211,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'the-ultimate-guide-to-selling-your-home-quickly',
+    image: '/images/preparing-to-sell-your-home.png',
     title: 'How to Prepare and Price Your Home for a Successful Sale',
     cardTitle: 'Preparing to Sell Your Home',
     description: 'A practical seller’s guide to pricing, preparation, photography, showings, and evaluating offers without relying on shortcuts or gimmicks.',
@@ -243,6 +249,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'the-8-seconds-youll-love-a-home',
+    image: '/images/first-impressions-of-a-home-interior.png',
     title: 'First Impressions Matter: How Buyers Experience a Home',
     cardTitle: 'The First Impression of a Home',
     description: 'Why the entry, lighting, upkeep, layout, and overall feel shape a buyer’s first impression, and how sellers can prepare without over-improving.',
@@ -276,6 +283,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'what-is-a-property-survey-exploring-its-importance-in-real-estate-transactions',
+    image: '/images/understanding-a-property-survey.png',
     title: 'Property Surveys Explained: Boundaries, Easements, and What Buyers Should Check',
     cardTitle: 'Understanding a Property Survey',
     description: 'Learn what a survey can show, how it differs from a deed or tax map, and why boundaries and easements matter when buying a home or acreage in Kansas.',
@@ -313,6 +321,7 @@ export const blogArticles: BlogArticle[] = [
   },
   {
     slug: 'the-importance-of-indoor-air-quality-how-to-keep-your-home-healthy-and-eco-friendly',
+    image: '/images/improving-indoor-air-quality.png',
     title: 'Indoor Air Quality at Home: Practical Ways to Keep Your Air Healthier',
     cardTitle: 'Improving Indoor Air Quality',
     description: 'Understand common indoor air concerns and practical ways to improve home air quality through source control, ventilation, moisture management, and filtration.',
