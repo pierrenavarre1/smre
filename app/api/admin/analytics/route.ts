@@ -86,7 +86,7 @@ export async function GET(request:NextRequest){
   return {...params,filter:`environment eq '${environment}'${existing?` and (${existing})`:''}`};
  };
  try{
-  const [total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,byPropertySearches,byLeadEvents]=await Promise.all([
+  const [total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,byListingAddresses,byPropertySearches,byLeadEvents]=await Promise.all([
    environment==='preview'
     ? query('visits/aggregate',scoped({...range,by:'environment',limit:'2'}))
     : query('visits/count',range),
@@ -99,12 +99,35 @@ export async function GET(request:NextRequest){
    optionalQuery('visits/aggregate',scoped({...range,by:'osName',limit:'20'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventName',limit:'30'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/listingId',filter:"eventName eq 'Listing View'",limit:'50'})),
+   optionalQuery('events/aggregate',scoped({...range,by:'eventData/street',filter:"eventName eq 'Listing View'",limit:'50'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/propertyType',filter:"eventName eq 'Property Search'",limit:'30'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/inquiryType',filter:"eventName eq 'Lead Submission'",limit:'20'}))
   ]);
   const listings=byListingViews?await getListings():[];
   const addressedListingViews=addListingAddresses(byListingViews,listingAddressIndex(listings));
-  return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews:addressedListingViews,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
+  const addressRows=Array.isArray(byListingAddresses?.data)?byListingAddresses.data:Array.isArray(byListingAddresses?.rows)?byListingAddresses.rows:Array.isArray(byListingAddresses)?byListingAddresses:[];
+  const addressById=new Map<string,string>();
+  for(const row of addressRows){
+   const address=String(row?.key??row?.street??row?.value??'').trim();
+   const id=String(row?.listingId??row?.listingID??'').trim();
+   if(id&&address)addressById.set(id.toLowerCase(),address);
+  }
+  const withDirectAddresses=(()=>{
+   const input=addressedListingViews;
+   const attach=(row:any)=>{
+    if(!row||typeof row!=='object')return row;
+    const direct=row.eventData?.street??row.street??row.listingAddress;
+    if(typeof direct==='string'&&direct.trim())return {...row,listingAddress:[direct,row.eventData?.city??row.city].filter(Boolean).join(', ')};
+    const id=String(row.key??row.listingId??'').trim().toLowerCase();
+    const address=addressById.get(id);
+    return address?{...row,listingAddress:address}:row;
+   };
+   if(Array.isArray(input?.data))return {...input,data:input.data.map(attach)};
+   if(Array.isArray(input?.rows))return {...input,rows:input.rows.map(attach)};
+   if(Array.isArray(input))return input.map(attach);
+   return input;
+  })();
+  return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews:withDirectAddresses,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
  }catch(error){
   console.error('Analytics query failed:',error);
   const detail=error instanceof Error?error.message:'Unknown analytics error';
