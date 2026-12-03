@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { blogArticles } from './lib/blog';
+import { guides } from './lib/guides';
 
 const base = 'https://www.smre.info';
 
-// Keep this list limited to stable, public pages with useful content.
-// Do not generate lastModified from the current time: it would tell search
-// engines that every page changed on every request.
+// Keep the public top-level pages explicit. Detail pages are sourced from
+// the same content registries used by their respective page routes so new
+// published articles are discoverable without maintaining a second slug list.
 const paths = [
   '/',
   '/about',
@@ -24,11 +25,14 @@ const paths = [
   '/communities/silver-lake',
   '/communities/manhattan',
   '/communities/topeka',
+  ...guides
+    .filter((guide) => !guide.draft)
+    .map((guide) => `/guides/${guide.slug}`),
   ...blogArticles.map((article) => `/real-estate-blog/${article.slug}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return paths.map((path) => ({
+  return [...new Set(paths)].map((path) => ({
     url: `${base}${path}`,
   }));
 }
