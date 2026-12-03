@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { blogArticles } from './lib/blog';
 
 const base = 'https://www.smre.info';
 
@@ -13,6 +14,7 @@ const paths = [
   '/valuation',
   '/contact',
   '/guides',
+  '/real-estate-blog',
   '/local-resources',
   '/communities',
   '/testimonials',
@@ -22,6 +24,7 @@ const paths = [
   '/communities/silver-lake',
   '/communities/manhattan',
   '/communities/topeka',
+  ...blogArticles.map((article) => `/real-estate-blog/${article.slug}`),
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
