@@ -11,7 +11,7 @@ const relatedBlogSlugs:Record<string,string[]>={
   'septic-systems-rural-kansas':['what-is-due-diligence-when-buying-a-home-and-why-its-so-important'],
   'buying-acreage-near-st-marys':['what-is-due-diligence-when-buying-a-home-and-why-its-so-important','what-is-a-property-survey-exploring-its-importance-in-real-estate-transactions'],
   'st-marys-housing-market':['3-things-to-know-about-the-home-appraisal','the-ultimate-guide-to-selling-your-home-quickly'],
-  'wamego-housing-market':['3-things-to-know-about-the-home-appraisal','how-to-evaluate-a-housing-market-before-you-invest'],
+  'wamego-housing-market':['3-things-to-know-about-the-home-appraisal','top-housing-markets-to-watch-in-2025-where-should-investors-focus'],
   'buying-home-between-topeka-and-manhattan':['what-is-due-diligence-when-buying-a-home-and-why-its-so-important','smart-strategies-to-save-for-a-down-payment-on-your-dream-home'],
   'selling-home-st-marys':['the-ultimate-guide-to-selling-your-home-quickly','the-real-estate-commission-a-detailed-explanation','3-things-to-know-about-the-home-appraisal'],
   'first-time-home-buyer-northeast-kansas':['smart-strategies-to-save-for-a-down-payment-on-your-dream-home','what-is-due-diligence-when-buying-a-home-and-why-its-so-important'],
