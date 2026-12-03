@@ -45,8 +45,10 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <style>{`
       .smre-blog-article{padding-bottom:76px}
-      .article-hero{background:#f5f2eb;padding:54px 24px 58px}
+      .article-hero{background:#f5f2eb;padding:0 24px 58px}
       .article-hero-inner{max-width:1080px;margin:0 auto}
+      .article-hero-image{display:block;width:100%;height:330px;object-fit:cover;object-position:center 48%;margin-bottom:36px}
+      .article-hero-copy{max-width:900px;margin:0 auto}
       .article-back{display:inline-block;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none;margin:0 0 30px}
       .article-back:hover{text-decoration:underline;text-underline-offset:3px}
       .article-hero h1{font:400 clamp(40px,5.5vw,64px)/1.05 var(--serif);letter-spacing:-.04em;color:var(--navy);max-width:900px;margin:0 0 18px}
@@ -70,13 +72,14 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       .article-cta h2{font:400 32px/1.15 var(--serif);color:var(--navy);margin:0 0 10px}
       .article-cta p{font-size:15px;line-height:1.75;color:#59616b;margin:0 0 18px}
       .article-cta .button{display:inline-block}
-      @media(max-width:600px){.article-hero{padding:40px 21px 42px}.article-back{margin-bottom:23px}.article-hero h1{font-size:43px}.article-deck{font-size:16px}.article-body-wrap{padding:0 20px}.article-body{padding:38px 0 20px}.article-body>.article-intro{font-size:17px}.article-section h2{font-size:29px}.article-cta{padding:25px 22px}}
+      @media(max-width:600px){.article-hero{padding:0 20px 42px}.article-hero-image{height:220px;margin-bottom:28px}.article-back{margin-bottom:23px}.article-hero h1{font-size:43px}.article-deck{font-size:16px}.article-body-wrap{padding:0 20px}.article-body{padding:38px 0 20px}.article-body>.article-intro{font-size:17px}.article-section h2{font-size:29px}.article-cta{padding:25px 22px}}
     `}</style>
     <section className="article-hero">
       <div className="article-hero-inner">
-        <Link className="article-back" href="/real-estate-blog">← All Articles</Link>
+        <img className="article-hero-image" src={article.image} alt={article.cardTitle} />
+        <div className="article-hero-copy"><Link className="article-back" href="/real-estate-blog">← All Articles</Link>
         <h1>{article.title}</h1>
-        <p className="article-deck">{article.description}</p>
+        <p className="article-deck">{article.description}</p></div>
       </div>
     </section>
     <div className="article-body-wrap">
