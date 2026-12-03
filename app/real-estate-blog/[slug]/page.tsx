@@ -49,10 +49,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       .article-hero-inner{max-width:1080px;margin:0 auto}
       .article-back{display:inline-block;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none;margin:0 0 30px}
       .article-back:hover{text-decoration:underline;text-underline-offset:3px}
-      .article-category{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#68717b;margin:0 0 14px}
       .article-hero h1{font:400 clamp(40px,5.5vw,64px)/1.05 var(--serif);letter-spacing:-.04em;color:var(--navy);max-width:900px;margin:0 0 18px}
       .article-deck{font-size:17px;line-height:1.75;color:#59616b;max-width:760px;margin:0}
-      .article-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;color:#6e7680;font-size:12px}
       .article-body-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
       .article-body{max-width:760px;padding:52px 0 26px}
       .article-body>.article-intro{font-size:18px;line-height:1.85;color:#3f4854;margin:0 0 38px}
@@ -77,10 +75,8 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     <section className="article-hero">
       <div className="article-hero-inner">
         <Link className="article-back" href="/real-estate-blog">← All Articles</Link>
-        <p className="article-category">{article.category}</p>
         <h1>{article.title}</h1>
         <p className="article-deck">{article.description}</p>
-        <div className="article-meta"><span>{article.readTime}</span><span>Originally published {article.originalDate}</span><span>Updated {article.updatedDate}</span></div>
       </div>
     </section>
     <div className="article-body-wrap">
@@ -93,7 +89,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
         </section>)}
         <div className="article-takeaway"><strong>The takeaway</strong><p>{article.takeaway}</p></div>
         {references.length ? <div className="article-references"><strong>Sources and further reading</strong><ul>{references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}</ul><p>Information is general in nature and may change. Confirm current requirements and obtain professional advice for your specific circumstances.</p></div> : null}
-        <div className="article-cta"><p className="article-category">QUESTIONS ABOUT BUYING OR SELLING?</p><h2>Talk with a local real estate professional.</h2><p>If you are buying, selling or weighing a property decision in Northeast Kansas, we are happy to help you sort through the questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
+        <div className="article-cta"><h2>Talk with a local real estate professional.</h2><p>If you are buying, selling or weighing a property decision in Northeast Kansas, we are happy to help you sort through the questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
       </article>
     </div>
   </main>;
