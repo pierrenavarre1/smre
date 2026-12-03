@@ -18,6 +18,8 @@ function dimensionText(value:unknown):string{
 }
 function label(r:Row):string{
  if(typeof r.listingAddress==='string'&&r.listingAddress.trim())return r.listingAddress.trim();
+ if(typeof r.street==='string'&&r.street.trim())return [r.street,r.city].filter(Boolean).join(', ');
+ if(r.eventData&&typeof r.eventData==='object'&&typeof (r.eventData as any).street==='string')return [(r.eventData as any).street,(r.eventData as any).city].filter(Boolean).join(', ');
  // Event dimensions may arrive as a JSON string or as an already-parsed object.
  // Handle both formats so useful values do not collapse into "Unspecified".
  if(typeof r.eventData==='string'){
