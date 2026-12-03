@@ -1,5 +1,6 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {isAdmin} from '../../../lib/admin-auth';
+import {getListings} from '../../../lib/listings';
 
 export const dynamic='force-dynamic';
 
@@ -28,6 +29,48 @@ async function query(path:string,params:Record<string,string>){
 }
 
 async function optionalQuery(path:string,params:Record<string,string>){try{return await query(path,params)}catch(error){console.warn('Optional analytics dimension unavailable:',path,error);return null}}
+
+function listingAddressIndex(listings:Awaited<ReturnType<typeof getListings>>){
+ const index=new Map<string,string>();
+ const add=(value:unknown,address:string)=>{
+  if(typeof value!=='string'||!value.trim())return;
+  const key=value.trim().toLowerCase();
+  index.set(key,address);
+  if(key.includes(':'))index.set(key.split(':').pop()!,address);
+ };
+ for(const listing of listings){
+  const street=[listing.StreetNumber,listing.StreetName].filter(Boolean).join(' ').trim();
+  if(!street)continue;
+  const address=[street,listing.City].filter(Boolean).join(', ');
+  add(listing.ListingId,address);
+  add(listing.ListingKey,address);
+  add(listing.MLSNumber,address);
+  const source=listing.MlsSource==='FHAR MLS'?'flinthills':'sunflower';
+  add(source+':'+listing.ListingId,address);
+  if(listing.MLSNumber)add(source+':'+listing.MLSNumber,address);
+ }
+ return index;
+}
+
+function addListingAddresses(input:any,index:Map<string,string>):any{
+ if(!input)return input;
+ const attach=(row:any)=>{
+  if(!row||typeof row!=='object')return row;
+  const candidates=[...(Array.isArray(row.keys)?row.keys:[]),row.key,row.listingId,row.eventData?.listingId,row.value]
+   .filter((value):value is string=>typeof value==='string');
+  for(const candidate of candidates){
+   const key=candidate.trim().toLowerCase();
+   const address=index.get(key)||index.get(key.includes(':')?key.split(':').pop()!:key);
+   if(address)return {...row,listingAddress:address};
+  }
+  return row;
+ };
+ if(Array.isArray(input))return input.map(attach);
+ if(Array.isArray(input.data))return {...input,data:input.data.map(attach)};
+ if(Array.isArray(input.rows))return {...input,rows:input.rows.map(attach)};
+ if(Array.isArray(input.results))return {...input,results:input.results.map(attach)};
+ return input;
+}
 
 export async function GET(request:NextRequest){
  if(!(await isAdmin())) return NextResponse.json({error:'Unauthorized'},{status:401});
@@ -59,7 +102,9 @@ export async function GET(request:NextRequest){
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/propertyType',filter:"eventName eq 'Property Search'",limit:'30'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/inquiryType',filter:"eventName eq 'Lead Submission'",limit:'20'}))
   ]);
-  return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
+  const listings=byListingViews?await getListings():[];
+  const addressedListingViews=addListingAddresses(byListingViews,listingAddressIndex(listings));
+  return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews:addressedListingViews,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
  }catch(error){
   console.error('Analytics query failed:',error);
   const detail=error instanceof Error?error.message:'Unknown analytics error';
