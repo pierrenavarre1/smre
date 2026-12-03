@@ -83,6 +83,7 @@ window.widgetTracker("create", "WT-WOVYXUPG"); window.widgetTracker("send", "pag
           <strong>Explore</strong>
           <Link href="/agents">Our Team</Link>
           <Link href="/guides">Guides</Link>
+          <Link href="/real-estate-blog">Real Estate Blog</Link>
           <Link href="/local-resources">Local Resources</Link>
           <Link href="/communities">Communities</Link>
           <Link href="/about">About SMRE</Link>
