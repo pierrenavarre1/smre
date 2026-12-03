@@ -17,7 +17,7 @@ export function ListingViewTracker({
 }) {
   const sent = useRef(false);
   useEffect(() => {
-    track('Listing View', { listingId, street, city, state, postalCode, propertyType });
+    track('Listing View', { listingId: [street, city].filter(Boolean).join(', '), mlsNumber: listingId, street, city, state, postalCode, propertyType });
     if (sent.current) return;
     sent.current = true;
     sendFubPropertyView({
