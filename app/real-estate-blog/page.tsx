@@ -12,7 +12,6 @@ export default function RealEstateBlogPage() {
       .smre-blog{padding-bottom:76px}
       .blog-hero{background:#f5f2eb;padding:76px 24px 70px}
       .blog-hero-inner{max-width:1160px;margin:0 auto}
-      .blog-hero .eyebrow{margin:0 0 16px}
       .blog-hero h1{font:400 clamp(42px,6vw,68px)/1.04 var(--serif);letter-spacing:-.04em;color:var(--navy);max-width:760px;margin:0 0 18px}
       .blog-hero p:not(.eyebrow){font-size:17px;line-height:1.75;color:#59616b;max-width:660px;margin:0}
       .blog-content{max-width:1160px;margin:0 auto;padding:54px 24px 0}
@@ -34,8 +33,7 @@ export default function RealEstateBlogPage() {
     `}</style>
     <section className="blog-hero">
       <div className="blog-hero-inner">
-        <p className="eyebrow">SMRE / REAL ESTATE BLOG</p>
-        <h1>Useful information for the decisions that come with a home.</h1>
+        <h1>Real Estate Advice for Every Move.</h1>
         <p>Clear, practical articles for buying, selling, owning and investing in property. Written with the questions we hear from people across St. Marys, Wamego, Topeka, Manhattan and the surrounding communities in mind.</p>
       </div>
     </section>
