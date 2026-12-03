@@ -33,7 +33,7 @@ export default function RealEstateBlogPage() {
       .blog-note{margin-top:38px;padding:27px 30px;background:#f7f7f5;color:#626a74;font-size:14px;line-height:1.7}
       .blog-note strong{color:var(--navy)}
       @media(max-width:900px){.blog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-      @media(max-width:600px){.blog-hero{padding:0 18px 42px}.blog-hero-inner{padding-top:30px}.blog-hero-image{height:210px;margin-bottom:28px}.blog-content{padding:38px 18px 0}.blog-grid{grid-template-columns:1fr;gap:14px}.blog-card{min-height:0;padding:23px 21px}.blog-card h3{font-size:25px}.blog-intro-row{display:block}.blog-intro-row p{margin-top:8px}}
+      @media(max-width:600px){.blog-hero{padding:0 18px 42px}.blog-hero-inner{padding-top:30px}.blog-hero-image{height:210px;margin-bottom:28px}.blog-content{padding:38px 18px 0}.blog-grid{grid-template-columns:1fr;gap:14px}.blog-card{min-height:0;padding:0 0 24px}.blog-card-image{width:100%;margin-bottom:20px}.blog-card-content{padding:0 21px}.blog-card h3{font-size:25px}.blog-intro-row{display:block}.blog-intro-row p{margin-top:8px}}
     `}</style>
     <section className="blog-hero">
       <div className="blog-hero-inner">
