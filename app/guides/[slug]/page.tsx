@@ -12,14 +12,66 @@ export async function generateMetadata({params}:{params:Promise<{slug:string}>})
 
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const {guides}=await getAdminData(); const g=guides.find(item=>item.slug===slug); if(!g)notFound();
-  return <article className="section container guide-detail">
-    <Link href="/guides" className="back">← All Guides</Link>
-    <div className="guide-detail-intro">
-      <p className="eyebrow">{g.category}</p><h1>{g.title}</h1><SharePage title={`${g.title} | St. Mary’s Real Estate`} description={g.description}/><p className="guide-intro">{g.intro}</p><p className="guide-updated">{g.updated}</p>
+  return <main className="guide-detail-page">
+    <style>{`
+      .guide-detail-page{padding-bottom:76px}
+      .guide-detail-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:410px;background:#f5f2eb}
+      .guide-detail-hero-copy{padding:54px max(28px,calc((100vw - 1160px)/2)) 54px max(28px,calc((100vw - 1160px)/2));align-self:center;min-width:0}
+      .guide-detail-hero-copy .back{display:inline-block;margin:0 0 30px;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none}
+      .guide-detail-hero-copy .back:hover{text-decoration:underline;text-underline-offset:3px}
+      .guide-detail-hero-copy .eyebrow{margin:0 0 14px}
+      .guide-detail-hero-copy h1{font:400 clamp(40px,5vw,62px)/1.04 var(--serif);letter-spacing:-.04em;margin:0 0 18px;color:var(--navy)}
+      .guide-detail-hero-copy .guide-intro{font-size:16px;line-height:1.8;color:#4d5663;max-width:610px;margin:0}
+      .guide-detail-hero-copy .guide-updated{margin:18px 0 0;color:#68717b;font-size:12px}
+      .guide-detail-hero-photo{min-height:410px;overflow:hidden;background:#eeece6}
+      .guide-detail-hero-photo img{display:block;width:100%;height:100%;min-height:410px;object-fit:cover;object-position:center}
+      .guide-detail-content{max-width:1120px;margin:0 auto;padding:0 26px}
+      .guide-content{max-width:760px;padding:56px 0 42px}
+      .guide-content section{margin-bottom:42px}
+      .guide-content h2{font-family:var(--serif);font-size:32px;line-height:1.1;font-weight:400;margin:0 0 12px;color:var(--navy)}
+      .guide-content p{font-size:16px;line-height:1.8;color:#5c6470;margin:0}
+      .guide-source-details{max-width:760px;border-top:1px solid var(--line);padding:24px 0;color:#5c6470;font-size:13px}
+      .guide-source-details summary{cursor:pointer;color:var(--navy);font-weight:700}
+      .guide-source-details summary span{margin-left:6px;color:#737b85;font-weight:400}
+      .guide-source-details p{line-height:1.65}
+      .guide-source-details ul{padding-left:19px;line-height:1.8}
+      .guide-source-details a{color:var(--navy)}
+      .guide-cta{background:var(--wash);padding:38px;margin-top:10px;max-width:760px}
+      .guide-cta h2{font-family:var(--serif);font-size:36px;font-weight:400;margin:0 0 12px;color:var(--navy)}
+      .guide-cta p:not(.eyebrow){color:var(--muted);max-width:600px;line-height:1.7}
+      .guide-cta .button{margin-top:8px}
+      @media(max-width:800px){
+        .guide-detail-hero{grid-template-columns:1fr}
+        .guide-detail-hero-copy{padding:38px 24px 34px}
+        .guide-detail-hero-photo{min-height:260px;max-height:340px}
+        .guide-detail-hero-photo img{min-height:260px;max-height:340px}
+        .guide-detail-content{padding:0 20px}
+        .guide-content{padding:42px 0 34px}
+      }
+      @media(max-width:600px){
+        .guide-detail-hero-copy h1{font-size:44px}
+        .guide-detail-hero-copy .back{margin-bottom:24px}
+        .guide-detail-hero-photo{min-height:220px;max-height:260px}
+        .guide-detail-hero-photo img{min-height:220px;max-height:260px}
+        .guide-content h2{font-size:29px}
+        .guide-cta{padding:28px 24px}
+      }
+    `}</style>
+    <section className="guide-detail-hero">
+      <div className="guide-detail-hero-copy">
+        <Link href="/guides" className="back">← All Guides</Link>
+        <p className="eyebrow">{g.category}</p>
+        <h1>{g.title}</h1>
+        <SharePage title={`${g.title} | St. Mary’s Real Estate`} description={g.description}/>
+        <p className="guide-intro">{g.intro}</p>
+        <p className="guide-updated">{g.updated}</p>
+      </div>
+      {g.heroImage ? <div className="guide-detail-hero-photo"><img src={g.heroImage.src} alt={g.heroImage.alt} fetchPriority="high" /></div> : null}
+    </section>
+    <div className="guide-detail-content">
+      <div className="guide-content">{g.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
+      {g.sources?.length ? <details className="guide-source-details"><summary>Sources & further reading <span>{g.sources.length}</span></summary><p>References used for this guide. Rules and programs can change, so confirm current requirements directly with the appropriate office.</p><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : null}
+      <div className="guide-cta"><p className="eyebrow">HAVE A QUESTION?</p><h2>Talk through your property plans.</h2><p>Whether you’re buying, selling or looking at land, we’re happy to help you sort through the local questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
     </div>
-    {g.heroImage ? <figure className="guide-hero-visual"><img src={g.heroImage.src} alt={g.heroImage.alt} fetchPriority="high" /></figure> : null}
-    <div className="guide-content">{g.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
-    {g.sources?.length ? <details className="guide-source-details"><summary>Sources & further reading <span>{g.sources.length}</span></summary><p>References used for this guide. Rules and programs can change, so confirm current requirements directly with the appropriate office.</p><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : null}
-    <div className="guide-cta"><p className="eyebrow">HAVE A QUESTION?</p><h2>Talk through your property plans.</h2><p>Whether you’re buying, selling or looking at land, we’re happy to help you sort through the local questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
-  </article>;
+  </main>;
 }
