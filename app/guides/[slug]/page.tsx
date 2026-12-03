@@ -25,7 +25,7 @@ export async function generateStaticParams(){const {guides}=await getAdminData()
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const {guides}=await getAdminData(); const g=guides.find(item=>item.slug===slug && !item.draft);
-  return g?{title:g.title,description:g.description}:{}; 
+  return g?{title:g.title,description:g.description,alternates:{canonical:`https://www.smre.info/guides/${g.slug}`}}:{}; 
 }
 
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}){
