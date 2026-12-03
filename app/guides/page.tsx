@@ -24,6 +24,17 @@ export default async function Guides(){
   if(other.length)sections.push({title:'More Guides',category:'OTHER',items:other} as any);
 
   return <div className="guides-page">
+    <style>{`
+      @media(min-width:851px){
+        .guides-page .guides-hero-copy{align-items:center}
+        .guides-page .guides-hero-copy>h1,
+        .guides-page .guides-hero-copy>p,
+        .guides-page .guides-hero-copy>.guides-topic-links{
+          width:100%;
+          max-width:560px;
+        }
+      }
+    `}</style>
     <header className="guides-hero">
       <div className="guides-hero-inner">
         <div className="guides-hero-copy">
