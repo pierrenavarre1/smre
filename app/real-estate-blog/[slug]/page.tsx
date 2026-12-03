@@ -1,0 +1,100 @@
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { blogArticles, getBlogArticle } from '../../lib/blog';
+
+export async function generateStaticParams() {
+  return blogArticles.map((article) => ({ slug: article.slug }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getBlogArticle(slug);
+  if (!article) return {};
+  return {
+    title: article.title,
+    description: article.description,
+    alternates: { canonical: `/real-estate-blog/${article.slug}/` },
+    openGraph: { type: 'article', title: article.title, description: article.description },
+  };
+}
+
+export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const article = getBlogArticle(slug);
+  if (!article) notFound();
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.originalDate === 'December 1, 2026' ? '2026-12-01' : undefined,
+    dateModified: '2026-12-03',
+    author: { '@type': 'Organization', name: 'St. Mary’s Real Estate' },
+    publisher: { '@type': 'Organization', name: 'St. Mary’s Real Estate', url: 'https://www.smre.info' },
+    mainEntityOfPage: `https://www.smre.info/real-estate-blog/${article.slug}/`,
+  };
+
+  const references = article.slug === 'the-real-estate-commission-a-detailed-explanation'
+    ? [{ label: 'National Association of REALTORS®: Consumer Guide to Written Buyer Agreements', url: 'https://www.nar.realtor/the-facts/consumer-guide-to-written-buyer-agreements' }, { label: 'National Association of REALTORS®: Settlement FAQs', url: 'https://www.nar.realtor/the-facts/nar-settlement-faqs' }]
+    : article.slug === 'the-importance-of-indoor-air-quality-how-to-keep-your-home-healthy-and-eco-friendly'
+    ? [{ label: 'U.S. Environmental Protection Agency: Indoor Air Quality', url: 'https://www.epa.gov/air-quality/indoor-air-quality' }, { label: 'U.S. Environmental Protection Agency: What Can I Do to Improve Indoor Air Quality in My Home?', url: 'https://www.epa.gov/indoor-air-quality-iaq/what-can-i-do-improve-indoor-air-quality-my-home' }]
+    : [];
+
+  return <main className="smre-blog-article">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+    <style>{`
+      .smre-blog-article{padding-bottom:76px}
+      .article-hero{background:#f5f2eb;padding:54px 24px 58px}
+      .article-hero-inner{max-width:1080px;margin:0 auto}
+      .article-back{display:inline-block;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none;margin:0 0 30px}
+      .article-back:hover{text-decoration:underline;text-underline-offset:3px}
+      .article-category{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:#68717b;margin:0 0 14px}
+      .article-hero h1{font:400 clamp(40px,5.5vw,64px)/1.05 var(--serif);letter-spacing:-.04em;color:var(--navy);max-width:900px;margin:0 0 18px}
+      .article-deck{font-size:17px;line-height:1.75;color:#59616b;max-width:760px;margin:0}
+      .article-meta{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;color:#6e7680;font-size:12px}
+      .article-body-wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+      .article-body{max-width:760px;padding:52px 0 26px}
+      .article-body>.article-intro{font-size:18px;line-height:1.85;color:#3f4854;margin:0 0 38px}
+      .article-section{margin:0 0 36px}
+      .article-section h2{font:400 32px/1.15 var(--serif);color:var(--navy);margin:0 0 14px}
+      .article-section p{font-size:16px;line-height:1.85;color:#59616b;margin:0 0 14px}
+      .article-section ul{padding-left:22px;margin:8px 0 16px;color:#59616b}
+      .article-section li{font-size:15px;line-height:1.8;padding-left:4px;margin:4px 0}
+      .article-takeaway{margin:8px 0 30px;padding:24px 27px;background:#f5f2eb;border-left:3px solid var(--navy)}
+      .article-takeaway strong{display:block;color:var(--navy);font:400 24px/1.2 var(--serif);margin-bottom:8px}
+      .article-takeaway p{margin:0;color:#59616b;font-size:15px;line-height:1.75}
+      .article-references{border-top:1px solid #e2e5e8;padding:24px 0 30px;color:#606975;font-size:13px;line-height:1.8}
+      .article-references strong{display:block;color:var(--navy);margin-bottom:8px}
+      .article-references ul{padding-left:19px;margin:0}
+      .article-references a{color:var(--navy);text-underline-offset:3px}
+      .article-cta{max-width:760px;background:#f7f7f5;padding:30px;margin:12px 0 0}
+      .article-cta h2{font:400 32px/1.15 var(--serif);color:var(--navy);margin:0 0 10px}
+      .article-cta p{font-size:15px;line-height:1.75;color:#59616b;margin:0 0 18px}
+      .article-cta .button{display:inline-block}
+      @media(max-width:600px){.article-hero{padding:40px 21px 42px}.article-back{margin-bottom:23px}.article-hero h1{font-size:43px}.article-deck{font-size:16px}.article-body-wrap{padding:0 20px}.article-body{padding:38px 0 20px}.article-body>.article-intro{font-size:17px}.article-section h2{font-size:29px}.article-cta{padding:25px 22px}}
+    `}</style>
+    <section className="article-hero">
+      <div className="article-hero-inner">
+        <Link className="article-back" href="/real-estate-blog">← All Articles</Link>
+        <p className="article-category">{article.category}</p>
+        <h1>{article.title}</h1>
+        <p className="article-deck">{article.description}</p>
+        <div className="article-meta"><span>{article.readTime}</span><span>Originally published {article.originalDate}</span><span>Updated {article.updatedDate}</span></div>
+      </div>
+    </section>
+    <div className="article-body-wrap">
+      <article className="article-body">
+        <p className="article-intro">{article.intro}</p>
+        {article.sections.map((section) => <section className="article-section" key={section.heading}>
+          <h2>{section.heading}</h2>
+          {section.paragraphs.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
+          {section.bullets?.length ? <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul> : null}
+        </section>)}
+        <div className="article-takeaway"><strong>The takeaway</strong><p>{article.takeaway}</p></div>
+        {references.length ? <div className="article-references"><strong>Sources and further reading</strong><ul>{references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}</ul><p>Information is general in nature and may change. Confirm current requirements and obtain professional advice for your specific circumstances.</p></div> : null}
+        <div className="article-cta"><p className="article-category">QUESTIONS ABOUT BUYING OR SELLING?</p><h2>Talk with a local real estate professional.</h2><p>If you are buying, selling or weighing a property decision in Northeast Kansas, we are happy to help you sort through the questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link></div>
+      </article>
+    </div>
+  </main>;
+}
