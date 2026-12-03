@@ -17,6 +17,7 @@ function dimensionText(value:unknown):string{
  return '';
 }
 function label(r:Row):string{
+ if(typeof r.listingAddress==='string'&&r.listingAddress.trim())return r.listingAddress.trim();
  // Event dimensions may arrive as a JSON string or as an already-parsed object.
  // Handle both formats so useful values do not collapse into "Unspecified".
  if(typeof r.eventData==='string'){
