@@ -27,6 +27,7 @@ export function LiveVisitorMap() {
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [mapReady, setMapReady] = useState(false);
   const [selectedVisitorId, setSelectedVisitorId] = useState<string | null>(null);
   const [containerWidth, setContainerWidth] = useState(1000);
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -70,7 +71,6 @@ export function LiveVisitorMap() {
           doubleClickZoom: true,
           dragging: true,
           touchZoom: true,
-          tap: true,
           zoomAnimation: true,
           fadeAnimation: true,
           markerZoomAnimation: true,
@@ -91,6 +91,7 @@ export function LiveVisitorMap() {
         }).addTo(map);
         markerLayerRef.current = L.layerGroup().addTo(map);
         mapRef.current = map;
+        setMapReady(true);
         window.setTimeout(() => map?.invalidateSize(), 100);
       } catch (e) {
         if (!cancelled) setError(e instanceof Error ? e.message : 'Unable to initialize the visitor map.');
@@ -158,7 +159,7 @@ export function LiveVisitorMap() {
         })
         .addTo(layer);
     });
-  }, [data, selectedVisitorId]);
+  }, [data, selectedVisitorId, mapReady]);
 
   const section: React.CSSProperties = { margin: '24px 0 30px', color: '#151b3f' };
   const panel: React.CSSProperties = { border: '1px solid ' + line, background: '#fff', minWidth: 0, borderRadius: 3, overflow: 'hidden' };
