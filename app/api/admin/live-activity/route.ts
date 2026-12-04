@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { del, get, list } from '@vercel/blob';
+import { get, list } from '@vercel/blob';
 import { isAdmin } from '../../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
@@ -44,10 +44,6 @@ export async function GET() {
       })))
       .sort((a, b) => Date.parse(b.at) - Date.parse(a.at))
       .slice(0, 30);
-
-    // Expired session records are removed after 24 hours; no raw IP address is stored.
-    const stale = sorted.filter(blob => now - new Date(blob.uploadedAt).getTime() > 24 * 60 * 60_000).slice(0, 100);
-    if (stale.length) void del(stale.map(blob => blob.pathname)).catch(() => {});
 
     return NextResponse.json({
       activeCount: active.length,
