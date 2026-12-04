@@ -90,7 +90,7 @@ export async function GET(request:NextRequest){
   return {...params,filter:`environment eq '${environment}'${existing?` and (${existing})`:''}`};
  };
  try{
-  const [total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,byListingAddresses,byPropertySearches,byLeadEvents]=await Promise.all([
+  const [total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,byPropertySearches,byLeadEvents]=await Promise.all([
    environment==='preview'
     ? query('visits/aggregate',scoped({...range,by:'environment',limit:'2'}))
     : query('visits/count',range),
@@ -103,7 +103,6 @@ export async function GET(request:NextRequest){
    optionalQuery('visits/aggregate',scoped({...range,by:'osName',limit:'20'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventName',limit:'30'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/listingId',filter:"eventName eq 'Listing View'",limit:'50'})),
-   optionalQuery('events/aggregate',scoped({...range,by:'eventData/street',filter:"eventName eq 'Listing View'",limit:'50'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/propertyType',filter:"eventName eq 'Property Search'",limit:'30'})),
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/inquiryType',filter:"eventName eq 'Lead Submission'",limit:'20'}))
   ]);
