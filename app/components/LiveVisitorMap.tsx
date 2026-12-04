@@ -89,7 +89,7 @@ export function LiveVisitorMap() {
       <div style={panel}>
         <div style={{ position: 'relative', width: '100%', aspectRatio: '2 / 1', overflow: 'hidden', background: '#e8edf0' }}>
           <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gridTemplateRows: 'repeat(2,1fr)' }}>
-            {tiles.map(i => <img key={i} src={`https://basemaps.cartocdn.com/light_all/${tileZoom}/${i % 2}/${Math.floor(i / 2)}.png`} alt="" style={tileStyle} loading="lazy" />)}
+            {tiles.map(i => <img key={i} src={`https://tile.openstreetmap.org/${tileZoom}/${i % 2}/${Math.floor(i / 2)}.png`} alt="" style={tileStyle} loading="lazy" />)}
           </div>
           {mapped.map((v, i) => {
             const p = position(v.latitude as number, v.longitude as number);
@@ -98,7 +98,7 @@ export function LiveVisitorMap() {
           {!mapped.length && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', background: '#fffffff0', border: '1px solid ' + line, padding: '9px 12px', color: muted, fontSize: 11, textAlign: 'center' }}>{loading ? 'Loading visitor locations…' : 'No active visitors with coordinates'}</div>}
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '8px 11px', color: muted, fontSize: 9, flexWrap: 'wrap' }}>
-          <span>Approximate IP-based location, not GPS</span><a href="https://carto.com/attributions" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>© CARTO, © OpenStreetMap contributors</a>
+          <span>Approximate IP-based location, not GPS</span><a href="https://carto.com/attributions" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>© OpenStreetMap contributors</a>
         </div>
       </div>
       <div style={{ ...panel, padding: 16, maxHeight: 470, overflow: 'auto' }}>
