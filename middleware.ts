@@ -47,6 +47,12 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
     if (value) headers.set(name, value);
   }
 
+  // Preview deployments may require Vercel Authentication. Forward the incoming
+  // same-origin cookies to this internal request so the protected endpoint can
+  // authenticate it. The endpoint never persists or returns cookie values.
+  const incomingCookie = request.headers.get('cookie');
+  if (incomingCookie) headers.set('cookie', incomingCookie);
+
   const activityUrl = new URL('/api/visitor-activity', request.url);
   event.waitUntil(fetch(activityUrl, {
     method: 'POST',
