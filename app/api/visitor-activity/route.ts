@@ -78,7 +78,6 @@ export async function POST(request: NextRequest) {
       allowOverwrite: true,
       contentType: 'application/json',
       cacheControlMaxAge: 60,
-      ttlDays: 1,
     });
 
     const response = NextResponse.json({ ok: true });
