@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { randomUUID } from 'crypto';
 import { get, put } from '@vercel/blob';
 
 export const dynamic = 'force-dynamic';
 
+const COOKIE = 'smre_live_visitor';
 const PREFIX = 'admin-live-activity/';
 const HISTORY_LIMIT = 20;
 
@@ -32,8 +34,9 @@ export async function POST(request: NextRequest) {
     const page = typeof body.page === 'string' && body.page.startsWith('/')
       ? body.page.split('?')[0].slice(0, 180)
       : '/';
-    const id = request.headers.get('x-smre-visitor-id') || '';
-    if (!/^[a-f0-9-]{36}$/i.test(id)) return NextResponse.json({ ok: false }, { status: 400 });
+
+    const existingId = request.cookies.get(COOKIE)?.value;
+    const id = existingId && /^[a-f0-9-]{36}$/i.test(existingId) ? existingId : randomUUID();
     const pathname = PREFIX + id + '.json';
 
     const stored = await get(pathname, { access: 'private', useCache: false }).catch(() => null);
@@ -76,7 +79,15 @@ export async function POST(request: NextRequest) {
       cacheControlMaxAge: 0,
     });
 
-    return NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+    const response = NextResponse.json({ ok: true }, { headers: { 'Cache-Control': 'no-store' } });
+    response.cookies.set(COOKIE, id, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      path: '/',
+      maxAge: 60 * 60 * 12,
+    });
+    return response;
   } catch (error) {
     console.warn('Visitor activity heartbeat failed:', error instanceof Error ? error.message : error);
     return NextResponse.json({ ok: false }, { status: 202 });
