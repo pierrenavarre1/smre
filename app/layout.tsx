@@ -13,7 +13,6 @@ import { ChatBubble } from './components/ChatBubble';
 import { MobileMenu } from './components/MobileMenu';
 import { ExploreMenu } from './components/ExploreMenu';
 import { ExitIntentPopup } from './components/ExitIntentPopup';
-import { VisitorActivityTracker } from './components/VisitorActivityTracker';
 
 export const dynamic = 'force-dynamic';
 
@@ -110,7 +109,6 @@ window.widgetTracker("create", "WT-WOVYXUPG"); window.widgetTracker("send", "pag
     </footer>
     <ChatBubble />
     <ExitIntentPopup />
-    <VisitorActivityTracker />
     <Analytics />
   </body></html>
 }
