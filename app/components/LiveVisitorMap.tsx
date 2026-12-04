@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 type Visitor = {
   id: string; firstSeen: string; lastSeen: string; page: string;
@@ -13,7 +13,21 @@ type Payload = { activeCount: number; active: Visitor[]; recent: Recent[]; activ
 const navy = '#11183f';
 const muted = '#687083';
 const line = '#dedfe4';
-const tileZoom = 1;
+const tileSize = 256;
+const mapSize = 512;
+const minZoom = 1;
+const maxZoom = 7;
+type MapView = { zoom: number; x: number; y: number };
+function worldPoint(lat: number, lon: number, zoom: number) {
+  const scale = tileSize * 2 ** zoom;
+  const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
+  const sin = Math.sin(clamped * Math.PI / 180);
+  return { x: ((lon + 180) / 360) * scale, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale };
+}
+function normalizeMapView(view: MapView): MapView {
+  const world = tileSize * 2 ** view.zoom;
+  return { ...view, x: ((view.x % world) + world) % world, y: Math.max(mapSize / 2, Math.min(world - mapSize / 2, view.y)) };
+}
 
 function position(lat: number, lon: number) {
   const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
@@ -36,6 +50,8 @@ export function LiveVisitorMap() {
   const [data, setData] = useState<Payload | null>(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+  const [mapView, setMapView] = useState<MapView>({ zoom: 1, x: 256, y: 256 });
+  const dragRef = useRef<{ pointerId: number; x: number; y: number; centerX: number; centerY: number } | null>(null);
 
   useEffect(() => {
     let stopped = false;
@@ -62,7 +78,17 @@ export function LiveVisitorMap() {
 
   const visitors = data?.active || [];
   const mapped = visitors.filter(v => typeof v.latitude === 'number' && typeof v.longitude === 'number');
-  const tiles = [0, 1, 2, 3];
+  const mapLeft = mapView.x - mapSize / 2;
+  const mapTop = mapView.y - mapSize / 2;
+  const firstTileX = Math.floor(mapLeft / tileSize);
+  const firstTileY = Math.floor(mapTop / tileSize);
+  const tiles = Array.from({ length: 9 }, (_, i) => {
+    const x = firstTileX + (i % 3);
+    const y = firstTileY + Math.floor(i / 3);
+    const count = 2 ** mapView.zoom;
+    const wrappedX = ((x % count) + count) % count;
+    return { key: mapView.zoom + '-' + x + '-' + y, x: x * tileSize - mapLeft, y: y * tileSize - mapTop, url: 'https://tile.openstreetmap.org/' + mapView.zoom + '/' + wrappedX + '/' + y + '.png', valid: y >= 0 && y < count };
+  });
   const section: React.CSSProperties = { margin: '24px 0 30px', color: '#151b3f' };
   const panel: React.CSSProperties = { border: '1px solid ' + line, background: '#fff', minWidth: 0 };
   const heading: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 14, marginBottom: 14 };
@@ -88,19 +114,24 @@ export function LiveVisitorMap() {
     <div style={columns}>
       <div style={panel}>
         <div style={{ position: 'relative', width: '100%', aspectRatio: '2 / 1', overflow: 'hidden', background: '#e8edf0' }}>
-          <div style={{ position: 'absolute', height: '100%', aspectRatio: '1 / 1', left: '50%', top: 0, transform: 'translateX(-50%)', overflow: 'hidden' }}>
-            <div style={{ position: 'absolute', inset: 0, display: 'grid', gridTemplateColumns: 'repeat(2,1fr)', gridTemplateRows: 'repeat(2,1fr)' }}>
-              {tiles.map(i => <img key={i} src={`https://tile.openstreetmap.org/${tileZoom}/${i % 2}/${Math.floor(i / 2)}.png`} alt="" style={tileStyle} loading="lazy" />)}
+          <div role="application" aria-label="Interactive visitor map. Use plus and minus to zoom, drag to move."
+            onWheel={e => { e.preventDefault(); const z = Math.max(minZoom, Math.min(maxZoom, mapView.zoom + (e.deltaY < 0 ? 1 : -1))); if (z !== mapView.zoom) { const factor = 2 ** (z - mapView.zoom); setMapView(normalizeMapView({ zoom: z, x: mapView.x * factor, y: mapView.y * factor })); } }}
+            onPointerDown={e => { if (e.button !== 0) return; dragRef.current = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, centerX: mapView.x, centerY: mapView.y }; e.currentTarget.setPointerCapture(e.pointerId); }}
+            onPointerMove={e => { const d = dragRef.current; if (!d || d.pointerId !== e.pointerId) return; setMapView(v => normalizeMapView({ ...v, x: d.centerX - (e.clientX - d.x), y: d.centerY - (e.clientY - d.y) })); }}
+            onPointerUp={e => { if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null; }} onPointerCancel={() => { dragRef.current = null; }}
+            style={{ position: 'absolute', height: '100%', aspectRatio: '1 / 1', left: '50%', top: 0, transform: 'translateX(-50%)', overflow: 'hidden', cursor: 'grab', touchAction: 'none', userSelect: 'none' }}>
+            {tiles.filter(t => t.valid).map(t => <img key={t.key} src={t.url} alt="" draggable={false} style={{ position: 'absolute', left: t.x, top: t.y, width: tileSize, height: tileSize, maxWidth: 'none', display: 'block' }} loading="lazy" />)}
+            {mapped.map((v, i) => { const p = worldPoint(v.latitude as number, v.longitude as number, mapView.zoom); const left = p.x - mapLeft; const top = p.y - mapTop; if (left < -24 || left > mapSize + 24 || top < -24 || top > mapSize + 24) return null; return <div key={v.id} title={where(v) + ' · ' + v.page} style={{ position: 'absolute', left, top, transform: 'translate(-50%,-50%)', width: 24, height: 24, borderRadius: '50%', border: '2px solid white', background: navy, color: 'white', boxShadow: '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700, pointerEvents: 'none' }}>{i + 1}</div>; })}
+            {!mapped.length && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', background: '#fffffff0', border: '1px solid ' + line, padding: '9px 12px', color: muted, fontSize: 11, textAlign: 'center' }}>{loading ? 'Loading visitor locations…' : 'No active visitors with coordinates'}</div>}
+            <div style={{ position: 'absolute', right: 10, top: 10, display: 'grid', gap: 5, zIndex: 2 }}>
+              <button type="button" aria-label="Zoom in" title="Zoom in" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.min(maxZoom, v.zoom + 1), x: v.x * 2, y: v.y * 2 }))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>+</button>
+              <button type="button" aria-label="Zoom out" title="Zoom out" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.max(minZoom, v.zoom - 1), x: v.x / 2, y: v.y / 2 }))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>−</button>
+              <button type="button" aria-label="Reset map view" title="Reset map view" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView({ zoom: 1, x: 256, y: 256 })} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 15, cursor: 'pointer' }}>↺</button>
             </div>
-            {mapped.map((v, i) => {
-              const p = position(v.latitude as number, v.longitude as number);
-              return <div key={v.id} title={where(v) + ' · ' + v.page} style={{ position: 'absolute', left: p.left + '%', top: p.top + '%', transform: 'translate(-50%,-50%)', width: 24, height: 24, borderRadius: '50%', border: '2px solid white', background: navy, color: 'white', boxShadow: '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700 }}>{i + 1}</div>;
-            })}
-            {!mapped.length && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', background: '#fffffff0', border: '1px solid ' + line, padding: '9px 12px', color: muted, fontSize: 11, textAlign: 'center', width: 'max-content', maxWidth: '90%' }}>{loading ? 'Loading visitor locations…' : 'No active visitors with coordinates'}</div>}
           </div>
         </div>
         <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '8px 11px', color: muted, fontSize: 9, flexWrap: 'wrap' }}>
-          <span>Approximate IP-based location, not GPS</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>© OpenStreetMap contributors</a>
+          <span>Zoom with +/− or scroll, drag to move. Approximate IP location, not GPS</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>© OpenStreetMap contributors</a>
         </div>
       </div>
       <div style={{ ...panel, padding: 16, maxHeight: 470, overflow: 'auto' }}>
