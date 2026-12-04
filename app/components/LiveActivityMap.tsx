@@ -76,39 +76,39 @@ export function LiveActivityMap() {
   }));
   const recent = payload?.recent || [];
 
-  return <section className={"smre-live-map-section"} aria-labelledby="live-activity-heading">
-    <div className={"smre-live-map-heading"}>
+  return <section className="smre-live-map-section" aria-labelledby="live-activity-heading">
+    <div className="smre-live-map-heading">
       <div>
-        <p className={"smre-live-map-eyebrow"}>LIVE WEBSITE ACTIVITY</p>
+        <p className="smre-live-map-eyebrow">LIVE WEBSITE ACTIVITY</p>
         <h2 id="live-activity-heading">Visitor activity map</h2>
       </div>
-      <span className={"smre-live-map-refresh"}>{loading ? 'Connecting…' : 'Refreshes every 20 seconds'}</span>
+      <span className="smre-live-map-refresh">{loading ? 'Connecting…' : 'Refreshes every 20 seconds'}</span>
     </div>
 
-    {error && <p className={"smre-live-map-error"}>{error}</p>}
+    {error && <p className="smre-live-map-error">{error}</p>}
 
-    <div className={"smre-live-map-metrics"}>
-      <article className={"smre-live-map-metric"}>
+    <div className="smre-live-map-metrics">
+      <article className="smre-live-map-metric">
         <span>Active visitors</span>
         <strong>{payload ? payload.activeCount : '—'}</strong>
         <small>Seen within the last 90 seconds</small>
       </article>
-      <article className={"smre-live-map-metric"}>
+      <article className="smre-live-map-metric">
         <span>Mapped locations</span>
         <strong>{payload ? pins.length : '—'}</strong>
         <small>Approximate network coordinates</small>
       </article>
-      <article className={"smre-live-map-metric"}>
+      <article className="smre-live-map-metric">
         <span>Recent page activity</span>
         <strong>{payload ? recent.length : '—'}</strong>
         <small>Page changes in the last hour</small>
       </article>
     </div>
 
-    <div className={"smre-live-map-columns"}>
-      <div className={"smre-live-map-mapPanel"}>
-        <div className={"smre-live-map-map"} role="img" aria-label="World map showing approximate locations of active website visitors">
-          <div className={"smre-live-map-tiles"}>
+    <div className="smre-live-map-columns">
+      <div className="smre-live-map-mapPanel">
+        <div className="smre-live-map-map" role="img" aria-label="World map showing approximate locations of active website visitors">
+          <div className="smre-live-map-tiles">
             {tiles.map(tile => <img
               key={tile.x + '-' + tile.y}
               src={`https://tile.openstreetmap.org/${ZOOM}/${tile.x}/${tile.y}.png`}
@@ -119,46 +119,46 @@ export function LiveActivityMap() {
           </div>
           {pins.map((pin, index) => <div
             key={pin.id}
-            className={"smre-live-map-pin"}
+            className="smre-live-map-pin"
             style={{ left: pin.position.left + '%', top: pin.position.top + '%' }}
             title={locationText(pin) + ' · ' + pin.page}
           ><span>{index + 1}</span></div>)}
-          {!pins.length && <div className={"smre-live-map-emptyMap"}>
+          {!pins.length && <div className="smre-live-map-emptyMap">
             {loading ? 'Loading visitor locations…' : 'No active visitors with available coordinates'}
           </div>}
         </div>
-        <div className={"smre-live-map-map"Footer}>
+        <div className="smre-live-map-mapFooter">
           <span>Approximate IP-based location, not GPS</span>
           <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap contributors</a>
         </div>
       </div>
 
-      <div className={"smre-live-map-currentPanel"}>
+      <div className="smre-live-map-currentPanel">
         <h3>Currently browsing</h3>
-        {visitors.length ? visitors.map((visitor, index) => <article className={"smre-live-map-visitor"} key={visitor.id}>
-          <div className={"smre-live-map-visitor"Heading}>
-            <span className={"smre-live-map-index"}>{index + 1}</span>
+        {visitors.length ? visitors.map((visitor, index) => <article className="smre-live-map-visitor" key={visitor.id}>
+          <div className="smre-live-map-visitorHeading">
+            <span className="smre-live-map-index">{index + 1}</span>
             <strong>{locationText(visitor)}</strong>
             <small>Active</small>
           </div>
-          <p className={"smre-live-map-page"} title={visitor.page}>{visitor.page}</p>
-          <div className={"smre-live-map-visitor"Meta}>
+          <p className="smre-live-map-page" title={visitor.page}>{visitor.page}</p>
+          <div className="smre-live-map-visitorMeta">
             <span>{visitor.latitude !== null && visitor.longitude !== null
               ? `${visitor.latitude.toFixed(2)}, ${visitor.longitude.toFixed(2)}`
               : 'Coordinates unavailable'}</span>
             <time>{elapsed(visitor.lastSeen)}</time>
           </div>
-        </article>) : <p className={"smre-live-map-emptyText"}>{loading ? 'Waiting for visitor activity…' : 'No active visitors right now.'}</p>}
+        </article>) : <p className="smre-live-map-emptyText">{loading ? 'Waiting for visitor activity…' : 'No active visitors right now.'}</p>}
       </div>
     </div>
 
-    <div className={"smre-live-map-recentPanel"}>
-      <div className={"smre-live-map-recentHeading"}>
+    <div className="smre-live-map-recentPanel">
+      <div className="smre-live-map-recentHeading">
         <h3>Recent visitor activity</h3>
         <span>Last hour</span>
       </div>
-      {recent.length ? <div className={"smre-live-map-recentList"}>
-        {recent.slice(0, 15).map((event, index) => <div className={"smre-live-map-recentItem"} key={event.at + event.page + index}>
+      {recent.length ? <div className="smre-live-map-recentList">
+        {recent.slice(0, 15).map((event, index) => <div className="smre-live-map-recentItem" key={event.at + event.page + index}>
           <i />
           <div>
             <strong>{locationText(event)}</strong>
@@ -166,16 +166,59 @@ export function LiveActivityMap() {
           </div>
           <time>{elapsed(event.at)}</time>
         </div>)}
-      </div> : <p className={"smre-live-map-emptyText"}>No recent page changes recorded yet.</p>}
+      </div> : <p className="smre-live-map-emptyText">No recent page changes recorded yet.</p>}
     </div>
 
-    <p className={"smre-live-map-note"}>
+    <p className="smre-live-map-note">
       Locations are estimated from public IP network information and rounded to two decimal places.
       VPNs, mobile networks and internet providers can place a marker away from a visitor’s actual
       location. The site does not request browser GPS permission or store raw IP addresses.
       Active status expires after 90 seconds without a heartbeat.
     </p>
   
-    <style jsx global>{".smre-live-map-section{margin:34px 0 44px;color:#151b3f}\n.smre-live-map-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}\n.smre-live-map-eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#151b3f}\n.smre-live-map-heading h2{margin:0;font-family:var(--serif,Georgia,serif);font-size:clamp(25px,3vw,34px);font-weight:400;line-height:1.15}\n.smre-live-map-refresh{font-size:11px;color:#687083}\n.smre-live-map-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}\n.smre-live-map-metric{min-width:0;border:1px solid #dedfe4;background:#fff;padding:17px 19px;display:flex;flex-direction:column;gap:5px}\n.smre-live-map-metric>span{font-size:12px;color:#4b5263}\n.smre-live-map-metric>strong{font-family:var(--serif,Georgia,serif);font-size:34px;line-height:1.1;font-weight:400;color:#11183f}\n.smre-live-map-metric>small{font-size:10px;color:#747b89}\n.smre-live-map-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:15px;align-items:stretch}\n.smre-live-map-mapPanel,.smre-live-map-currentPanel,.smre-live-map-recentPanel{min-width:0;border:1px solid #dedfe4;background:#fff}\n.smre-live-map-map{position:relative;aspect-ratio:1.5/1;overflow:hidden;background:#e8edf0}\n.smre-live-map-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}\n.smre-live-map-tiles img{display:block;width:100%;height:100%;object-fit:cover}\n.smre-live-map-pin{position:absolute;z-index:2;width:25px;height:25px;margin:-12px 0 0 -12px;border:2px solid #fff;border-radius:50%;background:#11183f;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #0005;font-size:10px;font-weight:700}\n.smre-live-map-emptyMap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border:1px solid #dedfe4;background:#ffffffed;color:#51586a;font-size:12px;text-align:center;max-width:85%}\n.smre-live-map-mapFooter{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#747b89;font-size:10px}\n.smre-live-map-mapFooter a{color:inherit}\n.smre-live-map-currentPanel{padding:18px 19px;max-height:510px;overflow:auto}\n.smre-live-map-currentPanel h3,.smre-live-map-recentHeading h3{margin:0;font-family:var(--serif,Georgia,serif);font-size:24px;font-weight:400;color:#11183f}\n.smre-live-map-visitor{padding:14px 0;border-bottom:1px solid #e7e8eb}\n.smre-live-map-visitor:last-child{border-bottom:0}\n.smre-live-map-visitorHeading{display:flex;align-items:center;gap:8px;min-width:0}\n.smre-live-map-visitorHeading strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}\n.smre-live-map-visitorHeading small{margin-left:auto;color:#26734b;font-size:10px;white-space:nowrap}\n.smre-live-map-index{flex:0 0 21px;width:21px;height:21px;display:grid;place-items:center;background:#11183f;color:white;font-size:10px}\n.smre-live-map-page{margin:8px 0 4px;font-size:11px;color:#5e6574;overflow-wrap:anywhere}\n.smre-live-map-visitorMeta{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#777e8c}\n.smre-live-map-recentPanel{margin-top:15px;padding:18px 19px}\n.smre-live-map-recentHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}\n.smre-live-map-recentHeading>span{font-size:11px;color:#747b89}\n.smre-live-map-recentItem{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-top:1px solid #e7e8eb}\n.smre-live-map-recentItem>i{flex:0 0 8px;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#287a51}\n.smre-live-map-recentItem>div{flex:1;min-width:0}\n.smre-live-map-recentItem strong{font-size:12px}\n.smre-live-map-recentItem p{margin:3px 0 0;font-size:11px;color:#626a79;overflow-wrap:anywhere}\n.smre-live-map-recentItem time{font-size:10px;color:#747b89;white-space:nowrap}\n.smre-live-map-emptyText{font-size:12px;color:#747b89}\n.smre-live-map-note{margin:12px 0 0;font-size:10px;line-height:1.55;color:#727989}\n.smre-live-map-error{padding:10px 12px;margin:0 0 14px;background:#fff5f5;border:1px solid #e4b9b9;color:#8b2929;font-size:12px}\n@media(max-width:850px){.smre-live-map-columns{grid-template-columns:1fr}.smre-live-map-map{aspect-ratio:4/3}.smre-live-map-currentPanel{max-height:none}}\n@media(max-width:560px){.smre-live-map-heading{align-items:flex-start;flex-direction:column}.smre-live-map-metrics{grid-template-columns:1fr}.smre-live-map-mapFooter{flex-direction:column;gap:4px}.smre-live-map-recentItem{gap:8px}}\n"}</style>
+    <style>{`.smre-live-map-section{margin:34px 0 44px;color:#151b3f}
+.smre-live-map-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.smre-live-map-eyebrow{margin:0 0 8px;font-size:11px;letter-spacing:.16em;font-weight:700;color:#151b3f}
+.smre-live-map-heading h2{margin:0;font-family:var(--serif,Georgia,serif);font-size:clamp(25px,3vw,34px);font-weight:400;line-height:1.15}
+.smre-live-map-refresh{font-size:11px;color:#687083}
+.smre-live-map-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.smre-live-map-metric{min-width:0;border:1px solid #dedfe4;background:#fff;padding:17px 19px;display:flex;flex-direction:column;gap:5px}
+.smre-live-map-metric>span{font-size:12px;color:#4b5263}
+.smre-live-map-metric>strong{font-family:var(--serif,Georgia,serif);font-size:34px;line-height:1.1;font-weight:400;color:#11183f}
+.smre-live-map-metric>small{font-size:10px;color:#747b89}
+.smre-live-map-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,.85fr);gap:15px;align-items:stretch}
+.smre-live-map-mapPanel,.smre-live-map-currentPanel,.smre-live-map-recentPanel{min-width:0;border:1px solid #dedfe4;background:#fff}
+.smre-live-map-map{position:relative;aspect-ratio:1.5/1;overflow:hidden;background:#e8edf0}
+.smre-live-map-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr)}
+.smre-live-map-tiles img{display:block;width:100%;height:100%;object-fit:cover}
+.smre-live-map-pin{position:absolute;z-index:2;width:25px;height:25px;margin:-12px 0 0 -12px;border:2px solid #fff;border-radius:50%;background:#11183f;color:#fff;display:grid;place-items:center;box-shadow:0 2px 8px #0005;font-size:10px;font-weight:700}
+.smre-live-map-emptyMap{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:10px 14px;border:1px solid #dedfe4;background:#ffffffed;color:#51586a;font-size:12px;text-align:center;max-width:85%}
+.smre-live-map-mapFooter{display:flex;justify-content:space-between;gap:10px;padding:9px 12px;color:#747b89;font-size:10px}
+.smre-live-map-mapFooter a{color:inherit}
+.smre-live-map-currentPanel{padding:18px 19px;max-height:510px;overflow:auto}
+.smre-live-map-currentPanel h3,.smre-live-map-recentHeading h3{margin:0;font-family:var(--serif,Georgia,serif);font-size:24px;font-weight:400;color:#11183f}
+.smre-live-map-visitor{padding:14px 0;border-bottom:1px solid #e7e8eb}
+.smre-live-map-visitor:last-child{border-bottom:0}
+.smre-live-map-visitorHeading{display:flex;align-items:center;gap:8px;min-width:0}
+.smre-live-map-visitorHeading strong{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+.smre-live-map-visitorHeading small{margin-left:auto;color:#26734b;font-size:10px;white-space:nowrap}
+.smre-live-map-index{flex:0 0 21px;width:21px;height:21px;display:grid;place-items:center;background:#11183f;color:white;font-size:10px}
+.smre-live-map-page{margin:8px 0 4px;font-size:11px;color:#5e6574;overflow-wrap:anywhere}
+.smre-live-map-visitorMeta{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#777e8c}
+.smre-live-map-recentPanel{margin-top:15px;padding:18px 19px}
+.smre-live-map-recentHeading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.smre-live-map-recentHeading>span{font-size:11px;color:#747b89}
+.smre-live-map-recentItem{display:flex;align-items:flex-start;gap:11px;padding:12px 0;border-top:1px solid #e7e8eb}
+.smre-live-map-recentItem>i{flex:0 0 8px;width:8px;height:8px;margin-top:6px;border-radius:50%;background:#287a51}
+.smre-live-map-recentItem>div{flex:1;min-width:0}
+.smre-live-map-recentItem strong{font-size:12px}
+.smre-live-map-recentItem p{margin:3px 0 0;font-size:11px;color:#626a79;overflow-wrap:anywhere}
+.smre-live-map-recentItem time{font-size:10px;color:#747b89;white-space:nowrap}
+.smre-live-map-emptyText{font-size:12px;color:#747b89}
+.smre-live-map-note{margin:12px 0 0;font-size:10px;line-height:1.55;color:#727989}
+.smre-live-map-error{padding:10px 12px;margin:0 0 14px;background:#fff5f5;border:1px solid #e4b9b9;color:#8b2929;font-size:12px}
+@media(max-width:850px){.smre-live-map-columns{grid-template-columns:1fr}.smre-live-map-map{aspect-ratio:4/3}.smre-live-map-currentPanel{max-height:none}}
+@media(max-width:560px){.smre-live-map-heading{align-items:flex-start;flex-direction:column}.smre-live-map-metrics{grid-template-columns:1fr}.smre-live-map-mapFooter{flex-direction:column;gap:4px}.smre-live-map-recentItem{gap:8px}}
+`}</style>
   </section>;
 }
