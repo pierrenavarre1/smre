@@ -114,7 +114,6 @@ export function LiveActivityMap() {
               src={`https://tile.openstreetmap.org/${ZOOM}/${tile.x}/${tile.y}.png`}
               alt=""
               loading="lazy"
-              referrerPolicy="no-referrer"
             />)}
           </div>
           {pins.map((pin, index) => <div
