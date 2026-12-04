@@ -42,7 +42,18 @@ export function LiveVisitorMap() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [mapView, setMapView] = useState<MapView>({ zoom: 1, x: 256, y: 256 });
+  const [selectedVisitorId, setSelectedVisitorId] = useState<string | null>(null);
+  const [containerWidth, setContainerWidth] = useState(1000);
+  const sectionRef = useRef<HTMLElement | null>(null);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; centerX: number; centerY: number } | null>(null);
+
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(entries => setContainerWidth(entries[0]?.contentRect.width || 1000));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     let stopped = false;
@@ -81,26 +92,28 @@ export function LiveVisitorMap() {
     return { key: mapView.zoom + '-' + x + '-' + y, x: x * tileSize - mapLeft, y: y * tileSize - mapTop, url: 'https://tile.openstreetmap.org/' + mapView.zoom + '/' + wrappedX + '/' + y + '.png', valid: y >= 0 && y < count };
   });
   const section: React.CSSProperties = { margin: '24px 0 30px', color: '#151b3f' };
-  const panel: React.CSSProperties = { border: '1px solid ' + line, background: '#fff', minWidth: 0 };
+  const panel: React.CSSProperties = { border: '1px solid ' + line, background: '#fff', minWidth: 0, borderRadius: 3, overflow: 'hidden' };
   const heading: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', alignItems: 'end', gap: 14, marginBottom: 14 };
   const h2: React.CSSProperties = { margin: 0, fontFamily: 'Georgia,serif', fontSize: 27, fontWeight: 400 };
   const metric: React.CSSProperties = { ...panel, padding: '14px 17px', display: 'flex', flexDirection: 'column', gap: 4 };
   const label: React.CSSProperties = { color: muted, fontSize: 11 };
   const value: React.CSSProperties = { color: navy, fontFamily: 'Georgia,serif', fontSize: 30, lineHeight: 1.1 };
   const small: React.CSSProperties = { color: muted, fontSize: 10 };
-  const grid: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'repeat(3,minmax(0,1fr))', gap: 12, marginBottom: 14 };
-  const columns: React.CSSProperties = { display: 'grid', gridTemplateColumns: 'minmax(0,1.5fr) minmax(260px,.85fr)', gap: 14, alignItems: 'stretch' };
+  const grid: React.CSSProperties = { display: 'grid', gridTemplateColumns: containerWidth < 520 ? '1fr' : 'repeat(3,minmax(0,1fr))', gap: 12, marginBottom: 14 };
+  const compact = containerWidth < 760;
+  const columns: React.CSSProperties = { display: 'grid', gridTemplateColumns: compact ? 'minmax(0,1fr)' : 'minmax(0,1.45fr) minmax(260px,.85fr)', gap: 14, alignItems: 'stretch' };
+  const selectedVisitor = visitors.find(v => v.id === selectedVisitorId) || null;
 
-  return <section aria-label="Live visitor tracking" style={section}>
+  return <section ref={sectionRef} aria-label="Live visitor tracking" style={section}>
     <div style={heading}>
-      <div><p style={{ margin: '0 0 6px', color: navy, fontSize: 10, fontWeight: 700, letterSpacing: '.16em' }}>LIVE WEBSITE ACTIVITY</p><h2 style={h2}>Visitor tracking map</h2></div>
-      <span style={small}>{loading ? 'Connecting…' : 'Updates every 20 seconds'}</span>
+      <div><p style={{ margin: '0 0 6px', color: navy, fontSize: 10, fontWeight: 700, letterSpacing: '.16em' }}>LIVE WEBSITE ACTIVITY</p><h2 style={h2}>Visitor tracking map</h2><p style={{ margin: '6px 0 0', color: muted, fontSize: 11 }}>Approximate visitor locations and current browsing activity</p></div>
+      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 7, padding: '7px 10px', border: '1px solid ' + line, borderRadius: 20, background: '#fff', color: muted, fontSize: 10, whiteSpace: 'nowrap' }}><i style={{ width: 7, height: 7, borderRadius: '50%', background: loading ? '#b9a36a' : '#27845a', display: 'inline-block' }} />{loading ? 'Connecting' : 'Live · 20 sec refresh'}</span>
     </div>
     {error && <p role="alert" style={{ padding: 10, border: '1px solid #d9aaaa', color: '#842525', fontSize: 12 }}>{error}</p>}
     <div style={grid}>
-      <div style={metric}><span style={label}>Active visitors</span><strong style={value}>{data ? data.activeCount : '—'}</strong><span style={small}>Activity within the last 5 minutes</span></div>
-      <div style={metric}><span style={label}>Mapped visitors</span><strong style={value}>{data ? mapped.length : '—'}</strong><span style={small}>Approximate network coordinates</span></div>
-      <div style={metric}><span style={label}>Recent page views</span><strong style={value}>{data ? data.recent.length : '—'}</strong><span style={small}>Recorded in the last hour</span></div>
+      <div style={{ ...metric, borderRadius: 3 }}><span style={label}>Active visitors</span><strong style={value}>{data ? data.activeCount : '—'}</strong><span style={small}>Active in the last 5 minutes</span></div>
+      <div style={{ ...metric, borderRadius: 3 }}><span style={label}>Mapped visitors</span><strong style={value}>{data ? mapped.length : '—'}</strong><span style={small}>Approximate network locations</span></div>
+      <div style={{ ...metric, borderRadius: 3 }}><span style={label}>Recent page views</span><strong style={value}>{data ? data.recent.length : '—'}</strong><span style={small}>Recorded in the last hour</span></div>
     </div>
     <div style={columns}>
       <div style={panel}>
@@ -112,7 +125,7 @@ export function LiveVisitorMap() {
             onPointerUp={e => { if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null; }} onPointerCancel={() => { dragRef.current = null; }}
             style={{ position: 'absolute', height: '100%', aspectRatio: '1 / 1', left: '50%', top: 0, transform: 'translateX(-50%)', overflow: 'hidden', cursor: 'grab', touchAction: 'none', userSelect: 'none' }}>
             {tiles.filter(t => t.valid).map(t => <img key={t.key} src={t.url} alt="" draggable={false} style={{ position: 'absolute', left: t.x, top: t.y, width: tileSize, height: tileSize, maxWidth: 'none', display: 'block' }} loading="lazy" />)}
-            {mapped.map((v, i) => { const p = worldPoint(v.latitude as number, v.longitude as number, mapView.zoom); const left = p.x - mapLeft; const top = p.y - mapTop; if (left < -24 || left > mapSize + 24 || top < -24 || top > mapSize + 24) return null; return <div key={v.id} title={where(v) + ' · ' + v.page} style={{ position: 'absolute', left, top, transform: 'translate(-50%,-50%)', width: 24, height: 24, borderRadius: '50%', border: '2px solid white', background: navy, color: 'white', boxShadow: '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700, pointerEvents: 'none' }}>{i + 1}</div>; })}
+            {mapped.map((v, i) => { const p = worldPoint(v.latitude as number, v.longitude as number, mapView.zoom); const left = p.x - mapLeft; const top = p.y - mapTop; if (left < -24 || left > mapSize + 24 || top < -24 || top > mapSize + 24) return null; return <button type="button" key={v.id} title={where(v) + ' · ' + v.page} aria-label={'Select visitor ' + (i + 1) + ', ' + where(v)} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setSelectedVisitorId(v.id); }} style={{ position: 'absolute', left, top, transform: 'translate(-50%,-50%)', width: selectedVisitorId === v.id ? 34 : 28, height: selectedVisitorId === v.id ? 34 : 28, borderRadius: '50%', border: selectedVisitorId === v.id ? '3px solid #fff' : '2px solid white', background: selectedVisitorId === v.id ? '#287a51' : navy, color: 'white', boxShadow: selectedVisitorId === v.id ? '0 0 0 5px #287a5140, 0 3px 10px #0004' : '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700, cursor: 'pointer', zIndex: selectedVisitorId === v.id ? 3 : 2 }}>{i + 1}</button>; })}
             {!mapped.length && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', background: '#fffffff0', border: '1px solid ' + line, padding: '9px 12px', color: muted, fontSize: 11, textAlign: 'center' }}>{loading ? 'Loading visitor locations…' : 'No active visitors with coordinates'}</div>}
             <div style={{ position: 'absolute', right: 10, top: 10, display: 'grid', gap: 5, zIndex: 2 }}>
               <button type="button" aria-label="Zoom in" title="Zoom in" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.min(maxZoom, v.zoom + 1), x: v.x * 2, y: v.y * 2 }))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>+</button>
@@ -125,15 +138,21 @@ export function LiveVisitorMap() {
           <span>Zoom with +/− or scroll, drag to move. Approximate IP location, not GPS</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer" style={{ color: 'inherit' }}>© OpenStreetMap contributors</a>
         </div>
       </div>
-      <div style={{ ...panel, padding: 16, maxHeight: 470, overflow: 'auto' }}>
-        <h3 style={{ margin: '0 0 8px', fontFamily: 'Georgia,serif', fontSize: 22, fontWeight: 400 }}>Currently viewing</h3>
-        {visitors.length ? visitors.map((v, i) => <div key={v.id} style={{ padding: '12px 0', borderBottom: '1px solid #e8e9ed' }}>
-          <div style={{ display: 'flex', gap: 7, alignItems: 'center' }}><span style={{ width: 20, height: 20, flex: '0 0 20px', display: 'grid', placeItems: 'center', background: navy, color: '#fff', fontSize: 9 }}>{i + 1}</span><strong style={{ fontSize: 11 }}>{where(v)}</strong></div>
-          <p style={{ margin: '7px 0 4px', color: muted, fontSize: 11, overflowWrap: 'anywhere' }}>{v.page}</p>
-          <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8, color: muted, fontSize: 9 }}>
-            <span>{v.latitude !== null && v.longitude !== null ? v.latitude.toFixed(2) + ', ' + v.longitude.toFixed(2) : 'Coordinates unavailable'}</span><span>{ago(v.lastSeen)}</span>
-          </div>
-        </div>) : <p style={small}>{loading ? 'Waiting for activity…' : 'No visitors active in the last 5 minutes.'}</p>}
+      <div style={{ ...panel, padding: 16, maxHeight: compact ? 360 : 470, overflow: 'auto' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingBottom: 12, borderBottom: '1px solid ' + line }}>
+          <div><h3 style={{ margin: 0, fontFamily: 'Georgia,serif', fontSize: 22, fontWeight: 400 }}>Currently viewing</h3><p style={{ margin: '4px 0 0', color: muted, fontSize: 10 }}>{visitors.length} active {visitors.length === 1 ? 'session' : 'sessions'}</p></div>
+          <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#27845a' }} />
+        </div>
+        {visitors.length ? visitors.map((v, i) => <button type="button" key={v.id} onClick={() => { setSelectedVisitorId(v.id); if (typeof v.latitude === 'number' && typeof v.longitude === 'number') { const p = worldPoint(v.latitude, v.longitude, mapView.zoom); setMapView(view => normalizeMapView({ ...view, x: p.x, y: p.y })); } }} style={{ display: 'block', width: '100%', textAlign: 'left', padding: '13px 10px', margin: '5px 0 0', border: selectedVisitorId === v.id ? '1px solid #c7d2cc' : '1px solid transparent', borderRadius: 3, background: selectedVisitorId === v.id ? '#f2f6f3' : '#fff', cursor: 'pointer', color: navy }}>
+          <div style={{ display: 'flex', gap: 9, alignItems: 'center' }}><span style={{ width: 25, height: 25, flex: '0 0 25px', display: 'grid', placeItems: 'center', borderRadius: '50%', background: selectedVisitorId === v.id ? '#287a51' : navy, color: '#fff', fontSize: 10, fontWeight: 700 }}>{i + 1}</span><span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: 'block', fontSize: 12 }}>{where(v)}</strong><span style={{ display: 'block', marginTop: 3, color: muted, fontSize: 10 }}>{ago(v.lastSeen)}</span></span><span style={{ color: muted, fontSize: 17 }}>›</span></div>
+          <p style={{ margin: '10px 0 0 34px', color: muted, fontSize: 11, overflowWrap: 'anywhere' }}>{v.page}</p>
+          <p style={{ margin: '5px 0 0 34px', color: muted, fontSize: 9 }}>{v.latitude !== null && v.longitude !== null ? v.latitude.toFixed(2) + ', ' + v.longitude.toFixed(2) : 'Coordinates unavailable'}</p>
+        </button>) : <p style={{ ...small, padding: '12px 0' }}>{loading ? 'Waiting for activity…' : 'No visitors active in the last 5 minutes.'}</p>}
+        {selectedVisitor && <div style={{ marginTop: 12, padding: 11, borderRadius: 3, background: '#f7f8fa', border: '1px solid ' + line }}>
+          <p style={{ margin: '0 0 5px', color: muted, fontSize: 9, fontWeight: 700, letterSpacing: '.1em' }}>SELECTED VISITOR</p>
+          <strong style={{ fontSize: 11 }}>{where(selectedVisitor)}</strong>
+          <p style={{ margin: '5px 0 0', color: muted, fontSize: 10 }}>Viewing {selectedVisitor.page}</p>
+        </div>}
       </div>
     </div>
     <div style={{ ...panel, padding: 16, marginTop: 14 }}>
