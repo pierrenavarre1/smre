@@ -110,17 +110,25 @@ async function resolveMissingListingAddresses(input:any):Promise<any>{
    console.warn('Unable to resolve analytics listing address:',id,error instanceof Error?error.message:error);
   }
  }
- const attach=(row:any)=>{
+ const attach=(row:any,idHint='')=>{
   if(!row||typeof row!=='object')return row;
   if(typeof row.listingAddress==='string'&&row.listingAddress.trim())return row;
-  const id=analyticsListingId(row);
+  const id=analyticsListingId(row)||idHint;
   const address=id?resolved.get(id.toLowerCase()):undefined;
   return address?{...row,listingAddress:address}:row;
  };
- if(Array.isArray(input))return input.map(attach);
- if(Array.isArray(input?.data))return {...input,data:input.data.map(attach)};
- if(Array.isArray(input?.rows))return {...input,rows:input.rows.map(attach)};
- if(Array.isArray(input?.results))return {...input,results:input.results.map(attach)};
+ const attachCollection=(collection:any)=>{
+  if(Array.isArray(collection))return collection.map(row=>attach(row));
+  if(collection&&typeof collection==='object')return Object.fromEntries(Object.entries(collection).map(([key,row])=>[key,attach(row,key)]));
+  return collection;
+ };
+ if(Array.isArray(input))return input.map(row=>attach(row));
+ if(input&&typeof input==='object'){
+  if(input.data!==undefined)return {...input,data:attachCollection(input.data)};
+  if(input.rows!==undefined)return {...input,rows:attachCollection(input.rows)};
+  if(input.results!==undefined)return {...input,results:attachCollection(input.results)};
+  return attachCollection(input);
+ }
  return input;
 }
 
