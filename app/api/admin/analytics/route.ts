@@ -1,6 +1,7 @@
 import {NextRequest,NextResponse} from 'next/server';
 import {isAdmin} from '../../../lib/admin-auth';
 import {getListings} from '../../../lib/listings';
+import {fetchMLSGridLiveListing} from '../../../lib/mlsgrid';
 
 export const dynamic='force-dynamic';
 
@@ -76,6 +77,53 @@ function addListingAddresses(input:any,index:Map<string,string>):any{
  return input;
 }
 
+
+function analyticsRows(input:any):any[]{
+ if(!input)return [];
+ const value=input.data??input.rows??input.results??input;
+ if(Array.isArray(value))return value;
+ if(value&&typeof value==='object')return Object.entries(value).map(([key,v])=>typeof v==='number'?{key,value:v}:{key,...(v as object)});
+ return [];
+}
+
+function analyticsListingId(row:any):string{
+ const values=[row?.key,row?.listingId,row?.eventData?.listingId,row?.eventData?.mlsNumber,row?.mlsNumber,...(Array.isArray(row?.keys)?row.keys:[])];
+ for(const value of values){
+  if(typeof value==='string'&&/^(sunflower|flinthills):/i.test(value.trim()))return value.trim();
+ }
+ return '';
+}
+
+async function resolveMissingListingAddresses(input:any):Promise<any>{
+ const indexable=analyticsRows(input);
+ const resolved=new Map<string,string>();
+ const candidates=[...new Set(indexable.map(analyticsListingId).filter(Boolean))];
+ // Resolve only the listings actually shown in the ranking. This queries the
+ // source MLS record directly, so it does not depend on the preview Blob cache.
+ for(const id of candidates.slice(0,20)){
+  try{
+   const listing=await fetchMLSGridLiveListing(id);
+   if(!listing)continue;
+   const street=[listing.StreetNumber,listing.StreetName].filter(Boolean).join(' ').trim();
+   if(street)resolved.set(id.toLowerCase(),[street,listing.City].filter(Boolean).join(', '));
+  }catch(error){
+   console.warn('Unable to resolve analytics listing address:',id,error instanceof Error?error.message:error);
+  }
+ }
+ const attach=(row:any)=>{
+  if(!row||typeof row!=='object')return row;
+  if(typeof row.listingAddress==='string'&&row.listingAddress.trim())return row;
+  const id=analyticsListingId(row);
+  const address=id?resolved.get(id.toLowerCase()):undefined;
+  return address?{...row,listingAddress:address}:row;
+ };
+ if(Array.isArray(input))return input.map(attach);
+ if(Array.isArray(input?.data))return {...input,data:input.data.map(attach)};
+ if(Array.isArray(input?.rows))return {...input,rows:input.rows.map(attach)};
+ if(Array.isArray(input?.results))return {...input,results:input.results.map(attach)};
+ return input;
+}
+
 export async function GET(request:NextRequest){
  if(!(await isAdmin())) return NextResponse.json({error:'Unauthorized'},{status:401});
  if(!process.env.VERCEL_ANALYTICS_TOKEN) return NextResponse.json({configured:false});
@@ -108,7 +156,7 @@ export async function GET(request:NextRequest){
   ]);
   const listings=byListingViews?await getListings():[];
   const addressedListingViews=addListingAddresses(byListingViews,listingAddressIndex(listings));
-  const withDirectAddresses=addressedListingViews;
+  const withDirectAddresses=await resolveMissingListingAddresses(addressedListingViews);
   return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews:withDirectAddresses,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
  }catch(error){
   console.error('Analytics query failed:',error);
