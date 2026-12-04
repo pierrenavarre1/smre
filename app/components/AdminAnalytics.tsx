@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useState} from 'react';
+import { LiveActivityMap } from './LiveActivityMap';
 type Row={key?:string;name?:string;value?:number|string;count?:number;total?:number;pageviews?:number;visitors?:number;timestamp?:string|number;date?:string;requestPath?:string;referrerHostname?:string;deviceType?:string;country?:string;browserName?:string;osName?:string;eventName?:string;eventData?:unknown;keys?:unknown[];[key:string]:unknown};
 type Lead={type:string;createdAt:string;status?:string};
 type SearchRow={keys?:string[];clicks?:number;impressions?:number;ctr?:number;position?:number};
@@ -91,6 +92,7 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
    <article className="admin-analytics-card"><span>Website leads</span><strong>{periodLeads.toLocaleString()}</strong><small>Inquiries recorded in this period</small></article>
    <article className="admin-analytics-card"><span>Showing requests</span><strong>{showing.toLocaleString()}</strong><small>All recorded showing requests</small></article>
   </div>
+  <LiveActivityMap />
   <div className="admin-analytics-section-title"><div><p className="eyebrow">VISITOR ACTIVITY</p><h2>What visitors are doing</h2></div></div>
   <Panel eyebrow="TRAFFIC TREND" title="Page views over time">{daily.length?<div className="admin-analytics-chart"><div className="admin-analytics-y-labels"><span>{maxDaily.toLocaleString()}</span><span>{Math.round(maxDaily/2).toLocaleString()}</span><span>0</span></div><div className="admin-analytics-chart-area"><div className="admin-analytics-gridlines"><i/><i/><i/></div><div className="admin-analytics-bars">{daily.map((r,i)=><div key={i} className="admin-analytics-bar-wrap" tabIndex={0} role="img" aria-label={dateLabel(r)+': '+count(r).toLocaleString()+' page views'} data-tooltip={dateLabel(r)+' · '+count(r).toLocaleString()+' page views'}><div className="admin-analytics-bar" style={{height:Math.max(2,count(r)/maxDaily*100)+'%'}}/></div>)}</div></div></div>:<p className="admin-muted">Daily breakdown is not available for this range yet.</p>}</Panel>
   <div className="admin-analytics-grid"><Panel eyebrow="TRAFFIC SOURCES" title="Where visitors came from"><Ranking items={refs}/></Panel><Panel eyebrow="GEOGRAPHY" title="Visitor countries"><Ranking items={countries}/></Panel></div>
