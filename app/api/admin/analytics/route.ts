@@ -87,9 +87,16 @@ function analyticsRows(input:any):any[]{
 }
 
 function analyticsListingId(row:any):string{
- const values=[row?.key,row?.listingId,row?.eventData?.listingId,row?.eventData?.mlsNumber,row?.mlsNumber,...(Array.isArray(row?.keys)?row.keys:[])];
+ const values=[row?.key,row?.keys,row?.listingId,row?.eventData?.listingId,row?.eventData?.mlsNumber,row?.mlsNumber,row?.['eventData/listingId']];
+ const flatten=(value:any):string[]=>{
+  if(typeof value==='string')return [value];
+  if(Array.isArray(value))return value.flatMap(flatten);
+  if(value&&typeof value==='object')return Object.values(value).flatMap(flatten);
+  return [];
+ };
  for(const value of values){
-  if(typeof value==='string'&&/^(sunflower|flinthills):/i.test(value.trim()))return value.trim();
+  const match=flatten(value).find(item=>/^(sunflower|flinthills):/i.test(item.trim()));
+  if(match)return match.trim();
  }
  return '';
 }
