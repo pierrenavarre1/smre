@@ -14,7 +14,6 @@ const navy = '#11183f';
 const muted = '#687083';
 const line = '#dedfe4';
 const tileSize = 256;
-const mapSize = 512;
 const minZoom = 1;
 const maxZoom = 7;
 type MapView = { zoom: number; x: number; y: number };
@@ -24,9 +23,11 @@ function worldPoint(lat: number, lon: number, zoom: number) {
   const sin = Math.sin(clamped * Math.PI / 180);
   return { x: ((lon + 180) / 360) * scale, y: (0.5 - Math.log((1 + sin) / (1 - sin)) / (4 * Math.PI)) * scale };
 }
-function normalizeMapView(view: MapView): MapView {
+function normalizeMapView(view: MapView, width: number, height: number): MapView {
   const world = tileSize * 2 ** view.zoom;
-  return { ...view, x: ((view.x % world) + world) % world, y: Math.max(mapSize / 2, Math.min(world - mapSize / 2, view.y)) };
+  const minY = Math.min(height / 2, world / 2);
+  const maxY = Math.max(world - height / 2, world / 2);
+  return { ...view, x: ((view.x % world) + world) % world, y: Math.max(minY, Math.min(maxY, view.y)) };
 }
 
 function where(v: Pick<Visitor, 'city' | 'region' | 'country'>) {
@@ -44,13 +45,26 @@ export function LiveVisitorMap() {
   const [mapView, setMapView] = useState<MapView>({ zoom: 1, x: 256, y: 256 });
   const [selectedVisitorId, setSelectedVisitorId] = useState<string | null>(null);
   const [containerWidth, setContainerWidth] = useState(1000);
+  const [mapDimensions, setMapDimensions] = useState({ width: 512, height: 256 });
   const sectionRef = useRef<HTMLElement | null>(null);
+  const mapRef = useRef<HTMLDivElement | null>(null);
   const dragRef = useRef<{ pointerId: number; x: number; y: number; centerX: number; centerY: number } | null>(null);
 
   useEffect(() => {
     const node = sectionRef.current;
     if (!node || typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(entries => setContainerWidth(entries[0]?.contentRect.width || 1000));
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const node = mapRef.current;
+    if (!node || typeof ResizeObserver === 'undefined') return;
+    const observer = new ResizeObserver(entries => {
+      const rect = entries[0]?.contentRect;
+      if (rect && rect.width > 0 && rect.height > 0) setMapDimensions({ width: rect.width, height: rect.height });
+    });
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
@@ -80,13 +94,15 @@ export function LiveVisitorMap() {
 
   const visitors = data?.active || [];
   const mapped = visitors.filter(v => typeof v.latitude === 'number' && typeof v.longitude === 'number');
-  const mapLeft = mapView.x - mapSize / 2;
-  const mapTop = mapView.y - mapSize / 2;
+  const mapLeft = mapView.x - mapDimensions.width / 2;
+  const mapTop = mapView.y - mapDimensions.height / 2;
   const firstTileX = Math.floor(mapLeft / tileSize);
   const firstTileY = Math.floor(mapTop / tileSize);
-  const tiles = Array.from({ length: 9 }, (_, i) => {
-    const x = firstTileX + (i % 3);
-    const y = firstTileY + Math.floor(i / 3);
+  const tileColumns = Math.ceil(mapDimensions.width / tileSize) + 2;
+  const tileRows = Math.ceil(mapDimensions.height / tileSize) + 2;
+  const tiles = Array.from({ length: tileColumns * tileRows }, (_, i) => {
+    const x = firstTileX + (i % tileColumns);
+    const y = firstTileY + Math.floor(i / tileColumns);
     const count = 2 ** mapView.zoom;
     const wrappedX = ((x % count) + count) % count;
     return { key: mapView.zoom + '-' + x + '-' + y, x: x * tileSize - mapLeft, y: y * tileSize - mapTop, url: 'https://tile.openstreetmap.org/' + mapView.zoom + '/' + wrappedX + '/' + y + '.png', valid: y >= 0 && y < count };
@@ -118,18 +134,18 @@ export function LiveVisitorMap() {
     <div style={columns}>
       <div style={panel}>
         <div style={{ position: 'relative', width: '100%', aspectRatio: '2 / 1', overflow: 'hidden', background: '#e8edf0' }}>
-          <div role="application" aria-label="Interactive visitor map. Use plus and minus to zoom, drag to move."
-            onWheel={e => { e.preventDefault(); const z = Math.max(minZoom, Math.min(maxZoom, mapView.zoom + (e.deltaY < 0 ? 1 : -1))); if (z !== mapView.zoom) { const factor = 2 ** (z - mapView.zoom); setMapView(normalizeMapView({ zoom: z, x: mapView.x * factor, y: mapView.y * factor })); } }}
+          <div ref={mapRef} role="application" aria-label="Interactive visitor map. Use plus and minus to zoom, drag to move."
+            onWheel={e => { e.preventDefault(); const z = Math.max(minZoom, Math.min(maxZoom, mapView.zoom + (e.deltaY < 0 ? 1 : -1))); if (z !== mapView.zoom) { const factor = 2 ** (z - mapView.zoom); setMapView(normalizeMapView({ zoom: z, x: mapView.x * factor, y: mapView.y * factor }, mapDimensions.width, mapDimensions.height)); } }}
             onPointerDown={e => { if (e.button !== 0) return; dragRef.current = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, centerX: mapView.x, centerY: mapView.y }; e.currentTarget.setPointerCapture(e.pointerId); }}
-            onPointerMove={e => { const d = dragRef.current; if (!d || d.pointerId !== e.pointerId) return; setMapView(v => normalizeMapView({ ...v, x: d.centerX - (e.clientX - d.x), y: d.centerY - (e.clientY - d.y) })); }}
+            onPointerMove={e => { const d = dragRef.current; if (!d || d.pointerId !== e.pointerId) return; setMapView(v => normalizeMapView({ ...v, x: d.centerX - (e.clientX - d.x), y: d.centerY - (e.clientY - d.y) }, mapDimensions.width, mapDimensions.height)); }}
             onPointerUp={e => { if (dragRef.current?.pointerId === e.pointerId) dragRef.current = null; }} onPointerCancel={() => { dragRef.current = null; }}
-            style={{ position: 'absolute', height: '100%', aspectRatio: '1 / 1', left: '50%', top: 0, transform: 'translateX(-50%)', overflow: 'hidden', cursor: 'grab', touchAction: 'none', userSelect: 'none' }}>
+            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', overflow: 'hidden', cursor: 'grab', touchAction: 'none', userSelect: 'none' }}>
             {tiles.filter(t => t.valid).map(t => <img key={t.key} src={t.url} alt="" draggable={false} style={{ position: 'absolute', left: t.x, top: t.y, width: tileSize, height: tileSize, maxWidth: 'none', display: 'block' }} loading="lazy" />)}
-            {mapped.map((v, i) => { const p = worldPoint(v.latitude as number, v.longitude as number, mapView.zoom); const left = p.x - mapLeft; const top = p.y - mapTop; if (left < -24 || left > mapSize + 24 || top < -24 || top > mapSize + 24) return null; return <button type="button" key={v.id} title={where(v) + ' · ' + v.page} aria-label={'Select visitor ' + (i + 1) + ', ' + where(v)} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setSelectedVisitorId(v.id); }} style={{ position: 'absolute', left, top, transform: 'translate(-50%,-50%)', width: selectedVisitorId === v.id ? 34 : 28, height: selectedVisitorId === v.id ? 34 : 28, borderRadius: '50%', border: selectedVisitorId === v.id ? '3px solid #fff' : '2px solid white', background: selectedVisitorId === v.id ? '#287a51' : navy, color: 'white', boxShadow: selectedVisitorId === v.id ? '0 0 0 5px #287a5140, 0 3px 10px #0004' : '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700, cursor: 'pointer', zIndex: selectedVisitorId === v.id ? 3 : 2 }}>{i + 1}</button>; })}
+            {mapped.map((v, i) => { const p = worldPoint(v.latitude as number, v.longitude as number, mapView.zoom); const left = p.x - mapLeft; const top = p.y - mapTop; if (left < -24 || left > mapDimensions.width + 24 || top < -24 || top > mapDimensions.height + 24) return null; return <button type="button" key={v.id} title={where(v) + ' · ' + v.page} aria-label={'Select visitor ' + (i + 1) + ', ' + where(v)} onPointerDown={e => e.stopPropagation()} onClick={e => { e.stopPropagation(); setSelectedVisitorId(v.id); }} style={{ position: 'absolute', left, top, transform: 'translate(-50%,-50%)', width: selectedVisitorId === v.id ? 34 : 28, height: selectedVisitorId === v.id ? 34 : 28, borderRadius: '50%', border: selectedVisitorId === v.id ? '3px solid #fff' : '2px solid white', background: selectedVisitorId === v.id ? '#287a51' : navy, color: 'white', boxShadow: selectedVisitorId === v.id ? '0 0 0 5px #287a5140, 0 3px 10px #0004' : '0 2px 8px #0005', display: 'grid', placeItems: 'center', fontSize: 10, fontWeight: 700, cursor: 'pointer', zIndex: selectedVisitorId === v.id ? 3 : 2 }}>{i + 1}</button>; })}
             {!mapped.length && <div style={{ position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%)', background: '#fffffff0', border: '1px solid ' + line, padding: '9px 12px', color: muted, fontSize: 11, textAlign: 'center' }}>{loading ? 'Loading visitor locations…' : 'No active visitors with coordinates'}</div>}
             <div style={{ position: 'absolute', right: 10, top: 10, display: 'grid', gap: 5, zIndex: 2 }}>
-              <button type="button" aria-label="Zoom in" title="Zoom in" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.min(maxZoom, v.zoom + 1), x: v.x * 2, y: v.y * 2 }))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>+</button>
-              <button type="button" aria-label="Zoom out" title="Zoom out" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.max(minZoom, v.zoom - 1), x: v.x / 2, y: v.y / 2 }))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>−</button>
+              <button type="button" aria-label="Zoom in" title="Zoom in" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.min(maxZoom, v.zoom + 1), x: v.x * 2, y: v.y * 2 }, mapDimensions.width, mapDimensions.height))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>+</button>
+              <button type="button" aria-label="Zoom out" title="Zoom out" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView(v => normalizeMapView({ zoom: Math.max(minZoom, v.zoom - 1), x: v.x / 2, y: v.y / 2 }, mapDimensions.width, mapDimensions.height))} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 21, cursor: 'pointer' }}>−</button>
               <button type="button" aria-label="Reset map view" title="Reset map view" onPointerDown={e => e.stopPropagation()} onClick={() => setMapView({ zoom: 1, x: 256, y: 256 })} style={{ width: 32, height: 32, border: '1px solid #c9cbd2', borderRadius: 3, background: '#fff', color: navy, fontSize: 15, cursor: 'pointer' }}>↺</button>
             </div>
           </div>
@@ -143,7 +159,7 @@ export function LiveVisitorMap() {
           <div><h3 style={{ margin: 0, fontFamily: 'Georgia,serif', fontSize: 22, fontWeight: 400 }}>Currently viewing</h3><p style={{ margin: '4px 0 0', color: muted, fontSize: 10 }}>{visitors.length} active {visitors.length === 1 ? 'session' : 'sessions'}</p></div>
           <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#27845a' }} />
         </div>
-        {visitors.length ? visitors.map((v, i) => <button type="button" key={v.id} onClick={() => { setSelectedVisitorId(v.id); if (typeof v.latitude === 'number' && typeof v.longitude === 'number') { const p = worldPoint(v.latitude, v.longitude, mapView.zoom); setMapView(view => normalizeMapView({ ...view, x: p.x, y: p.y })); } }} style={{ display: 'block', width: '100%', textAlign: 'left', padding: '13px 10px', margin: '5px 0 0', border: selectedVisitorId === v.id ? '1px solid #c7d2cc' : '1px solid transparent', borderRadius: 3, background: selectedVisitorId === v.id ? '#f2f6f3' : '#fff', cursor: 'pointer', color: navy }}>
+        {visitors.length ? visitors.map((v, i) => <button type="button" key={v.id} onClick={() => { setSelectedVisitorId(v.id); if (typeof v.latitude === 'number' && typeof v.longitude === 'number') { const p = worldPoint(v.latitude, v.longitude, mapView.zoom); setMapView(view => normalizeMapView({ ...view, x: p.x, y: p.y }, mapDimensions.width, mapDimensions.height)); } }} style={{ display: 'block', width: '100%', textAlign: 'left', padding: '13px 10px', margin: '5px 0 0', border: selectedVisitorId === v.id ? '1px solid #c7d2cc' : '1px solid transparent', borderRadius: 3, background: selectedVisitorId === v.id ? '#f2f6f3' : '#fff', cursor: 'pointer', color: navy }}>
           <div style={{ display: 'flex', gap: 9, alignItems: 'center' }}><span style={{ width: 25, height: 25, flex: '0 0 25px', display: 'grid', placeItems: 'center', borderRadius: '50%', background: selectedVisitorId === v.id ? '#287a51' : navy, color: '#fff', fontSize: 10, fontWeight: 700 }}>{i + 1}</span><span style={{ minWidth: 0, flex: 1 }}><strong style={{ display: 'block', fontSize: 12 }}>{where(v)}</strong><span style={{ display: 'block', marginTop: 3, color: muted, fontSize: 10 }}>{ago(v.lastSeen)}</span></span><span style={{ color: muted, fontSize: 17 }}>›</span></div>
           <p style={{ margin: '10px 0 0 34px', color: muted, fontSize: 11, overflowWrap: 'anywhere' }}>{v.page}</p>
           <p style={{ margin: '5px 0 0 34px', color: muted, fontSize: 9 }}>{v.latitude !== null && v.longitude !== null ? v.latitude.toFixed(2) + ', ' + v.longitude.toFixed(2) : 'Coordinates unavailable'}</p>
