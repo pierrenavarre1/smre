@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { get, list } from '@vercel/blob';
-import { isAdmin } from '../../../../lib/admin-auth';
+import { isAdmin } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
 
