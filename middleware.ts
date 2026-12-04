@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse, NextFetchEvent } from 'next/server';
-import { randomUUID } from 'crypto';
 
 const COOKIE = 'smre_live_visitor';
 
@@ -20,7 +19,7 @@ export function middleware(request: NextRequest, event: NextFetchEvent) {
   }
 
   const existingId = request.cookies.get(COOKIE)?.value;
-  const visitorId = existingId && /^[a-f0-9-]{36}$/i.test(existingId) ? existingId : randomUUID();
+  const visitorId = existingId && /^[a-f0-9-]{36}$/i.test(existingId) ? existingId : crypto.randomUUID();
   const response = NextResponse.next();
 
   if (!existingId) {
