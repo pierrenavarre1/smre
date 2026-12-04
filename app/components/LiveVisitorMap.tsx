@@ -29,14 +29,6 @@ function normalizeMapView(view: MapView): MapView {
   return { ...view, x: ((view.x % world) + world) % world, y: Math.max(mapSize / 2, Math.min(world - mapSize / 2, view.y)) };
 }
 
-function position(lat: number, lon: number) {
-  const clamped = Math.max(-85.0511, Math.min(85.0511, lat));
-  const rad = clamped * Math.PI / 180;
-  return {
-    left: ((lon + 180) / 360) * 100,
-    top: ((1 - Math.asinh(Math.tan(rad)) / Math.PI) / 2) * 100,
-  };
-}
 function where(v: Pick<Visitor, 'city' | 'region' | 'country'>) {
   return [v.city, v.region, v.country].filter(Boolean).join(', ') || 'Location unavailable';
 }
@@ -44,7 +36,6 @@ function ago(value: string) {
   const mins = Math.max(0, Math.floor((Date.now() - Date.parse(value)) / 60000));
   return mins < 1 ? 'Just now' : mins === 1 ? '1 minute ago' : mins + ' minutes ago';
 }
-const tileStyle: React.CSSProperties = { width: '100%', height: '100%', display: 'block', objectFit: 'cover' };
 
 export function LiveVisitorMap() {
   const [data, setData] = useState<Payload | null>(null);
