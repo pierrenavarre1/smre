@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { get, list } from '@vercel/blob';
+import { del, get, list } from '@vercel/blob';
 import { isAdmin } from '../../../lib/admin-auth';
 
 export const dynamic = 'force-dynamic';
@@ -31,6 +31,8 @@ export async function GET() {
       } catch { return null; }
     }));
     const now = Date.now();
+    const stale = sorted.filter(blob => now - new Date(blob.uploadedAt).getTime() > 24 * 60 * 60_000).slice(0, 100);
+    if (stale.length) void del(stale.map(blob => blob.pathname)).catch(() => {});
     const valid = records.filter((record): record is ActivityRecord => Boolean(record && record.id && Number.isFinite(Date.parse(record.lastSeen))));
     const active = valid.filter(record => now - Date.parse(record.lastSeen) <= 90_000);
     const recent = valid.flatMap(record => (record.history || [])
