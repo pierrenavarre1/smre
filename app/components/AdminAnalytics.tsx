@@ -1,6 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
-import { LiveActivityMap } from './LiveActivityMap';
+import dynamic from 'next/dynamic';
+const LiveActivityMap = dynamic(() => import('./LiveActivityMap').then(module => module.LiveActivityMap), { ssr: false });
 type Row={key?:string;name?:string;value?:number|string;count?:number;total?:number;pageviews?:number;visitors?:number;timestamp?:string|number;date?:string;requestPath?:string;referrerHostname?:string;deviceType?:string;country?:string;browserName?:string;osName?:string;eventName?:string;eventData?:unknown;keys?:unknown[];[key:string]:unknown};
 type Lead={type:string;createdAt:string;status?:string};
 type SearchRow={keys?:string[];clicks?:number;impressions?:number;ctr?:number;position?:number};
