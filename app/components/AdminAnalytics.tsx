@@ -1,7 +1,7 @@
 'use client';
 import {useEffect,useState} from 'react';
 import { LiveVisitorMap } from './LiveVisitorMap';
-type Row={key?:string;name?:string;value?:number|string;count?:number;total?:number;pageviews?:number;visitors?:number;timestamp?:string|number;date?:string;requestPath?:string;referrerHostname?:string;deviceType?:string;country?:string;browserName?:string;osName?:string;eventName?:string;eventData?:unknown;keys?:unknown[];[key:string]:unknown};
+type Row={key?:string;name?:string;value?:number|string;count?:number;total?:number;pageviews?:number;visitors?:number;timestamp?:string|number;date?:string;requestPath?:string;referrerHostname?:string;deviceType?:string;country?:string;browserName?:string;osName?:string;eventName?:string;eventData?:unknown;keys?:unknown[];displayName?:string;[key:string]:unknown};
 type Lead={type:string;createdAt:string;status?:string};
 type SearchRow={keys?:string[];clicks?:number;impressions?:number;ctr?:number;position?:number};
 function rows(input:any):Row[]{if(!input)return [];const v=input.data??input.rows??input.results??input;if(Array.isArray(v))return v;if(v&&typeof v==='object')return Object.entries(v).map(([key,x])=>typeof x==='number'?{key,value:x}:{key,...(x as object)});return []}
@@ -18,6 +18,7 @@ function dimensionText(value:unknown):string{
  return '';
 }
 function label(r:Row):string{
+ if(r.displayName)return r.displayName;
  // Event dimensions may arrive as a JSON string or as an already-parsed object.
  // Handle both formats so useful values do not collapse into "Unspecified".
  if(typeof r.eventData==='string'){
@@ -67,7 +68,12 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
  const browsers=rows(data?.byBrowser).sort((x,y)=>count(y)-count(x));
  const systems=rows(data?.byOs).sort((x,y)=>count(y)-count(x));
  const events=rows(data?.byEvents).sort((x,y)=>count(y)-count(x));
- const listingViews=rows(data?.byListingViews).sort((x,y)=>count(y)-count(x)).slice(0,12);
+ const listingViews=rows(data?.byListingViews).map(r=>{
+  const eventId=typeof r.eventData==='object'&&r.eventData!==null?(r.eventData as Record<string,unknown>).listingId:undefined;
+  const listingId=String(r.listingId??r.key??(Array.isArray(r.keys)?r.keys[0]:'')??eventId??'');
+  const address=data?.listingAddressById?.[listingId];
+  return address?{...r,displayName:address}:r;
+ }).sort((x,y)=>count(y)-count(x)).slice(0,12);
  const propertySearches=rows(data?.byPropertySearches).sort((x,y)=>count(y)-count(x));
  const leadEvents=rows(data?.byLeadEvents).sort((x,y)=>count(y)-count(x));
  const pageViews=metric(data?.total,'pageviews')??allPages.reduce((sum,r)=>sum+count(r),0);
