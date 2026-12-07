@@ -19,7 +19,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.VERCEL_ENV === 'production' ? 'https://www.smre.info' : `https://${process.env.VERCEL_URL || 'www.smre.info'}`),
   title: {
-    default: 'St. Mary’s Real Estate | Homes, Land & Acreage',
+    default: 'St. Mary’s Real Estate | Homes, Land & Commercial',
     template: '%s | St. Mary’s Real Estate'
   },
   description:
