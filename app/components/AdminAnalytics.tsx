@@ -73,9 +73,11 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
  const pageViews=metric(data?.total,'pageviews')??allPages.reduce((sum,r)=>sum+count(r),0);
  const visitors=metric(data?.total,'visitors');
  const maxDaily=Math.max(1,...daily.map(count));
- const showing=leads.filter(x=>/showing/i.test(x.type)).length;
+ const periodStart=Date.now()-days*86400000;
+ const inSelectedPeriod=(lead:Lead)=>{const t=new Date(lead.createdAt).getTime();return Number.isFinite(t)&&t>=periodStart};
+ const periodLeads=leads.filter(inSelectedPeriod);
+ const showing=periodLeads.filter(x=>/showing/i.test(x.type)).length;
  const buyer=leads.filter(x=>/buyer/i.test(x.type)).length;const seller=leads.filter(x=>/seller/i.test(x.type)).length;
- const periodLeads=leads.filter(x=>{const t=new Date(x.createdAt).getTime();return Number.isFinite(t)&&t>=Date.now()-days*86400000}).length;
  if(loading&&!data)return <div className="admin-analytics"><p className="admin-muted">Loading website analytics…</p></div>;
  if(data?.configured===false)return <div className="admin-analytics"><div className="admin-analytics-setup"><p className="eyebrow">SETUP REQUIRED</p><h2>Connect Vercel Web Analytics</h2><p>The site is ready to collect analytics, but the Vercel Analytics API token is not available to this deployment.</p><a className="admin-analytics-link" href="https://vercel.com/dashboard" target="_blank" rel="noreferrer">Open Vercel Dashboard →</a></div></div>;
  if(error)return <div className="admin-analytics"><div className="admin-analytics-setup"><p className="eyebrow">ANALYTICS ERROR</p><h2>Couldn’t load analytics</h2><p>{error}</p><button className="button button-dark" onClick={()=>setReload(x=>x+1)}>Try again</button></div></div>;
