@@ -86,8 +86,8 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
   <div className="admin-analytics-cards">
    <article className="admin-analytics-card"><span>Page views</span><strong>{pageViews.toLocaleString()}</strong><small>Total pages viewed</small></article>
    <article className="admin-analytics-card"><span>Unique visitors</span><strong>{visitors===null?'—':visitors.toLocaleString()}</strong><small>{visitors===null?'Not returned by the API':'Privacy-friendly visitor count'}</small></article>
-   <article className="admin-analytics-card"><span>Website leads</span><strong>{periodLeads.toLocaleString()}</strong><small>Inquiries recorded in this period</small></article>
-   <article className="admin-analytics-card"><span>Showing requests</span><strong>{showing.toLocaleString()}</strong><small>All recorded showing requests</small></article>
+   <article className="admin-analytics-card"><span>Website leads</span><strong>{periodLeads.length.toLocaleString()}</strong><small>Inquiries recorded in this period</small></article>
+   <article className="admin-analytics-card"><span>Showing requests</span><strong>{showing.toLocaleString()}</strong><small>Showing requests recorded in this period</small></article>
   </div>
   <div className="admin-analytics-section-title"><div><p className="eyebrow">VISITOR ACTIVITY</p><h2>What visitors are doing</h2></div></div>
   <LiveVisitorMap />
