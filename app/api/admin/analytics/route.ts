@@ -61,7 +61,15 @@ export async function GET(request:NextRequest){
    optionalQuery('events/aggregate',scoped({...range,by:'eventData/inquiryType',filter:"eventName eq 'Lead Submission'",limit:'20'}))
   ]);
   const listings=byListingViews?await readMLSSummaryCache():[];
-  const listingAddressById=Object.fromEntries(listings.map(listing=>[listing.ListingId,[listing.StreetNumber,listing.StreetName].filter(Boolean).join(' ') + (listing.City?`, ${listing.City}`:'')]).filter(([id,address])=>Boolean(id&&address)));
+  const listingAddressById:Record<string,string>={};
+  for(const listing of listings){
+   const address=[listing.StreetNumber,listing.StreetName].filter(Boolean).join(' ')+(listing.City?`, ${listing.City}`:'');
+   if(!address) continue;
+   const source=listing.MlsSource==='Sunflower MLS'?'sunflower':listing.MlsSource==='FHAR MLS'?'flinthills':'';
+   for(const alias of [listing.ListingId,listing.ListingKey,listing.MLSNumber,source&&listing.MLSNumber?`${source}:${listing.MLSNumber}`:'']){
+    if(alias) listingAddressById[String(alias).trim().toLowerCase()]=address;
+   }
+  }
   return NextResponse.json({configured:true,days,environment,leadForwardingConfigured:Boolean(process.env.FUB_API_KEY&&process.env.FUB_SYSTEM_KEY),total,byDay,byPage,byReferrer,byDevice,byCountry,byBrowser,byOs,byEvents,byListingViews,listingAddressById,byPropertySearches,byLeadEvents,customEventsAvailable:Boolean(byEvents||byListingViews||byPropertySearches||byLeadEvents),geographyNote:'Vercel Web Analytics API currently reports country, not city or state.'});
  }catch(error){
   console.error('Analytics query failed:',error);
