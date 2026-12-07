@@ -69,8 +69,9 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
  const systems=rows(data?.byOs).sort((x,y)=>count(y)-count(x));
  const events=rows(data?.byEvents).sort((x,y)=>count(y)-count(x));
  const listingViews=rows(data?.byListingViews).map(r=>{
-  const eventId=typeof r.eventData==='object'&&r.eventData!==null?(r.eventData as Record<string,unknown>).listingId:undefined;
-  const listingId=String(r.listingId??r.key??(Array.isArray(r.keys)?r.keys[0]:undefined)??eventId??'');
+  const eventObject=typeof r.eventData==='object'&&r.eventData!==null?r.eventData as Record<string,unknown>:{};
+  const dimension=r['eventData/listingId']??eventObject.listingId??r.listingId??r.key??(Array.isArray(r.keys)?r.keys[0]:undefined)??'';
+  const listingId=String(dimension).trim().toLowerCase();
   const address=data?.listingAddressById?.[listingId];
   return address?{...r,displayName:address}:r;
  }).sort((x,y)=>count(y)-count(x)).slice(0,12);
