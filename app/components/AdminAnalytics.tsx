@@ -70,7 +70,7 @@ export function AdminAnalytics({leads=[]}:{leads?:Lead[]}){
  const events=rows(data?.byEvents).sort((x,y)=>count(y)-count(x));
  const listingViews=rows(data?.byListingViews).map(r=>{
   const eventId=typeof r.eventData==='object'&&r.eventData!==null?(r.eventData as Record<string,unknown>).listingId:undefined;
-  const listingId=String(r.listingId??r.key??(Array.isArray(r.keys)?r.keys[0]:'')??eventId??'');
+  const listingId=String(r.listingId??r.key??(Array.isArray(r.keys)?r.keys[0]:undefined)??eventId??'');
   const address=data?.listingAddressById?.[listingId];
   return address?{...r,displayName:address}:r;
  }).sort((x,y)=>count(y)-count(x)).slice(0,12);
