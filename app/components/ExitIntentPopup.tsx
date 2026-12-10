@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 import { LeadCaptureModal } from './LeadCaptureModal';
 
 const SEEN_KEY = 'smre_exit_intent_seen_v1';
