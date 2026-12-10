@@ -1,5 +1,5 @@
 import {NextRequest,NextResponse} from 'next/server';
-import {isAdmin} from '../../../../lib/admin-auth';
+import {isAdmin} from '../../../lib/admin-auth';
 export const dynamic='force-dynamic';
 type GoogleError={access_token?:string;accessToken?:string;error?:string|{message?:string;status?:string};error_description?:string};
 function err(d:GoogleError,s:number){return (d.error&&typeof d.error==='object'?d.error.message+' '+d.error.status:typeof d.error==='string'?d.error:d.error_description)||'Google API error '+s}
