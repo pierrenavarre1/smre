@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 
 type LeadType = 'buyer' | 'seller' | 'property' | 'showing';
 type LeadSource = 'homepage_buyer' | 'exit_intent' | 'standard';
