@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 import { sendFubPropertyView } from '../lib/fub-activity-client';
 
 export function ListingViewTracker({
