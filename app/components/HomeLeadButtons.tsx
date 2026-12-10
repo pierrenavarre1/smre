@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 import { useState } from 'react';
 import { LeadCaptureModal } from './LeadCaptureModal';
 
