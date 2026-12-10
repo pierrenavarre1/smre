@@ -1,7 +1,7 @@
 'use client';
 import { useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 import { sendFubPropertySearch } from '../lib/fub-activity-client';
 import type { HomeSearchProperty } from '../lib/mock-properties';
 import { listingHref } from '../lib/listing-url';
