@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { track } from '@vercel/analytics';
+import { track } from '../lib/analytics-tracking';
 
 export function LeadForm({ kind }: { kind: 'contact' | 'valuation' }) {
   const [done, setDone] = useState(false);
