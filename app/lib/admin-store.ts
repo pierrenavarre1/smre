@@ -110,3 +110,16 @@ export async function addLead(input:Omit<AdminLead,'id'|'createdAt'|'status'>){
  await saveAdminData(data);
  return lead;
 }
+
+// Remove one website-admin lead without changing Follow Up Boss.
+export async function deleteAdminLead(id:string){
+ const current=await readFresh();
+ if(!current) return false;
+ const data=normalize(current);
+ const nextLeads=data.leads.filter(lead=>lead.id!==id);
+ if(nextLeads.length===data.leads.length) return false;
+ const next=normalize({...data,leads:nextLeads,updatedAt:new Date().toISOString()});
+ await put(PATH,JSON.stringify(next),{access:'private',allowOverwrite:true});
+ revalidateTag('smre-admin-data');
+ return true;
+}
