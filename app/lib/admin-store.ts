@@ -123,3 +123,44 @@ export async function deleteAdminLead(id:string){
  revalidateTag('smre-admin-data');
  return true;
 }
+
+
+// Bulk-remove website-admin leads without changing Follow Up Boss.
+export async function deleteAdminLeads(ids:string[]){
+ const uniqueIds=[...new Set(ids.filter(id=>typeof id==='string'&&id.trim()))];
+ if(!uniqueIds.length) return 0;
+ const current=await readFresh();
+ if(!current) return 0;
+ const data=normalize(current);
+ const idSet=new Set(uniqueIds);
+ const nextLeads=data.leads.filter(lead=>!idSet.has(lead.id));
+ const deleted=data.leads.length-nextLeads.length;
+ if(!deleted) return 0;
+ await put(PATH,JSON.stringify(normalize({...data,leads:nextLeads,updatedAt:new Date().toISOString()})),{access:'private',allowOverwrite:true});
+ revalidateTag('smre-admin-data');
+ return deleted;
+}
+
+export async function updateAdminLeads(ids:string[], updates:{status?:AdminLead['status'];assignedAgent?:string|null;nextFollowUpAt?:string|null;notes?:string}){
+ const uniqueIds=[...new Set(ids.filter(id=>typeof id==='string'&&id.trim()))];
+ if(!uniqueIds.length) return 0;
+ const current=await readFresh();
+ if(!current) return 0;
+ const data=normalize(current);
+ const idSet=new Set(uniqueIds);
+ let updated=0;
+ const leads=data.leads.map(lead=>{
+  if(!idSet.has(lead.id)) return lead;
+  updated++;
+  return {...lead,
+   ...(updates.status!==undefined?{status:updates.status}:{}),
+   ...(updates.assignedAgent!==undefined?{assignedAgent:updates.assignedAgent||undefined}:{}),
+   ...(updates.nextFollowUpAt!==undefined?{nextFollowUpAt:updates.nextFollowUpAt||undefined}:{}),
+   ...(updates.notes!==undefined?{notes:updates.notes}:{})
+  };
+ });
+ if(!updated) return 0;
+ await put(PATH,JSON.stringify(normalize({...data,leads,updatedAt:new Date().toISOString()})),{access:'private',allowOverwrite:true});
+ revalidateTag('smre-admin-data');
+ return updated;
+}
