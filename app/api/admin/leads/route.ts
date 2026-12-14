@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { isAdmin } from '../../../lib/admin-auth';
-import { deleteAdminLead } from '../../../../lib/admin-store';
+import { deleteAdminLead } from '../../../lib/admin-store';
 
 export async function DELETE(request:Request){
  if(!(await isAdmin())) return NextResponse.json({error:'Unauthorized'},{status:401});
