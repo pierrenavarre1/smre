@@ -4,7 +4,7 @@ import { addLead } from '../../lib/admin-store';
 import { encryptFubPersonId, FUB_IDENTITY_COOKIE } from '../../lib/fub-identity';
 
 function splitName(name: string) {
-  const parts = name.trim().split(/\\s+/).filter(Boolean);
+  const parts = name.trim().split(/\s+/).filter(Boolean);
   return { firstName: parts.shift() || '', lastName: parts.join(' ') };
 }
 
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       sourcePage ? `PAGE: ${sourcePage}` : '',
       lead?.type === 'buyer' ? 'BUYER PREFERENCES' : '',
       details,
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
 
     if (!name || (!email && !phone)) {
       return NextResponse.json({ error: 'Name and contact information are required.' }, { status: 400 });
@@ -77,10 +77,10 @@ export async function POST(request: Request) {
     const listingId = rawListingId.includes(':') ? rawListingId.split(':').pop() || rawListingId : rawListingId;
     const preferredDate = lead.preferredDate ? String(lead.preferredDate) : '';
     const preferredTime = lead.preferredTime ? String(lead.preferredTime) : '';
-    const displayDate = preferredDate && /^\\d{4}-\\d{2}-\\d{2}$/.test(preferredDate)
+    const displayDate = preferredDate && /^\d{4}-\d{2}-\d{2}$/.test(preferredDate)
       ? (() => { const [year, month, day] = preferredDate.split('-').map(Number); return new Date(year, month - 1, day).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); })()
       : preferredDate;
-    const displayTime = preferredTime && /^\\d{2}:\\d{2}$/.test(preferredTime)
+    const displayTime = preferredTime && /^\d{2}:\d{2}$/.test(preferredTime)
       ? (() => { const [hour, minute] = preferredTime.split(':').map(Number); const suffix = hour >= 12 ? 'PM' : 'AM'; return `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${suffix}`; })()
       : preferredTime;
     const eventMessage = [
@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       lead.address ? `PROPERTY: ${String(lead.address)}` : '',
       listingId ? `MLS #: ${listingId}` : '',
       message,
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
     const event = {
       source: 'smre.info',
       system: 'SMRE Website',
