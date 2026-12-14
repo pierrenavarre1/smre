@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { isAdmin } from '../../../../lib/admin-auth';
+import { isAdmin } from '../../../lib/admin-auth';
 import { deleteAdminLead } from '../../../../lib/admin-store';
 
 export async function DELETE(request:Request){
