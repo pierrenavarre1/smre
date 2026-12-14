@@ -34,7 +34,7 @@ export default async function GuidePage({params}:{params:Promise<{slug:string}>}
   return <main className="guide-detail-page">
     <style>{`
       .guide-detail-page{padding-bottom:76px}
-      .guide-detail-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);height:clamp(440px,36vw,540px);min-height:0;background:#f5f2eb}
+      .guide-detail-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:minmax(0,1fr);height:clamp(440px,36vw,540px);min-height:0;overflow:hidden;background:#f5f2eb}
       .guide-detail-hero-copy{padding:44px clamp(36px,6vw,100px);align-self:center;min-width:0}
       .guide-detail-hero-copy .back{display:inline-block;margin:0 0 24px;color:var(--navy);font-size:12px;font-weight:700;text-decoration:none}
       .guide-detail-hero-copy .back:hover{text-decoration:underline;text-underline-offset:3px}
@@ -42,8 +42,8 @@ export default async function GuidePage({params}:{params:Promise<{slug:string}>}
       .guide-detail-hero-copy h1{font:400 clamp(38px,4.1vw,56px)/1.04 var(--serif);letter-spacing:-.04em;margin:0 0 16px;color:var(--navy);max-width:680px}
       .guide-detail-hero-copy .guide-intro{font-size:15px;line-height:1.7;color:#4d5663;max-width:610px;margin:0}
       .guide-detail-hero-copy .guide-updated{margin:14px 0 0;color:#68717b;font-size:12px}
-      .guide-detail-hero-photo{height:100%;min-height:0;overflow:hidden;background:#eeece6}
-      .guide-detail-hero-photo img{display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
+      .guide-detail-hero-photo{position:relative;height:100%;min-width:0;min-height:0;overflow:hidden;background:#eeece6}
+      .guide-detail-hero-photo img{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0;object-fit:cover;object-position:center}
       .guide-detail-content{max-width:1120px;margin:0 auto;padding:0 26px}
       .guide-content{max-width:760px;padding:56px 0 42px}
       .guide-content section{margin-bottom:42px}
