@@ -52,7 +52,7 @@ const nextConfig = {
     ,
       {
         source: '/real-estate-blog/how-much-payment-assistance-can-i-get-with-a-usda-direct-home-loan',
-        destination: '/guides/first-time-home-buyer-northeast-kansas',
+        destination: '/real-estate-blog/usda-direct-loan-payment-assistance-pottawatomie-county',
         permanent: true
       },
       {
@@ -143,6 +143,71 @@ const nextConfig = {
       {
         source: '/listing/87045640/604-maple-st-wamego-ks-66547',
         destination: '/listings?city=Wamego',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/the-3-most-important-real-estate-documents-youll-sign',
+        destination: '/real-estate-blog/three-most-important-real-estate-documents-kansas',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/downsizing-homes-for-buyers-and-sellers',
+        destination: '/real-estate-blog/downsizing-in-st-marys-and-wamego',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/baby-boomer-housing-trends-aging-in-place',
+        destination: '/real-estate-blog/downsizing-in-st-marys-and-wamego',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/downsizing-tips-for-empty-nesters',
+        destination: '/real-estate-blog/downsizing-in-st-marys-and-wamego',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/capital-gains-taxes-when-selling-your-home',
+        destination: '/real-estate-blog/downsizing-in-st-marys-and-wamego',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/investing-in-real-estate',
+        destination: '/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/real-estate-investor-tax-tips',
+        destination: '/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/how-to-spot-a-good-investment-property',
+        destination: '/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/1031-exchange-basics',
+        destination: '/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/heres-what-you-need-to-know-about-private-mortgage-insurance-pmi',
+        destination: '/real-estate-blog/pmi-explained-when-it-applies-how-to-remove-it',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/how-to-choose-the-right-neighborhood',
+        destination: '/real-estate-blog/choosing-between-st-marys-wamego-rossville-silver-lake',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/buying-a-new-build-new-construction-home-trends',
+        destination: '/real-estate-blog/new-construction-building-a-home-pottawatomie-county',
+        permanent: true
+      },
+      {
+        source: '/real-estate-blog/veterans-guide-to-va-construction-loans',
+        destination: '/real-estate-blog/new-construction-building-a-home-pottawatomie-county',
         permanent: true
       }
     ];

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { blogArticles, getBlogArticle } from '../../lib/blog';
+import BlogMarkdown from '../../components/BlogMarkdown';
 
 const relatedGuideSlugs:Record<string,string[]>={
   'the-real-estate-commission-a-detailed-explanation':['selling-home-st-marys','home-selling-process-step-by-step'],
@@ -43,7 +44,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: article.title,
     description: article.description,
     alternates: { canonical: `/real-estate-blog/${article.slug}` },
-    openGraph: { type: 'article', title: article.title, description: article.description },
+    openGraph: { type: 'article', title: article.title, description: article.description, images: [{ url: `https://www.smre.info${article.image}`, alt: article.imageAlt || article.cardTitle }] },
+    twitter: { card: 'summary_large_image', title: article.title, description: article.description, images: [`https://www.smre.info${article.image}`] },
   };
 }
 
@@ -91,6 +93,13 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
       .article-section p{font-size:16px;line-height:1.85;color:#59616b;margin:0 0 14px}
       .article-section ul{padding-left:22px;margin:8px 0 16px;color:#59616b}
       .article-section li{font-size:15px;line-height:1.8;padding-left:4px;margin:4px 0}
+      .article-markdown h2{font:400 32px/1.15 var(--serif);color:var(--navy);margin:34px 0 14px}
+      .article-markdown h3{font:400 25px/1.2 var(--serif);color:var(--navy);margin:28px 0 12px}
+      .article-markdown p{font-size:16px;line-height:1.85;color:#59616b;margin:0 0 17px}
+      .article-markdown ul,.article-markdown ol{padding-left:24px;margin:8px 0 20px;color:#59616b}
+      .article-markdown li{font-size:15px;line-height:1.8;padding-left:4px;margin:5px 0}
+      .article-markdown a{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+      .article-markdown strong{color:#394452;font-weight:700}
       .article-takeaway{margin:8px 0 30px;padding:24px 27px;background:#f5f2eb;border-left:3px solid var(--navy)}
       .article-takeaway strong{display:block;color:var(--navy);font:400 24px/1.2 var(--serif);margin-bottom:8px}
       .article-takeaway p{margin:0;color:#59616b;font-size:15px;line-height:1.75}
@@ -114,7 +123,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     `}</style>
     <section className="article-hero">
       <div className="article-hero-inner">
-        <img className="article-hero-image" src={article.image} alt={article.cardTitle} />
+        <img className="article-hero-image" src={article.image} alt={article.imageAlt || article.cardTitle} />
         <div className="article-hero-copy"><Link className="article-back" href="/real-estate-blog">← All Articles</Link>
         <h1>{article.title}</h1>
         <p className="article-deck">{article.description}</p></div>
@@ -122,6 +131,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
     </section>
     <div className="article-body-wrap">
       <article className="article-body">
+        {article.content ? <BlogMarkdown content={article.content} /> : <>
         <p className="article-intro">{article.intro}</p>
         {article.sections.map((section) => <section className="article-section" key={section.heading}>
           <h2>{section.heading}</h2>
@@ -129,6 +139,7 @@ export default async function BlogArticlePage({ params }: { params: Promise<{ sl
           {section.bullets?.length ? <ul>{section.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul> : null}
         </section>)}
         <div className="article-takeaway"><strong>The takeaway</strong><p>{article.takeaway}</p></div>
+        </>}
         {references.length ? <div className="article-references"><strong>Sources and further reading</strong><ul>{references.map((reference) => <li key={reference.url}><a href={reference.url} target="_blank" rel="noreferrer">{reference.label}</a></li>)}</ul><p>Information is general in nature and may change. Confirm current requirements and obtain professional advice for your specific circumstances.</p></div> : null}
         {relatedGuides.length>0 ? <section className="article-related"><h2>Related local real estate guides</h2><p>Explore more detailed information about buying, selling and owning property in Northeast Kansas.</p><div className="article-related-links">{relatedGuides.map(guide=><Link key={guide.slug} href={`/guides/${guide.slug}`}>{guide.title} →</Link>)}</div></section> : null}
         <div className="article-cta"><h2>Talk with a local real estate professional.</h2><p>If you are buying, selling or weighing a property decision in Northeast Kansas, we are happy to help you sort through the questions.</p><Link href="/contact" className="button button-dark">Contact SMRE</Link><div className="article-next-steps"><Link href="/listings">Search Listings</Link><Link href="/valuation">Get a Home Value</Link><Link href="/contact">Contact SMRE</Link></div></div>

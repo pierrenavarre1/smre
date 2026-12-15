@@ -46,7 +46,7 @@ export default function RealEstateBlogPage() {
       <div className="blog-intro-row"><h2>Latest articles</h2><p>{blogArticles.length} articles</p></div>
       <div className="blog-grid">
         {blogArticles.map((article) => <Link className="blog-card" href={`/real-estate-blog/${article.slug}/`} key={article.slug}>
-          <img className="blog-card-image" src={article.image} alt={article.cardTitle} loading="lazy" />
+          <img className="blog-card-image" src={article.image} alt={article.imageAlt || article.cardTitle} loading="lazy" />
           <div className="blog-card-content"><p className="category">{article.category}</p>
           <h3>{article.cardTitle}</h3>
           <p className="description">{article.description}</p>
