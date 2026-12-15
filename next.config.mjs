@@ -132,17 +132,17 @@ const nextConfig = {
       },
       {
         source: '/listing/67499825/4225-se-truman-ave-topeka-ks-66609',
-        destination: '/listings',
+        destination: '/listings?city=Topeka',
         permanent: true
       },
       {
         source: '/listing/71302609/16037-us-24-hwy-rossville-ks-66533',
-        destination: '/listings',
+        destination: '/listings?city=Rossville',
         permanent: true
       },
       {
         source: '/listing/87045640/604-maple-st-wamego-ks-66547',
-        destination: '/listings',
+        destination: '/listings?city=Wamego',
         permanent: true
       }
     ];
