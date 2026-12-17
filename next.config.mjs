@@ -210,6 +210,25 @@ const nextConfig = {
         destination: '/real-estate-blog/new-construction-building-a-home-pottawatomie-county',
         permanent: true
       }
+      { source: '/st-marys-homes-for-sale', destination: '/listings?city=St.%20Marys', permanent: true },
+      { source: '/wamego-homes-for-sale', destination: '/listings?city=Wamego', permanent: true },
+      { source: '/rossville-homes-for-sale', destination: '/listings?city=Rossville', permanent: true },
+      { source: '/silver-lake-homes-for-sale', destination: '/listings?city=Silver%20Lake', permanent: true },
+      { source: '/topeka-homes-for-sale', destination: '/listings?city=Topeka', permanent: true },
+      { source: '/manhattan-homes-for-sale', destination: '/listings?city=Manhattan', permanent: true },
+      { source: '/maple-hill-homes-for-sale', destination: '/listings', permanent: true },
+      { source: '/emmett-homes-for-sale', destination: '/listings', permanent: true },
+      { source: '/alma-homes-for-sale', destination: '/listings', permanent: true },
+      { source: '/my-team', destination: '/agents', permanent: true },
+      { source: '/my-team/:agent', destination: '/agents', permanent: true },
+      { source: '/home-value-analysis', destination: '/valuation', permanent: true },
+      { source: '/thinking-about-selling', destination: '/valuation', permanent: true },
+      { source: '/home-selling-system', destination: '/valuation', permanent: true },
+      { source: '/guide-to-buying-a-home', destination: '/guides', permanent: true },
+      { source: '/advanced-search', destination: '/listings', permanent: true },
+      { source: '/map-search', destination: '/listings', permanent: true },
+      { source: '/rentals', destination: '/listings', permanent: true },
+      { source: '/1/post/:path*', destination: '/listings', permanent: true },
     ];
   }
 };
