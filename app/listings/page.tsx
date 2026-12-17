@@ -98,6 +98,10 @@ export default async function Listings({ searchParams }: { searchParams: Promise
     };
   });
 
+  const listingQuery = new URLSearchParams();
+  if (town) listingQuery.set('city', town);
+  if (land) listingQuery.set('type', 'Land');
+  const collectionUrl = `${SITE}/listings${listingQuery.size ? `?${listingQuery.toString()}` : ''}`;
   const collectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
