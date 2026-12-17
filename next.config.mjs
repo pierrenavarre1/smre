@@ -209,7 +209,7 @@ const nextConfig = {
         source: '/real-estate-blog/veterans-guide-to-va-construction-loans',
         destination: '/real-estate-blog/new-construction-building-a-home-pottawatomie-county',
         permanent: true
-      }
+      },
       { source: '/st-marys-homes-for-sale', destination: '/listings?city=St.%20Marys', permanent: true },
       { source: '/wamego-homes-for-sale', destination: '/listings?city=Wamego', permanent: true },
       { source: '/rossville-homes-for-sale', destination: '/listings?city=Rossville', permanent: true },
