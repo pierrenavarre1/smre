@@ -14,10 +14,12 @@ function escapeXml(value: string): string {
 export async function GET() {
   const entries = sitemap();
   const urls = entries
-    .map(({ url }) => \`  <url><loc>\${escapeXml(url)}</loc></url>\`)
+    .map(({ url }) => '  <url><loc>' + escapeXml(url) + '</loc></url>')
     .join('\n');
 
-  const xml = \`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n\${urls}\n</urlset>\n\`;
+  const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    urls + '\n</urlset>\n';
 
   return new Response(xml, {
     headers: {
