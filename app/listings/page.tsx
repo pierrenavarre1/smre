@@ -30,22 +30,22 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
   if (land) query.set('type', 'Land');
   const canonical = `${SITE}/listings${query.size ? `?${query.toString()}` : ''}`;
   if (town && land) return {
-    title: `Land & Acreage for Sale in ${town}, KS | St. Mary's Real Estate`,
+    title: `Land & Acreage for Sale in ${town}, KS`,
     description: cityDescription(town, true),
     alternates: { canonical },
   };
   if (town) return {
-    title: `Homes for Sale in ${town}, KS | St. Mary's Real Estate`,
+    title: `Homes for Sale in ${town}, KS`,
     description: cityDescription(town, false),
     alternates: { canonical },
   };
   if (land) return {
-    title: "Land & Acreage for Sale in Pottawatomie County, KS | St. Mary's Real Estate",
+    title: "Land & Acreage for Sale in Pottawatomie County, KS",
     description: "Explore land, lots, farms and acreage for sale in St. Marys, Wamego and surrounding Northeast Kansas communities. Browse available land listings with St. Mary's Real Estate.",
     alternates: { canonical },
   };
   return {
-    title: "Homes & Land for Sale in St. Marys, Wamego & Pottawatomie County, KS | St. Mary's Real Estate",
+    title: "Homes & Land for Sale in St. Marys, Wamego & Pottawatomie County, KS",
     description: "Explore homes, land and acreage for sale in St. Marys, Wamego, Rossville, Silver Lake and nearby Northeast Kansas communities. Browse local listings with St. Mary's Real Estate.",
     alternates: { canonical: `${SITE}/listings` },
   };
