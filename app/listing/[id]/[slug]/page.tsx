@@ -1,5 +1,5 @@
-import { permanentRedirect } from 'next/navigation';
-import { getListing } from '../../../lib/listings';
+import { notFound, permanentRedirect } from 'next/navigation';
+import { getLegacyListingLookup } from '../../../lib/listings';
 import ListingDetail from '../../../listings/[id]/page';
 
 const townRoutes = [
@@ -18,7 +18,14 @@ export { generateMetadata } from '../../../listings/[id]/page';
 
 export default async function LegacyListingByIdAndSlug({ params }: { params: Promise<{ id: string; slug: string }> }) {
   const { id, slug } = await params;
-  const listing = await getListing(id);
-  if (!listing || listing.StandardStatus !== 'Active') permanentRedirect(inactiveDestination(slug));
-  return ListingDetail({ params: Promise.resolve({ id }) });
+  const { listing, cacheHealthy } = await getLegacyListingLookup(id);
+
+  // Any listing present in the authoritative cache remains accessible,
+  // including Pending and other non-Active statuses.
+  if (listing) return ListingDetail({ params: Promise.resolve({ id }) });
+
+  // Only redirect a confirmed cache miss. If Blob is unavailable, return a
+  // temporary not-found response instead of caching a permanent redirect.
+  if (!cacheHealthy) notFound();
+  permanentRedirect(inactiveDestination(slug));
 }
