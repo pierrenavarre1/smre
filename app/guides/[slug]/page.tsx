@@ -25,13 +25,36 @@ export async function generateStaticParams(){const {guides}=await getAdminData()
 
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const {guides}=await getAdminData(); const g=guides.find(item=>item.slug===slug && !item.draft);
-  return g?{title:g.title,description:g.description,alternates:{canonical:`https://www.smre.info/guides/${g.slug}`}}:{}; 
+  return g?{title:g.title,description:g.description,alternates:{canonical:`https://www.smre.info/guides/${g.slug}`}}:{};
 }
 
 export default async function GuidePage({params}:{params:Promise<{slug:string}>}){
   const {slug}=await params; const {guides}=await getAdminData(); const g=guides.find(item=>item.slug===slug); if(!g)notFound();
   const relatedArticles=(relatedBlogSlugs[g.slug]||[]).map(articleSlug=>blogArticles.find(article=>article.slug===articleSlug)).filter(Boolean);
+  const marketTown = g.slug === 'st-marys-housing-market' ? 'St. Marys' : g.slug === 'wamego-housing-market' ? 'Wamego' : undefined;
+  const hasLandFilter = ['buying-land-pottawatomie-county','buying-acreage-near-st-marys','buying-land-northeast-kansas','five-acres-pottawatomie-county','building-on-acreage-northeast-kansas','rural-water-vs-private-well','septic-systems-rural-kansas'].includes(g.slug);
+  const listingsHref = marketTown ? `/listings?city=${encodeURIComponent(marketTown)}` : hasLandFilter ? '/listings?type=Land' : undefined;
+  const guideUrl = `https://www.smre.info/guides/${g.slug}`;
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.title,
+    description: g.description,
+    author: { '@type': 'Organization', name: "St. Mary's Real Estate" },
+    publisher: { '@type': 'Organization', name: "St. Mary's Real Estate", url: 'https://www.smre.info' },
+    mainEntityOfPage: guideUrl,
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.smre.info/' },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://www.smre.info/guides' },
+      { '@type': 'ListItem', position: 3, name: g.title, item: guideUrl },
+    ],
+  };
   return <main className="guide-detail-page">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([articleSchema,breadcrumbSchema])}} />
     <style>{`
       .guide-detail-page{padding-bottom:76px}
       .guide-detail-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:minmax(0,1fr);height:clamp(440px,36vw,540px);min-height:0;overflow:hidden;background:#f5f2eb}
@@ -95,6 +118,7 @@ export default async function GuidePage({params}:{params:Promise<{slug:string}>}
       {g.heroImage ? <div className="guide-detail-hero-photo"><img src={g.heroImage.src} alt={g.heroImage.alt} fetchPriority="high" /></div> : null}
     </section>
     <div className="guide-detail-content">
+      {listingsHref ? <section className="guide-related guide-listings-link"><h2>{marketTown ? `Homes for sale in ${marketTown}` : 'Explore land and acreage listings'}</h2><p>{marketTown ? `Browse current homes and properties listed in ${marketTown}, Kansas.` : 'See land listings and acreage opportunities across the local market.'}</p><Link href={listingsHref}>View matching listings</Link></section> : null}
       <div className="guide-content">{g.sections.map(s=><section key={s.heading}><h2>{s.heading}</h2><p>{s.body}</p></section>)}</div>
       {g.sources?.length ? <details className="guide-source-details"><summary>Sources & further reading <span>{g.sources.length}</span></summary><p>References used for this guide. Rules and programs can change, so confirm current requirements directly with the appropriate office.</p><ul>{g.sources.map(s=><li key={s.url}><a href={s.url} target="_blank" rel="noreferrer">{s.label}</a></li>)}</ul></details> : null}
       {relatedArticles.length>0 ? <section className="guide-related"><h2>Related real estate articles</h2><p>More information on topics covered in this guide.</p><div className="guide-related-list">{relatedArticles.map(article=>article&&<Link key={article.slug} href={`/real-estate-blog/${article.slug}`}>{article.title} →</Link>)}</div></section> : null}

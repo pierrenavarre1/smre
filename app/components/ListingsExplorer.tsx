@@ -46,6 +46,7 @@ function filtersFromUrl(): Partial<Filters> {
     ...(params.get('beds') ? { beds: params.get('beds')! } : {}),
     ...(params.get('baths') ? { baths: params.get('baths')! } : {}),
     ...(params.get('max') ? { max: params.get('max')! } : {}),
+    ...(params.getAll('type').length ? { type: params.getAll('type') } : {}),
   };
 }
 
@@ -74,8 +75,9 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
     const beds = params.get('beds') || '';
     const baths = params.get('baths') || '';
     const max = params.get('max') || '';
-    if (city || address || beds || baths || max) {
-      setFilters((current) => ({ ...current, city, address, beds, baths, max }));
+    const type = params.getAll('type');
+    if (city || address || beds || baths || max || type.length) {
+      setFilters((current) => ({ ...current, city, address, beds, baths, max, type: type.length ? type : current.type }));
       setPage(1);
     }
   }, []);

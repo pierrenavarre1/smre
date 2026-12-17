@@ -73,3 +73,24 @@ export async function writeMLSCache(listings: RESOProperty[]) {
     })
   ]);
 }
+
+
+/**
+ * Read the authoritative persisted MLS cache without the in-memory fallback.
+ * A missing/invalid/unavailable Blob is not proof that a listing is inactive
+ * or deleted, so callers must not issue permanent redirects in that case.
+ */
+export async function readMLSCacheWithHealth(): Promise<{ listings: RESOProperty[]; healthy: boolean }> {
+  try {
+    const result = await get(LISTINGS_PATH, { access: 'private', useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) {
+      return { listings: [], healthy: false };
+    }
+    const text = await new Response(result.stream).text();
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed?.listings)) return { listings: [], healthy: false };
+    return { listings: parsed.listings, healthy: true };
+  } catch {
+    return { listings: [], healthy: false };
+  }
+}
