@@ -126,7 +126,6 @@ export default async function Listings({ searchParams }: { searchParams: Promise
     <section className="section container listings-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }} />
       <div className="page-intro">
-        <p className="eyebrow">PROPERTY SEARCH</p>
         <h1>{land ? (town ? `Land & Acreage in ${town}` : 'Land & Acreage for Sale') : town ? `Homes for Sale in ${town}` : 'Find a property.'}</h1>
       </div>
       <ListingsExplorer items={items} />
