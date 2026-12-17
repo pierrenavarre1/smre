@@ -12,6 +12,8 @@ const paths = [
   '/about',
   '/agents',
   '/listings',
+  '/listings?type=Land',
+  ...['St. Marys', 'Wamego', 'Rossville', 'Silver Lake', 'Manhattan', 'Topeka'].map((city) => `/listings?city=${encodeURIComponent(city)}`),
   '/valuation',
   '/contact',
   '/guides',
