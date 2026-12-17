@@ -1,6 +1,6 @@
 import { unstable_cache } from 'next/cache';
 import { mockProperties, getMockProperty, type RESOProperty } from './mock-properties';
-import { readMLSCache, readMLSSummaryCache } from './mls-store';
+import { readMLSCache, readMLSSummaryCache, readMLSCacheWithHealth } from './mls-store';
 import { listingAddressSlug } from './listing-url';
 import { dedupeListings } from './mlsgrid';
 
@@ -76,6 +76,23 @@ async function getListingUncached(id: string): Promise<RESOProperty | undefined>
   const listing = listings.find(p => p.ListingId === decodedId || p.ListingKey === decodedId || listingAddressSlug(p) === decodedId);
   if (listing) return listing;
   return process.env.NODE_ENV === 'development' ? getMockProperty(decodedId) : undefined;
+}
+
+/**
+ * Legacy URL resolution must distinguish a genuinely absent listing from an
+ * unavailable MLS cache. It reads the persisted source directly, so a stale
+ * negative application-cache entry cannot trigger a permanent redirect.
+ */
+export async function getLegacyListingLookup(id: string): Promise<{ listing?: RESOProperty; cacheHealthy: boolean }> {
+  const decodedId = decodeURIComponent(id);
+  const { listings, healthy } = await readMLSCacheWithHealth();
+  if (!healthy) return { cacheHealthy: false };
+  const listing = dedupeListings(listings).find(p =>
+    p.ListingId === decodedId ||
+    p.ListingKey === decodedId ||
+    listingAddressSlug(p) === decodedId
+  );
+  return { listing, cacheHealthy: true };
 }
 
 export async function getListing(id: string): Promise<RESOProperty | undefined> {
