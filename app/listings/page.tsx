@@ -54,7 +54,8 @@ export const dynamic = 'force-dynamic';
 export const revalidate = 60;
 
 export default async function Listings({ searchParams }: { searchParams: Promise<{ city?: string; type?: string | string[] }> }) {
-  const { city, type } = await searchParams;\n  const land = isLandType(type);
+  const { city, type } = await searchParams;
+  const land = isLandType(type);
   const town = resolveTown(city);
   const allListings = await getListings();
   const cityListings = town
@@ -65,7 +66,8 @@ export default async function Listings({ searchParams }: { searchParams: Promise
           ? listingCity === 'st marys' || listingCity === 'saint marys'
           : listingCity === requested;
       })
-    : allListings;\n  const listings = land ? cityListings.filter((p) => p.PropertyType === 'Land') : cityListings;
+    : allListings;
+  const listings = land ? cityListings.filter((p) => p.PropertyType === 'Land') : cityListings;
 
   // The explorer only needs one MLS-selected preview image per card/map marker.
   // The individual listing page reads the full media set independently.
