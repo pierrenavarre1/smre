@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 import { blogArticles, getBlogArticle } from '../../lib/blog';
 import BlogMarkdown from '../../components/BlogMarkdown';
 
@@ -52,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function BlogArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = getBlogArticle(slug);
-  if (!article) notFound();
+  if (!article) permanentRedirect('/real-estate-blog');
   const relatedGuides=(relatedGuideSlugs[article.slug]||[]).map(guideSlug=>({slug:guideSlug,title:guideTitles[guideSlug]})).filter(guide=>guide.title);
 
   const jsonLd = {
