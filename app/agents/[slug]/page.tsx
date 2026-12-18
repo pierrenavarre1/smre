@@ -27,7 +27,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const person = agents.find((agent) => agent.slug === slug);
   if (!person) return {};
 
-  const jobTitle = getAgentJobTitle(person);
   const title = slug === 'joseph-kirby'
     ? `Joseph Kirby, Principal Broker in St. Marys, KS | St. Mary's Real Estate`
     : `${person.name}, Realtor in St. Marys, KS | St. Mary's Real Estate`;
@@ -61,7 +60,7 @@ export default async function AgentPage({params}:{params:Promise<{slug:string}>}
     name: person.name,
     jobTitle,
     worksFor: {
-      '@type': 'RealEstateAgent',
+      '@type': 'Organization',
       name: "St. Mary's Real Estate",
     },
     telephone: person.phone,
