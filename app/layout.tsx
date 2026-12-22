@@ -102,6 +102,8 @@ gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');`}
           <Link href="/communities">Communities</Link>
           <Link href="/about">About SMRE</Link>
           <Link href="/testimonials">Testimonials</Link>
+          <Link href="/property-management">Property Management</Link>
+          <Link href="/local-market-data">Local Market Data</Link>
         </div>
         <div className="footer-links">
           <strong>Buying &amp; Selling</strong>
