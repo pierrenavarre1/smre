@@ -136,7 +136,15 @@ export default async function Home(){
       <Link href="/contact" className="cta-card"><span className="eyebrow">BUYING OR SELLING</span><h3>Have a property, a question, or a plan?</h3><span className="text-link">Talk with SMRE</span></Link>
     </section>
 
-    <ReviewsCarousel />
+    <section className="section container home-cta-compact" aria-label="More local real estate information">
+      <div className="section-head"><div><p className="eyebrow">MORE FROM SMRE</p><h2>Local support and information.</h2></div></div>
+      <div className="cta-grid">
+        <Link href="/property-management" className="cta-card"><span className="eyebrow">PROPERTY OWNERS</span><h3>Property management for rental property owners.</h3><span className="text-link">Learn about property management</span></Link>
+        <Link href="/local-market-data" className="cta-card"><span className="eyebrow">LOCAL MARKET</span><h3>Quarterly market information for the area.</h3><span className="text-link">View local market data</span></Link>
+      </div>
+    </section>
+
+
     <div className="container home-mls-disclosure"><MLSDisclosure /></div>
   </>;
 }

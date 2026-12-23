@@ -87,5 +87,9 @@ export default async function AgentPage({params}:{params:Promise<{slug:string}>}
     </div>
     <div className="section-head compact"><div><p className="eyebrow">CURRENT LISTINGS</p><h2>{listings.length ? 'Properties represented by this agent.' : 'No current listings.'}</h2></div></div>
     {listings.length ? <div className="listing-grid">{listings.map(p=><ListingCard key={p.ListingId} p={p}/>)}</div> : <p className="lead">Check the full listings page for the brokerage’s current inventory.</p>}
+    <div className="agent-related-links" style={{marginTop:48,paddingTop:28,borderTop:'1px solid var(--line)'}}>
+      <p className="eyebrow">MORE FROM ST. MARY'S REAL ESTATE</p>
+      <p><Link href="/property-management">Learn about property management</Link> and <Link href="/local-market-data">view local market data</Link> for St. Marys and Pottawatomie County.</p>
+    </div>
   </section>
 }
