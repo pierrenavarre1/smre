@@ -125,6 +125,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
       if (mapBounds) Object.entries(mapBounds).forEach(([key, value]) => params.set(key, String(value)));
     } else {
       if (filters.status) params.set('status', filters.status);
+      if (filters.min) params.set('min', filters.min);
       if (filters.beds) params.set('beds', filters.beds);
       if (filters.baths) params.set('baths', filters.baths);
       if (filters.max) params.set('max', filters.max);
