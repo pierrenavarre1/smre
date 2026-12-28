@@ -31,8 +31,6 @@ export function ExploreMenu() {
         <div className="nav-explore-menu">
           <Link href="/communities" onClick={() => setOpen(false)}>Communities</Link>
           <Link href="/local-resources" onClick={() => setOpen(false)}>Local Resources</Link>
-          <Link href="/property-management" onClick={() => setOpen(false)}>Property Management</Link>
-          <Link href="/market-data" onClick={() => setOpen(false)}>Market Data</Link>
         </div>
       )}
     </div>
