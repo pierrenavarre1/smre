@@ -1,6 +1,6 @@
 import { LeadForm } from '../components/LeadForm';
 
-export const metadata={title:'Contact'};
+export const metadata={title:'Contact',alternates:{canonical:'https://www.smre.info/contact'}};
 
 export default function Contact(){
   return <section className="section container contact-page">
