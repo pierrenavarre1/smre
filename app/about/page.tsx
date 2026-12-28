@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getAdminData } from '../lib/admin-store';
 import { AgentPortrait } from '../components/AgentPortrait';
 
-export const metadata={title:'About St. Mary’s Real Estate',description:'Meet the family-owned St. Mary’s Real Estate team and learn how we help buyers and sellers throughout Northeast Kansas.'};
+export const metadata={title:'About',description:'Meet the family-owned St. Mary’s Real Estate team and learn how we help buyers and sellers throughout Northeast Kansas.',alternates:{canonical:'https://www.smre.info/about'}};
 
 const areas=[
   {name:'St. Marys',slug:'st-marys'},
