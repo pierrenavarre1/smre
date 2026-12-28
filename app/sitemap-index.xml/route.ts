@@ -1,31 +1,23 @@
-import sitemap from '../sitemap';
+import { escapeXml } from '../lib/xml';
 
 export const dynamic = 'force-static';
 
-function escapeXml(value: string): string {
-  return value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&apos;');
-}
+const SITE = 'https://www.smre.info';
 
 export async function GET() {
-  const entries = sitemap();
-  const urls = entries
-    .map(({ url, lastModified }) => {
-      const lastmod = lastModified
-        ? '<lastmod>' + escapeXml(lastModified instanceof Date ? lastModified.toISOString() : lastModified) + '</lastmod>'
-        : '';
-
-      return '  <url><loc>' + escapeXml(url) + '</loc>' + lastmod + '</url>';
-    })
+  // This endpoint is a real sitemap index, not a duplicate URL set. Keeping
+  // child sitemap locations absolute and canonical also avoids host ambiguity.
+  const sitemapLocations = [
+    SITE + '/sitemap.xml',
+    SITE + '/listings-sitemap.xml',
+  ];
+  const entries = sitemapLocations
+    .map((url) => '  <sitemap><loc>' + escapeXml(url) + '</loc></sitemap>')
     .join('\n');
 
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-    urls + '\n</urlset>\n';
+    '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+    entries + '\n</sitemapindex>\n';
 
   return new Response(xml, {
     headers: {
