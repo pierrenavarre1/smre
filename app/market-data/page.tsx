@@ -15,8 +15,8 @@ export const metadata = {
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const integer = new Intl.NumberFormat('en-US');
-const cityKey = (value: string) => value.toLowerCase().replace(/[.'’,-]/g, ' ').replace(/\s+/g, ' ').trim();
-const isStMarys = (value: string) => ['st marys', 'saint marys'].includes(cityKey(value));
+const cityKey = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const isStMarys = (value: string) => ['stmarys', 'saintmarys'].includes(cityKey(value));
 const median = (values: number[]) => {
   if (!values.length) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -32,8 +32,10 @@ const bands = [
 ];
 const propertyTypes = ['Residential', 'Land', 'Farm', 'Commercial'];
 const countyCities: Record<string, Set<string>> = {
-  pottawatomie: new Set(['belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'st george', 'saint george', 'westmoreland', 'wheaton']),
-  shawnee: new Set(['topeka', 'auburn', 'rossville', 'silver lake']),
+  // Include the two separately displayed Pottawatomie communities as a required
+  // subset so the county estimate cannot be smaller than their combined totals.
+  pottawatomie: new Set(['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton']),
+  shawnee: new Set(['topeka', 'auburn', 'rossville', 'silverlake']),
 };
 
 function CityDashboard({ city, listings, snapshotDate, county = false }: { city: string; listings: RESOProperty[]; snapshotDate: string; county?: boolean }) {
@@ -150,6 +152,30 @@ export default async function MarketDataPage() {
   const snapshotDate = cacheUpdatedAt
     ? new Date(cacheUpdatedAt).toLocaleString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
     : 'Feed timestamp unavailable';
+
+  // Runtime reconciliation uses the same deduplicated getListings() result and
+  // exact Active/Pending definitions as every dashboard below.
+  const auditCities = ['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton', 'topeka', 'auburn', 'rossville', 'silverlake'];
+  const cityAudit = new Map<string, { rawCity: string; active: number; pending: number }>();
+  for (const listing of current) {
+    const normalized = cityKey(listing.City || '');
+    if (!auditCities.includes(normalized)) continue;
+    const rawCity = listing.City || '(blank)';
+    const key = normalized + '|' + rawCity;
+    const row = cityAudit.get(key) || { rawCity, active: 0, pending: 0 };
+    if (listing.StandardStatus === 'Active') row.active++;
+    if (listing.StandardStatus === 'Pending') row.pending++;
+    cityAudit.set(key, row);
+  }
+  const sumFor = (cities: Set<string>) => [...cityAudit.entries()].filter(([key]) => cities.has(key.split('|')[0])).reduce((sum, [, row]) => ({ active: sum.active + row.active, pending: sum.pending + row.pending }), { active: 0, pending: 0 });
+  const pottawatomieAudit = sumFor(countyCities.pottawatomie);
+  const shawneeAudit = sumFor(countyCities.shawnee);
+  console.info('[market-data county reconciliation]', {
+    deduplicatedCurrentRecords: current.length,
+    byNormalizedCity: [...cityAudit.entries()].map(([key, row]) => ({ normalizedCity: key.split('|')[0], ...row })),
+    pottawatomie: { ...pottawatomieAudit, requiredCityComponents: sumFor(new Set(['stmarys', 'saintmarys', 'wamego'])) },
+    shawnee: { ...shawneeAudit, requiredCityComponents: sumFor(new Set(['topeka', 'silverlake', 'rossville', 'auburn'])) }
+  });
 
   return (
     <main className="md-page">
