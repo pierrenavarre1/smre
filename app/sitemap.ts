@@ -72,7 +72,7 @@ const agentPaths = agents
   .map((agent) => '/agents/' + agent.slug);
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const entries = [
+  const entries: Array<{ path: string; lastModified?: string | undefined }> = [
     ...staticPaths.map((path) => ({ path })),
     ...agentPaths.map((path) => ({ path })),
     ...contentEntries,
