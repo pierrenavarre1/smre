@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getAdminData } from '../lib/admin-store';
 
-export const metadata={title:'Real Estate Guides',description:'Practical guides for buying, selling and owning property in St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.'};
+export const metadata={title:'Real Estate Guides',description:'Practical guides for buying, selling and owning property in St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.',alternates:{canonical:'https://www.smre.info/guides'}};
 
 const groups=[
   {title:'Buying a Home',category:'LOCAL BUYING'},
