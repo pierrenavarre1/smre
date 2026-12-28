@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getListings } from '../lib/listings';
+import { readMLSCacheUpdatedAt } from '../lib/mls-store';
 import type { RESOProperty } from '../lib/mock-properties';
 
 export const dynamic = 'force-dynamic';
@@ -145,7 +146,10 @@ function CityDashboard({ city, listings, snapshotDate, county = false }: { city:
 export default async function MarketDataPage() {
   const listings = await getListings();
   const current = listings.filter((listing) => listing.StandardStatus === 'Active' || listing.StandardStatus === 'Pending');
-  const snapshotDate = new Date().toLocaleDateString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric' });
+  const cacheUpdatedAt = await readMLSCacheUpdatedAt();
+  const snapshotDate = cacheUpdatedAt
+    ? new Date(cacheUpdatedAt).toLocaleString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
+    : 'Feed timestamp unavailable';
 
   return (
     <main className="md-page">
