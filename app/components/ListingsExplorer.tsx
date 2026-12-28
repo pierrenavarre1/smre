@@ -35,6 +35,7 @@ type Filters = {
   max: string;
   acreage: string;
   city: string;
+  county: string;
   address: string;
 };
 
@@ -43,6 +44,7 @@ function filtersFromUrl(): Partial<Filters> {
   const params = new URLSearchParams(window.location.search);
   return {
     ...(params.get('city') ? { city: params.get('city')! } : {}),
+    ...(params.get('county') ? { county: params.get('county')! } : {}),
     ...(params.get('address') ? { address: params.get('address')! } : {}),
     ...(params.get('beds') ? { beds: params.get('beds')! } : {}),
     ...(params.get('baths') ? { baths: params.get('baths')! } : {}),
@@ -64,6 +66,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
     max: '',
     acreage: '',
     city: '',
+    county: '',
     address: '',
     ...filtersFromUrl(),
   }));
@@ -75,6 +78,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const city = params.get('city') || '';
+    const county = params.get('county') || '';
     const address = params.get('address') || '';
     const beds = params.get('beds') || '';
     const baths = params.get('baths') || '';
@@ -82,8 +86,8 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
     const max = params.get('max') || '';
     const status = params.get('status') || '';
     const type = params.getAll('type');
-    if (city || address || beds || baths || min || max || status || type.length) {
-      setFilters((current) => ({ ...current, city, address, beds, baths, min, max, status, type: type.length ? type : current.type }));
+    if (city || county || address || beds || baths || min || max || status || type.length) {
+      setFilters((current) => ({ ...current, city, county, address, beds, baths, min, max, status, type: type.length ? type : current.type }));
       setPage(1);
     }
   }, []);
@@ -120,6 +124,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
       if (filters.max) params.set('max', filters.max);
       if (filters.acreage) params.set('acreage', filters.acreage);
       if (filters.city) params.set('city', filters.city);
+      if (filters.county) params.set('county', filters.county);
       if (filters.address) params.set('address', filters.address);
       filters.type.forEach(type => params.append('type', type));
       if (mapBounds) Object.entries(mapBounds).forEach(([key, value]) => params.set(key, String(value)));
@@ -191,7 +196,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
   };
 
   const clearFilters = () => {
-    setFilters({ type: [], status: '', beds: '', baths: '', min: '', max: '', acreage: '', city: '', address: '' });
+    setFilters({ type: [], status: '', beds: '', baths: '', min: '', max: '', acreage: '', city: '', county: '', address: '' });
     setAddressOpen(false);
     setTypeOpen(false);
     setMobileFiltersOpen(false);
