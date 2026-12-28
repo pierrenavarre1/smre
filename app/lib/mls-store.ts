@@ -54,6 +54,17 @@ export async function readMLSSummaryCache(): Promise<RESOProperty[]> {
   return listings;
 }
 
+export async function readMLSCacheUpdatedAt(): Promise<string | null> {
+  try {
+    const result = await get(LISTINGS_SUMMARY_PATH, { access: 'private', useCache: false });
+    if (!result || result.statusCode !== 200 || !result.stream) return null;
+    const parsed = JSON.parse(await new Response(result.stream).text());
+    return typeof parsed?.updatedAt === 'string' ? parsed.updatedAt : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function writeMLSCache(listings: RESOProperty[]) {
   memoryCache = { listings, expiresAt: Date.now() + MEMORY_CACHE_MS };
   const summary = listings.map((listing) => ({
