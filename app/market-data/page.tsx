@@ -15,7 +15,7 @@ export const metadata = {
 
 const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const integer = new Intl.NumberFormat('en-US');
-const cityKey = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const cityKey = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 const isStMarys = (value: string) => ['stmarys', 'saintmarys'].includes(cityKey(value));
 const median = (values: number[]) => {
   if (!values.length) return null;
