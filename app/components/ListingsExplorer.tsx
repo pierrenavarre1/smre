@@ -15,13 +15,13 @@ const normalizeSearch = (value: string) =>
     .replace(/[^a-z0-9]/g, '');
 
 const normalizeCity = (value: string) =>
-  value.toLowerCase().replace(/[.'’,-]/g, ' ').replace(/\s+/g, ' ').trim();
+  value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const cityMatches = (listingCity: string, requestedCity: string) => {
   const listing = normalizeCity(listingCity);
   const requested = normalizeCity(requestedCity);
-  if (requested === 'st marys' || requested === 'saint marys') {
-    return listing === 'st marys' || listing === 'saint marys';
+  if (requested === 'stmarys' || requested === 'saintmarys') {
+    return listing === 'stmarys' || listing === 'saintmarys';
   }
   return listing.includes(requested);
 };
