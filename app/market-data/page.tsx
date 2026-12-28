@@ -8,7 +8,7 @@ export const revalidate = 60;
 
 export const metadata = {
   title: 'Northeast Kansas Market Data',
-  description: 'Current active and pending real estate inventory and asking-price trends for St. Marys and Wamego, Kansas.',
+  description: 'Current active and pending real estate inventory and asking-price trends for St. Marys, Wamego, Pottawatomie County and Shawnee County, Kansas.',
   alternates: { canonical: 'https://www.smre.info/market-data' },
 };
 
@@ -30,9 +30,14 @@ const bands = [
   { label: '$500K+', min: 500000, max: null },
 ];
 const propertyTypes = ['Residential', 'Land', 'Farm', 'Commercial'];
+const countyCities: Record<string, Set<string>> = {
+  pottawatomie: new Set(['belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'st george', 'saint george', 'westmoreland', 'wheaton']),
+  shawnee: new Set(['topeka', 'auburn', 'rossville', 'silver lake']),
+};
 
-function CityDashboard({ city, listings, snapshotDate }: { city: string; listings: RESOProperty[]; snapshotDate: string }) {
-  const local = listings.filter((listing) => city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
+function CityDashboard({ city, listings, snapshotDate, county = false }: { city: string; listings: RESOProperty[]; snapshotDate: string; county?: boolean }) {
+  const countyKey = city === 'Pottawatomie County' ? 'pottawatomie' : 'shawnee';
+  const local = listings.filter((listing) => county ? countyCities[countyKey].has(cityKey(listing.City || '')) : city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
   const active = local.filter((listing) => listing.StandardStatus === 'Active');
   const pending = local.filter((listing) => listing.StandardStatus === 'Pending');
   const pricedActive = active.filter(validPrice);
@@ -58,7 +63,7 @@ function CityDashboard({ city, listings, snapshotDate }: { city: string; listing
   const residentialPrices = active.filter((listing) => listing.PropertyType === 'Residential' && validPrice(listing)).map((listing) => listing.ListPrice);
   const landPrices = active.filter((listing) => listing.PropertyType === 'Land' && validPrice(listing)).map((listing) => listing.ListPrice);
   const multifamilyCount = local.filter((listing) => /multi[ -]?family|duplex|triplex|fourplex/i.test(listing.PropertySubType || '')).length;
-  const link = (params: Record<string, string>) => '/listings?' + new URLSearchParams({ city, ...params }).toString();
+  const link = (params: Record<string, string>) => '/listings?' + new URLSearchParams({ ...(county ? { county: countyKey } : { city }), ...params }).toString();
 
   return (
     <section className="md-city">
@@ -132,7 +137,7 @@ function CityDashboard({ city, listings, snapshotDate }: { city: string; listing
           </div>
         </div>
       </div>
-      <p className="md-city-foot">Snapshot: {snapshotDate}. {integer.format(active.length)} active and {integer.format(pending.length)} pending listings in the current SMRE cached MLS feed.</p>
+      <p className="md-city-foot">Snapshot: {snapshotDate}. {integer.format(active.length)} active and {integer.format(pending.length)} pending listings in the current SMRE cached MLS feed.{county ? ' County estimate uses the city field for incorporated communities located wholly within this county. Rural listings and communities crossing county lines are excluded.' : ''}</p>
     </section>
   );
 }
@@ -207,7 +212,7 @@ export default async function MarketDataPage() {
       `}</style>
       <header className="md-head">
         <div className="md-town-image"><Image src="/images/guides/st-marys-housing-market.png" alt="Aerial view of St. Marys, Kansas" fill priority sizes="100vw"/></div>
-        <div className="md-wrap"><h1>Local market data, made clear.</h1><p>Current homes and properties for sale in St. Marys and Wamego, with active and pending inventory and asking-price context.</p></div>
+        <div className="md-wrap"><h1>Local market data, made clear.</h1><p>Current homes and properties for sale in St. Marys, Wamego, Pottawatomie County and Shawnee County, with active and pending inventory and asking-price context.</p></div>
       </header>
       <section className="md-snapshot">
         <div className="md-wrap">
@@ -217,6 +222,9 @@ export default async function MarketDataPage() {
         </div>
         <CityDashboard city="St. Marys" listings={current} snapshotDate={snapshotDate}/>
         <CityDashboard city="Wamego" listings={current} snapshotDate={snapshotDate}/>
+        <CityDashboard city="Pottawatomie County" county listings={current} snapshotDate={snapshotDate}/>
+        <CityDashboard city="Shawnee County" county listings={current} snapshotDate={snapshotDate}/>
+        <div className="md-wrap"><p className="md-snapshot-note">County figures are conservative city-based estimates, not parcel-level county totals. Pottawatomie includes Belvue, Emmett, Havensville, Louisville, Olsburg, Onaga, St. George, Westmoreland and Wheaton. It excludes St. Marys and Wamego because city boundaries may cross county lines, as well as Manhattan. Shawnee includes Topeka, Auburn, Rossville and Silver Lake. It excludes Willard because it crosses the county line, and excludes unincorporated/rural place names that cannot be reliably assigned from the feed City field. Properties without a city match are not counted.</p></div>
       </section>
       <section className="md-section">
         <div className="md-wrap">
