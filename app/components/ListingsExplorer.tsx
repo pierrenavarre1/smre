@@ -212,7 +212,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
           <span aria-hidden="true">⌕</span>
           <input
             aria-label="Address, city, or ZIP code"
-            value={filters.address || filters.city}
+            value={filters.address || filters.city || (filters.county ? (filters.county === 'pottawatomie' ? 'Pottawatomie County, KS' : 'Shawnee County, KS') : '')}
             onFocus={() => setAddressOpen(true)}
             onChange={(e) => {
               setAddressOpen(true);
@@ -227,8 +227,8 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
             }}
             placeholder="Address, city, or ZIP code"
           />
-          {(filters.address || filters.city) && (
-            <button type="button" onClick={() => { update('address', ''); update('city', ''); setAddressOpen(false); }} aria-label="Clear location search">
+          {(filters.address || filters.city || filters.county) && (
+            <button type="button" onClick={() => { update('address', ''); update('city', ''); update('county', ''); setAddressOpen(false); }} aria-label="Clear location search">
               ×
             </button>
           )}
