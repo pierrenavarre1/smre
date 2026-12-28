@@ -48,14 +48,16 @@ export default function RootLayout({children}:Readonly<{children:React.ReactNode
   const address = '512 W Bertrand Ave, St Marys, KS 66536';
   return <html lang="en">
     <head>
-      <Script id="fub-widget-tracker" strategy="beforeInteractive">
+      {process.env.VERCEL_ENV === 'production' && (
+        <Script id="fub-widget-tracker" strategy="beforeInteractive">
         {`(function(w,i,d,g,e,t){w["WidgetTrackerObject"]=g;(w[g]=w[g]||function()
 {(w[g].q=w[g].q||[]).push(arguments);}),(w[g].ds=1*new Date());(e="script"),
 (t=d.createElement(e)),(e=d.getElementsByTagName(e)[0]);t.async=1;t.src=i;
 e.parentNode.insertBefore(t,e);})
 (window,"https://widgetbe.com/agent",document,"widgetTracker");
 window.widgetTracker("create", "WT-WOVYXUPG"); window.widgetTracker("send", "pageview");`}
-      </Script>
+        </Script>
+      )}
       {process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID && (
         <>
           <Script
