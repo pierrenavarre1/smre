@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { getListings } from '../lib/listings';
 import { listingHref } from '../lib/listing-url';
+import { escapeXml } from '../lib/xml';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -16,10 +17,6 @@ function validTimestamp(value?: string) {
   if (!value) return undefined;
   const date = new Date(value);
   return Number.isNaN(date.getTime()) ? undefined : date.toISOString();
-}
-function escapeXml(value: string) {
-  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
 }
 
 export async function GET() {

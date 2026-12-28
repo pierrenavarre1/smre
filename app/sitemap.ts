@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next';
 import { agents } from './lib/agents';
 import { blogArticles } from './lib/blog';
 import { guides } from './lib/guides';
+import { escapeXml } from './lib/xml';
 
 const base = 'https://www.smre.info';
 
@@ -68,7 +69,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const uniqueEntries = new Map(entries.map((entry) => [entry.path, entry]));
 
   return [...uniqueEntries.values()].map(({ path, lastModified }) => ({
-    url: base + path,
+    // Next's MetadataRoute sitemap serializer writes URL values directly into
+    // XML text nodes. Escape here so query-string ampersands remain valid XML.
+    url: escapeXml(base + path),
     ...(lastModified ? { lastModified } : {}),
   }));
 }
