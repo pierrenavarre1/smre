@@ -23,9 +23,6 @@ const median = (values: number[]) => {
   return sorted.length % 2 ? sorted[middle] : (sorted[middle - 1] + sorted[middle]) / 2;
 };
 const validPrice = (listing: RESOProperty) => Number.isFinite(listing.ListPrice) && listing.ListPrice > 0;
-// Prices below $100 are treated as obvious placeholder values for market statistics.
-// This threshold preserves inexpensive legitimate lots while excluding values like $11.
-const MIN_STATISTICAL_PRICE = 100;
 const bands = [
   { label: 'Under $200K', min: 0, max: 199999 },
   { label: '$200K to under $300K', min: 200000, max: 299999 },
@@ -45,8 +42,8 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
   const local = listings.filter((listing) => county ? countyCities[countyKey].has(cityKey(listing.City || '')) : city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
   const active = local.filter((listing) => listing.StandardStatus === 'Active');
   const pending = local.filter((listing) => listing.StandardStatus === 'Pending');
-  const placeholderPriceCount = active.filter((listing) => validPrice(listing) && listing.ListPrice < MIN_STATISTICAL_PRICE).length;
-  const pricedActive = active.filter((listing) => validPrice(listing) && listing.ListPrice >= MIN_STATISTICAL_PRICE);
+  const leasePriceCount = active.filter((listing) => validPrice(listing) && listing.LeaseListing).length;
+  const pricedActive = active.filter((listing) => validPrice(listing) && !listing.LeaseListing);
   const prices = pricedActive.map((listing) => listing.ListPrice);
   const medianPrice = median(prices);
   const averagePrice = prices.length ? prices.reduce((sum, value) => sum + value, 0) / prices.length : null;
@@ -92,7 +89,7 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
               <div><span>Average asking price</span><strong>{money.format(averagePrice!)}</strong></div>
               <div><span>Asking price range</span><strong>{money.format(low!)} to {money.format(high!)}</strong></div>
             </div>
-            <p className="md-small-note">Asking prices only. Not sale prices. {integer.format(placeholderPriceCount)} active price(s) below $100 are excluded as likely placeholders; inventory counts still include those listings.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
+            <p className="md-small-note">Asking prices only. Not sale prices. {integer.format(leasePriceCount)} active lease-rate listing(s) are excluded from sale-price statistics; inventory counts still include those listings.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
           </>
         )}
       </div>
