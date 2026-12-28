@@ -38,7 +38,7 @@ export default async function Home(){
   };
   return <>
     <style>{`
-      .home-local-resources{background:#f3f0e9;padding:30px 0 34px}.home-local-resources-inner{display:grid;grid-template-columns:1fr 1fr;gap:16px}.home-local-resources-inner article{padding:22px 25px;background:#fff;border:1px solid #e4e0d7}.home-local-resources h2{font:400 clamp(23px,2.5vw,30px)/1.12 var(--serif);color:var(--navy);margin:0 0 9px}.home-local-resources p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 13px}.market-resource-card{background:var(--navy)!important;color:#fff}.market-resource-card h2,.market-resource-card p:not(.eyebrow){color:#fff}.market-resource-card .eyebrow{color:#d3b27a}@media(max-width:700px){.home-local-resources-inner{grid-template-columns:1fr}.home-local-resources-inner article{padding:20px}}.home-hero-actions{display:flex;gap:10px;margin:-10px 0 30px;flex-wrap:wrap}
+      .home-local-resources{background:#f3f0e9;padding:22px 0 24px}.home-local-resources-inner{display:grid;grid-template-columns:1fr 1fr;gap:14px}.home-local-resources-inner article{padding:20px 23px;background:#fff;border:1px solid #e4e0d7;display:flex;align-items:center;justify-content:space-between;gap:16px}.home-local-resources h2{font:400 clamp(22px,2.3vw,28px)/1.12 var(--serif);color:var(--navy);margin:0}.home-local-resources .button{white-space:nowrap;margin:0}.market-resource-card{background:var(--navy)!important;color:#fff}.market-resource-card h2{color:#fff}@media(max-width:700px){.home-local-resources-inner{grid-template-columns:1fr}.home-local-resources-inner article{padding:17px 18px}}.home-hero-actions{display:flex;gap:10px;margin:-10px 0 30px;flex-wrap:wrap}
       .home-hero-actions .button{min-width:145px}
       @media(max-width:600px){.home-hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:430px}.home-hero-actions .button{min-width:0;width:100%}}
       .home-listing-map{margin-top:52px}
@@ -137,7 +137,7 @@ export default async function Home(){
     </section>
 
     <ReviewsCarousel />
+    <section className="home-local-resources" aria-label="More from St. Mary’s Real Estate"><div className="container home-local-resources-inner"><article><h2>Property management, shaped around you.</h2><Link href="/property-management" className="button button-dark">Property management</Link></article><article className="market-resource-card"><h2>Know your Northeast Kansas market.</h2><Link href="/market-data" className="button button-light">Market data</Link></article></div></section>
     <div className="container home-mls-disclosure"><MLSDisclosure /></div>
-    <section className="home-local-resources" aria-label="More from St. Mary’s Real Estate"><div className="container home-local-resources-inner"><article><p className="eyebrow">PROPERTY OWNERS</p><h2>Property management, shaped around you.</h2><p>Choose support for leasing, tenants, maintenance and owner reporting.</p><Link href="/property-management" className="button button-dark">Property management</Link></article><article className="market-resource-card"><p className="eyebrow">LOCAL MARKET PICTURE</p><h2>Know your Northeast Kansas market.</h2><p>Explore Pottawatomie County, St. Marys and Wamego market context.</p><Link href="/market-data" className="button button-light">Market data</Link></article></div></section>
   </>;
 }
