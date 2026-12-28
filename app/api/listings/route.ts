@@ -16,13 +16,13 @@ const cityMatches = (city: string, requested: string) => {
 function matches(p: RESOProperty, q: URLSearchParams) {
   const types = q.getAll('type'), status = q.get('status') || '';
   const beds = Number(q.get('beds') || 0), baths = Number(q.get('baths') || 0);
-  const max = Number(q.get('max') || 0), acreage = Number(q.get('acreage') || 0);
+  const min = Number(q.get('min') || 0), max = Number(q.get('max') || 0), acreage = Number(q.get('acreage') || 0);
   const city = q.get('city') || '', address = q.get('address') || '';
   const totalBaths = getBathroomCount(p);
   const fullAddress = normalizeSearch(`${p.StreetNumber} ${p.StreetName} ${p.City} ${p.StateOrProvince} ${p.PostalCode}`);
   return (!types.length || types.includes(p.PropertyType)) && (!status || p.StandardStatus === status)
     && (!beds || p.BedroomsTotal >= beds) && (!baths || totalBaths >= baths)
-    && (!max || p.ListPrice <= max) && (!acreage || (p.LotSizeAcres || 0) >= acreage)
+    && (!min || p.ListPrice >= min) && (!max || p.ListPrice <= max) && (!acreage || (p.LotSizeAcres || 0) >= acreage)
     && (!city || cityMatches(p.City, city) || p.PostalCode.includes(city.trim()))
     && (!address || fullAddress.includes(normalizeSearch(address)));
 }
