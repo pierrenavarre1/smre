@@ -3,6 +3,9 @@ import Image from 'next/image';
 import { getListings } from '../lib/listings';
 import type { RESOProperty } from '../lib/mock-properties';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 60;
+
 export const metadata = {
   title: 'Northeast Kansas Market Data',
   description: 'Current active and pending real estate inventory and asking-price trends for St. Marys and Wamego, Kansas.',
