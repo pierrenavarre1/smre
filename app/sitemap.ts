@@ -5,28 +5,10 @@ import { guides } from './lib/guides';
 
 const base = 'https://www.smre.info';
 
-// Content registries provide month-and-year review dates. Keep that precision
-// rather than inventing a specific day within the month.
-function parseMonthYear(value: string): string | undefined {
-  const match = value.trim().match(/^(?:Reviewed\s+)?(January|February|March|April|May|June|July|August|September|October|November|December)\s+(\d{4})$/i);
-  if (!match) return undefined;
-
-  const months: Record<string, string> = {
-    january: '01',
-    february: '02',
-    march: '03',
-    april: '04',
-    may: '05',
-    june: '06',
-    july: '07',
-    august: '08',
-    september: '09',
-    october: '10',
-    november: '11',
-    december: '12',
-  };
-
-  return match[2] + '-' + months[match[1].toLowerCase()];
+// Blog and guide registries currently provide month/year only. Sitemap lastmod
+// requires a complete W3C Datetime, so omit these dates rather than invent a day.
+function parseMonthYear(_value: string): undefined {
+  return undefined;
 }
 
 // Keep the public top-level pages explicit. Detail pages are sourced from
