@@ -38,7 +38,7 @@ export default async function Home(){
   };
   return <>
     <style>{`
-      .home-local-resources{background:#f3f0e9;padding:58px 0}.home-local-resources-inner{display:grid;grid-template-columns:1fr 1fr;gap:24px}.home-local-resources-inner article{padding:34px;background:#fff;border:1px solid #e4e0d7}.home-local-resources h2{font:400 clamp(28px,3vw,38px)/1.12 var(--serif);color:var(--navy);margin:0 0 14px}.home-local-resources p:not(.eyebrow){color:var(--muted);font-size:14px;line-height:1.75}.market-resource-card{background:var(--navy)!important;color:#fff}.market-resource-card h2,.market-resource-card p:not(.eyebrow){color:#fff}.market-resource-card .eyebrow{color:#d3b27a}@media(max-width:700px){.home-local-resources-inner{grid-template-columns:1fr}.home-local-resources-inner article{padding:26px 22px}}.home-hero-actions{display:flex;gap:10px;margin:-10px 0 30px;flex-wrap:wrap}
+      .home-local-resources{background:#f3f0e9;padding:30px 0 34px}.home-local-resources-inner{display:grid;grid-template-columns:1fr 1fr;gap:16px}.home-local-resources-inner article{padding:22px 25px;background:#fff;border:1px solid #e4e0d7}.home-local-resources h2{font:400 clamp(23px,2.5vw,30px)/1.12 var(--serif);color:var(--navy);margin:0 0 9px}.home-local-resources p:not(.eyebrow){color:var(--muted);font-size:13px;line-height:1.55;margin:0 0 13px}.market-resource-card{background:var(--navy)!important;color:#fff}.market-resource-card h2,.market-resource-card p:not(.eyebrow){color:#fff}.market-resource-card .eyebrow{color:#d3b27a}@media(max-width:700px){.home-local-resources-inner{grid-template-columns:1fr}.home-local-resources-inner article{padding:20px}}.home-hero-actions{display:flex;gap:10px;margin:-10px 0 30px;flex-wrap:wrap}
       .home-hero-actions .button{min-width:145px}
       @media(max-width:600px){.home-hero-actions{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:430px}.home-hero-actions .button{min-width:0;width:100%}}
       .home-listing-map{margin-top:52px}
@@ -121,7 +121,7 @@ export default async function Home(){
       </div>
     </section>
 
-    <section className="home-local-resources"><div className="container home-local-resources-inner"><article><p className="eyebrow">PROPERTY OWNERS</p><h2>Local property management, shaped around you.</h2><p>Choose support for leasing, tenants, maintenance and owner reporting.</p><Link href="/property-management" className="button button-dark">Explore property management</Link></article><article className="market-resource-card"><p className="eyebrow">LOCAL MARKET PICTURE</p><h2>Get to know the Northeast Kansas market.</h2><p>Our market data framework is focused on Pottawatomie County, St. Marys and Wamego.</p><Link href="/market-data" className="button button-light">Explore market data</Link></article></div></section><section className="section container home-seo-team">
+    <section className="section container home-seo-team">
       <div className="section-head"><div><p className="eyebrow">THE PEOPLE BEHIND SMRE</p><h2>A local team you can get to know.</h2></div><Link href="/agents" className="text-link">Meet the full team</Link></div>
       <div className="home-seo-team-grid">
         {visibleAgents.map(agent=><Link className="home-seo-agent" href={`/agents/${agent.slug}`} key={agent.slug}>
@@ -138,5 +138,6 @@ export default async function Home(){
 
     <ReviewsCarousel />
     <div className="container home-mls-disclosure"><MLSDisclosure /></div>
+    <section className="home-local-resources" aria-label="More from St. Mary’s Real Estate"><div className="container home-local-resources-inner"><article><p className="eyebrow">PROPERTY OWNERS</p><h2>Property management, shaped around you.</h2><p>Choose support for leasing, tenants, maintenance and owner reporting.</p><Link href="/property-management" className="button button-dark">Property management</Link></article><article className="market-resource-card"><p className="eyebrow">LOCAL MARKET PICTURE</p><h2>Know your Northeast Kansas market.</h2><p>Explore Pottawatomie County, St. Marys and Wamego market context.</p><Link href="/market-data" className="button button-light">Market data</Link></article></div></section>
   </>;
 }
