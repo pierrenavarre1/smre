@@ -8,8 +8,6 @@ const links = [
   ['Home Value', '/valuation'],
   ['Communities', '/communities'],
   ['Local Resources', '/local-resources'],
-  ['Property Management', '/property-management'],
-  ['Market Data', '/market-data'],
   ['About', '/about'],
   ['Contact', '/contact'],
 ] as const;
