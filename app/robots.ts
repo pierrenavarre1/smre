@@ -6,6 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     sitemap: [
       'https://www.smre.info/sitemap.xml',
       'https://www.smre.info/sitemap-index.xml',
+      'https://www.smre.info/listings-sitemap.xml',
     ],
   };
 }
