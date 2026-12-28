@@ -1,7 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { getListings } from '../lib/listings';
-import { readMLSCacheUpdatedAt } from '../lib/mls-store';
 import type { RESOProperty } from '../lib/mock-properties';
 
 export const dynamic = 'force-dynamic';
@@ -38,7 +37,7 @@ const countyCities: Record<string, Set<string>> = {
   shawnee: new Set(['topeka', 'auburn', 'rossville', 'silverlake']),
 };
 
-function CityDashboard({ city, listings, snapshotDate, county = false }: { city: string; listings: RESOProperty[]; snapshotDate: string; county?: boolean }) {
+function CityDashboard({ city, listings, county = false }: { city: string; listings: RESOProperty[]; county?: boolean }) {
   const countyKey = city === 'Pottawatomie County' ? 'pottawatomie' : 'shawnee';
   const local = listings.filter((listing) => county ? countyCities[countyKey].has(cityKey(listing.City || '')) : city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
   const active = local.filter((listing) => listing.StandardStatus === 'Active');
@@ -140,7 +139,6 @@ function CityDashboard({ city, listings, snapshotDate, county = false }: { city:
           </div>
         </div>
       </div>
-      <p className="md-city-foot">Snapshot: {snapshotDate}. {integer.format(active.length)} active and {integer.format(pending.length)} pending listings in the current SMRE cached MLS feed.{county ? ' County estimate uses the city field for incorporated communities located wholly within this county. Rural listings and communities crossing county lines are excluded.' : ''}</p>
     </section>
   );
 }
@@ -148,11 +146,6 @@ function CityDashboard({ city, listings, snapshotDate, county = false }: { city:
 export default async function MarketDataPage() {
   const listings = await getListings();
   const current = listings.filter((listing) => listing.StandardStatus === 'Active' || listing.StandardStatus === 'Pending');
-  const cacheUpdatedAt = await readMLSCacheUpdatedAt();
-  const snapshotDate = cacheUpdatedAt
-    ? new Date(cacheUpdatedAt).toLocaleString('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-    : 'Feed timestamp unavailable';
-
   // Runtime reconciliation uses the same deduplicated getListings() result and
   // exact Active/Pending definitions as every dashboard below.
   const auditCities = ['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton', 'topeka', 'auburn', 'rossville', 'silverlake'];
@@ -204,7 +197,7 @@ export default async function MarketDataPage() {
         .md-price-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
         .md-price-summary>div,.md-type-medians>div{display:flex;flex-direction:column;gap:5px}
         .md-price-summary strong{font:400 19px var(--serif);color:#172b49}
-        .md-small-note,.md-city-foot{font-size:11px;line-height:1.55;color:#727d87;margin:12px 0 0}
+        .md-small-note{font-size:11px;line-height:1.55;color:#727d87;margin:12px 0 0}
         .md-two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:13px}
         .md-table{width:100%;border-collapse:collapse;font-size:12px}
         .md-table th,.md-table td{padding:8px 5px;border-bottom:1px solid #eee9e1;text-align:left}
@@ -221,7 +214,6 @@ export default async function MarketDataPage() {
         .md-type-medians strong{font:400 19px var(--serif);color:#172b49}
         .md-type-medians small{font-size:10px;color:#78828c}
         .md-empty{font-size:12px;color:#78828c;margin:4px 0}
-        .md-snapshot-note{font-size:11px;color:#697581;margin:12px 0 0}
         .md-section{padding:34px 0}
         .md-context-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:18px}
         .md-context-card{background:#f5f3ee;padding:18px}
@@ -246,13 +238,11 @@ export default async function MarketDataPage() {
         <div className="md-wrap">
           <h2>Current active inventory</h2>
           <p className="md-intro">See the available choices in each community first. Pending listings are shown separately, and every price measure below is an asking price, not a sale price.</p>
-          <p className="md-snapshot-note">Snapshot: {snapshotDate}. Source: SMRE cached MLS Grid feed, Sunflower MLS and FHAR MLS. Active and pending listings only.</p>
         </div>
-        <CityDashboard city="St. Marys" listings={current} snapshotDate={snapshotDate}/>
-        <CityDashboard city="Wamego" listings={current} snapshotDate={snapshotDate}/>
-        <CityDashboard city="Pottawatomie County" county listings={current} snapshotDate={snapshotDate}/>
-        <CityDashboard city="Shawnee County" county listings={current} snapshotDate={snapshotDate}/>
-        <div className="md-wrap"><p className="md-snapshot-note">County figures are conservative city-based estimates, not parcel-level county totals. Pottawatomie includes St. Marys (including St, Saint and possessive punctuation variants), Wamego, Belvue, Emmett, Havensville, Louisville, Olsburg, Onaga, St. George, Westmoreland and Wheaton. Shawnee includes Topeka, Auburn, Rossville and Silver Lake. Manhattan, Willard and other boundary-ambiguous communities, plus unincorporated/rural place names that cannot be reliably assigned from the feed City field, are excluded. Properties without a city match are not counted.</p></div>
+        <CityDashboard city="St. Marys" listings={current}/>
+        <CityDashboard city="Wamego" listings={current}/>
+        <CityDashboard city="Pottawatomie County" county listings={current}/>
+        <CityDashboard city="Shawnee County" county listings={current}/>
       </section>
       <section className="md-section">
         <div className="md-wrap">
