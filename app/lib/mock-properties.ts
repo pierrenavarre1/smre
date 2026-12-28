@@ -11,7 +11,7 @@ export type PropertyType = 'Residential' | 'Farm' | 'Land' | 'Commercial';
 /** Detect explicit lease-rate language so rental rates are not mixed into sale-price statistics. */
 export function isLeaseListingRemarks(remarks?: string) {
  const value = String(remarks || '');
- return /\\b(?:for\\s+lease|opportunity\\s+to\\s+lease|triple[- ]net\\s+lease|gross\\s+lease|base\\s+rent|lease\\s+rate|rental?\\s+rate)\\b/i.test(value);
+ return /\b(?:for\s+lease|opportunity\s+to\s+lease|triple[- ]net\s+lease|gross\s+lease|base\s+rent|lease\s+rate|rental?\s+rate)\b/i.test(value);
 }
 export interface RESOMedia { MediaKey:string; MediaURL:string; MediaCategory:'Photo'; ShortDescription?:string; PreferredPhoto?:boolean; MediaOrder?:number; }
 export interface RESOProperty {
