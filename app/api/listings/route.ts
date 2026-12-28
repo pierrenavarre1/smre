@@ -7,7 +7,7 @@ export const dynamic = 'force-dynamic';
 const normalizeSearch = (value: string) => value.toLowerCase()
   .replace(/\b(northwest|northeast|southwest|southeast|north|south|east|west|nw|ne|sw|se)\b/g, '')
   .replace(/[^a-z0-9]/g, '');
-const normalizeCity = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const normalizeCity = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 const countyCities: Record<string, Set<string>> = {
   pottawatomie: new Set(['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton']),
   shawnee: new Set(['topeka', 'auburn', 'rossville', 'silverlake']),
