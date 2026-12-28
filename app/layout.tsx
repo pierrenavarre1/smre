@@ -80,6 +80,8 @@ gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');`}
           <Link href="/listings">Listings</Link>
           <Link href="/valuation">Home Value</Link>
           <ExploreMenu />
+          <Link href="/property-management">Property Management</Link>
+          <Link href="/market-data">Market Data</Link>
           <Link href="/about">About</Link>
           <Link href="/contact" className="nav-cta">Contact</Link>
         </nav>
@@ -107,6 +109,7 @@ gtag('config', '${process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID}');`}
           <strong>Buying &amp; Selling</strong>
           <Link href="/listings">Search Listings</Link>
           <Link href="/valuation">Home Value</Link>
+          <Link href="/property-management">Property Management</Link>
           <Link href="/contact">Contact</Link>
         </div>
         <div className="footer-links">
