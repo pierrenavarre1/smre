@@ -136,6 +136,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
       if (filters.max) params.set('max', filters.max);
       if (filters.acreage) params.set('acreage', filters.acreage);
       if (filters.city) params.set('city', filters.city);
+      if (filters.county) params.set('county', filters.county);
       if (filters.address) params.set('address', filters.address);
       filters.type.forEach(type => params.append('type', type));
     }
@@ -216,7 +217,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
             onChange={(e) => {
               setAddressOpen(true);
               update('address', e.target.value);
-              if (filters.city) setFilters((current) => ({ ...current, city: '' }));
+              if (filters.city || filters.county) setFilters((current) => ({ ...current, city: '', county: '' }));
             }}
             onKeyDown={(e) => {
               if (e.key === 'Escape' || e.key === 'Enter') {
