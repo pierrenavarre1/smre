@@ -45,6 +45,7 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
   const local = listings.filter((listing) => county ? countyCities[countyKey].has(cityKey(listing.City || '')) : city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
   const active = local.filter((listing) => listing.StandardStatus === 'Active');
   const pending = local.filter((listing) => listing.StandardStatus === 'Pending');
+  const placeholderPriceCount = active.filter((listing) => validPrice(listing) && listing.ListPrice < MIN_STATISTICAL_PRICE).length;
   const pricedActive = active.filter((listing) => validPrice(listing) && listing.ListPrice >= MIN_STATISTICAL_PRICE);
   const prices = pricedActive.map((listing) => listing.ListPrice);
   const medianPrice = median(prices);
@@ -91,7 +92,7 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
               <div><span>Average asking price</span><strong>{money.format(averagePrice!)}</strong></div>
               <div><span>Asking price range</span><strong>{money.format(low!)} to {money.format(high!)}</strong></div>
             </div>
-            <p className="md-small-note">Asking prices only. Not sale prices. Prices below $100 are excluded as likely placeholders; inventory counts still include those listings.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
+            <p className="md-small-note">Asking prices only. Not sale prices. {integer.format(placeholderPriceCount)} active price(s) below $100 are excluded as likely placeholders; inventory counts still include those listings.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
           </>
         )}
       </div>
