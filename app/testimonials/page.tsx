@@ -1,4 +1,4 @@
-export const metadata={title:'Client Reviews'};
+export const metadata={title:'Client Reviews',alternates:{canonical:'https://www.smre.info/testimonials'}};
 import { TestimonialsReviews } from '../components/TestimonialsReviews';
 import { ReviewText } from '../components/ReviewText';
 import { getAdminData } from '../lib/admin-store';
