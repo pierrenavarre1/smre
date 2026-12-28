@@ -14,13 +14,16 @@ function parseMonthYear(_value: string): undefined {
 // Keep the public top-level pages explicit. Detail pages are sourced from
 // the same content registries used by their respective page routes so new
 // published content is discoverable without maintaining duplicate slug lists.
+const towns = ['St. Marys', 'Wamego', 'Rossville', 'Silver Lake', 'Manhattan', 'Topeka'];
+
 const staticPaths = [
   '/',
   '/about',
   '/agents',
   '/listings',
   '/listings?type=Land',
-  ...['St. Marys', 'Wamego', 'Rossville', 'Silver Lake', 'Manhattan', 'Topeka'].map((city) => '/listings?city=' + encodeURIComponent(city)),
+  ...towns.map((city) => '/listings?city=' + encodeURIComponent(city)),
+  ...towns.map((city) => '/listings?' + new URLSearchParams({ city, type: 'Land' }).toString()),
   '/valuation',
   '/property-management',
   '/market-data',
