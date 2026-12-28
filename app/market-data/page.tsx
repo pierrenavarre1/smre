@@ -254,7 +254,7 @@ export default async function MarketDataPage() {
         <CityDashboard city="Wamego" listings={current} snapshotDate={snapshotDate}/>
         <CityDashboard city="Pottawatomie County" county listings={current} snapshotDate={snapshotDate}/>
         <CityDashboard city="Shawnee County" county listings={current} snapshotDate={snapshotDate}/>
-        <div className="md-wrap"><p className="md-snapshot-note">County figures are conservative city-based estimates, not parcel-level county totals. Pottawatomie includes Belvue, Emmett, Havensville, Louisville, Olsburg, Onaga, St. George, Westmoreland and Wheaton. It excludes St. Marys and Wamego because city boundaries may cross county lines, as well as Manhattan. Shawnee includes Topeka, Auburn, Rossville and Silver Lake. It excludes Willard because it crosses the county line, and excludes unincorporated/rural place names that cannot be reliably assigned from the feed City field. Properties without a city match are not counted.</p></div>
+        <div className="md-wrap"><p className="md-snapshot-note">County figures are conservative city-based estimates, not parcel-level county totals. Pottawatomie includes St. Marys (including St, Saint and possessive punctuation variants), Wamego, Belvue, Emmett, Havensville, Louisville, Olsburg, Onaga, St. George, Westmoreland and Wheaton. Shawnee includes Topeka, Auburn, Rossville and Silver Lake. Manhattan, Willard and other boundary-ambiguous communities, plus unincorporated/rural place names that cannot be reliably assigned from the feed City field, are excluded. Properties without a city match are not counted.</p></div>
       </section>
       <section className="md-section">
         <div className="md-wrap">
