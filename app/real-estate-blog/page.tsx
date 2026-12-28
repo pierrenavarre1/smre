@@ -53,7 +53,7 @@ export default function RealEstateBlogPage() {
           <div className="card-bottom"><span>{article.readTime}</span><span className="read-link">Read article →</span></div></div>
         </Link>)}
       </div>
-      <div className="blog-note"><strong>Have a question about a property?</strong> Real estate decisions are rarely one-size-fits-all. If you are weighing a purchase, sale or property question in Northeast Kansas, <Link href="/contact">get in touch with SMRE</Link>.</div>
+      <div className="blog-note" style={{marginTop:30}}><strong>Property owners:</strong> Explore <Link href="/property-management">customizable property management support</Link> and our <Link href="/market-data">Northeast Kansas market data</Link> framework.</div><div className="blog-note"><strong>Have a question about a property?</strong> Real estate decisions are rarely one-size-fits-all. If you are weighing a purchase, sale or property question in Northeast Kansas, <Link href="/contact">get in touch with SMRE</Link>.</div>
     </section>
   </main>;
 }
