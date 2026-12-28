@@ -46,7 +46,7 @@ export default async function About(){
       </div>
     </section>
 
-    <section className="container about-v2-team">
+    <section className="container about-v2-bottom"><div className="about-v2-contact"><div><p className="eyebrow">PROPERTY OWNERS</p><h2>Need local support for a rental property?</h2><p>Our brokerage offers customizable property management support from Topeka to Manhattan.</p></div><div className="about-v2-contact-actions"><Link href="/property-management" className="button button-dark">Property management services</Link></div></div></section><section className="container about-v2-team">
       <div className="about-v2-section-heading">
         <div><p className="eyebrow">THE PEOPLE</p><h2>Meet the team.</h2></div>
         <Link href="/agents" className="text-link">View all profiles</Link>
