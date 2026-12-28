@@ -81,7 +81,7 @@ function CityDashboard({ city, listings, snapshotDate }: { city: string; listing
               <div><span>Average asking price</span><strong>{money.format(averagePrice!)}</strong></div>
               <div><span>Asking price range</span><strong>{money.format(low!)} to {money.format(high!)}</strong></div>
             </div>
-            <p className="md-small-note">Asking prices only. Not sale prices. Calculated from active listings with a valid positive list price.</p>
+            <p className="md-small-note">Asking prices only. Not sale prices. Calculated from active listings with a valid positive list price.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
           </>
         )}
       </div>
