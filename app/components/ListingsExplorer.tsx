@@ -15,13 +15,13 @@ const normalizeSearch = (value: string) =>
     .replace(/[^a-z0-9]/g, '');
 
 const normalizeCity = (value: string) =>
-  value.toLowerCase().replace(/[.'’,-]/g, ' ').replace(/\s+/g, ' ').trim();
+  value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
 
 const cityMatches = (listingCity: string, requestedCity: string) => {
   const listing = normalizeCity(listingCity);
   const requested = normalizeCity(requestedCity);
-  if (requested === 'st marys' || requested === 'saint marys') {
-    return listing === 'st marys' || listing === 'saint marys';
+  if (requested === 'stmarys' || requested === 'saintmarys') {
+    return listing === 'stmarys' || listing === 'saintmarys';
   }
   return listing.includes(requested);
 };
@@ -31,9 +31,11 @@ type Filters = {
   status: string;
   beds: string;
   baths: string;
+  min: string;
   max: string;
   acreage: string;
   city: string;
+  county: string;
   address: string;
 };
 
@@ -42,10 +44,13 @@ function filtersFromUrl(): Partial<Filters> {
   const params = new URLSearchParams(window.location.search);
   return {
     ...(params.get('city') ? { city: params.get('city')! } : {}),
+    ...(params.get('county') ? { county: params.get('county')! } : {}),
     ...(params.get('address') ? { address: params.get('address')! } : {}),
     ...(params.get('beds') ? { beds: params.get('beds')! } : {}),
     ...(params.get('baths') ? { baths: params.get('baths')! } : {}),
+    ...(params.get('min') ? { min: params.get('min')! } : {}),
     ...(params.get('max') ? { max: params.get('max')! } : {}),
+    ...(params.get('status') ? { status: params.get('status')! } : {}),
     ...(params.getAll('type').length ? { type: params.getAll('type') } : {}),
   };
 }
@@ -57,9 +62,11 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
     status: '',
     beds: '',
     baths: '',
+    min: '',
     max: '',
     acreage: '',
     city: '',
+    county: '',
     address: '',
     ...filtersFromUrl(),
   }));
@@ -71,13 +78,16 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const city = params.get('city') || '';
+    const county = params.get('county') || '';
     const address = params.get('address') || '';
     const beds = params.get('beds') || '';
     const baths = params.get('baths') || '';
+    const min = params.get('min') || '';
     const max = params.get('max') || '';
+    const status = params.get('status') || '';
     const type = params.getAll('type');
-    if (city || address || beds || baths || max || type.length) {
-      setFilters((current) => ({ ...current, city, address, beds, baths, max, type: type.length ? type : current.type }));
+    if (city || county || address || beds || baths || min || max || status || type.length) {
+      setFilters((current) => ({ ...current, city, county, address, beds, baths, min, max, status, type: type.length ? type : current.type }));
       setPage(1);
     }
   }, []);
@@ -110,19 +120,23 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
       if (filters.status) params.set('status', filters.status);
       if (filters.beds) params.set('beds', filters.beds);
       if (filters.baths) params.set('baths', filters.baths);
+      if (filters.min) params.set('min', filters.min);
       if (filters.max) params.set('max', filters.max);
       if (filters.acreage) params.set('acreage', filters.acreage);
       if (filters.city) params.set('city', filters.city);
+      if (filters.county) params.set('county', filters.county);
       if (filters.address) params.set('address', filters.address);
       filters.type.forEach(type => params.append('type', type));
       if (mapBounds) Object.entries(mapBounds).forEach(([key, value]) => params.set(key, String(value)));
     } else {
       if (filters.status) params.set('status', filters.status);
+      if (filters.min) params.set('min', filters.min);
       if (filters.beds) params.set('beds', filters.beds);
       if (filters.baths) params.set('baths', filters.baths);
       if (filters.max) params.set('max', filters.max);
       if (filters.acreage) params.set('acreage', filters.acreage);
       if (filters.city) params.set('city', filters.city);
+      if (filters.county) params.set('county', filters.county);
       if (filters.address) params.set('address', filters.address);
       filters.type.forEach(type => params.append('type', type));
     }
@@ -183,7 +197,7 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
   };
 
   const clearFilters = () => {
-    setFilters({ type: [], status: '', beds: '', baths: '', max: '', acreage: '', city: '', address: '' });
+    setFilters({ type: [], status: '', beds: '', baths: '', min: '', max: '', acreage: '', city: '', county: '', address: '' });
     setAddressOpen(false);
     setTypeOpen(false);
     setMobileFiltersOpen(false);
@@ -198,12 +212,12 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
           <span aria-hidden="true">⌕</span>
           <input
             aria-label="Address, city, or ZIP code"
-            value={filters.address || filters.city}
+            value={filters.address || filters.city || (filters.county ? (filters.county === 'pottawatomie' ? 'Pottawatomie County, KS' : 'Shawnee County, KS') : '')}
             onFocus={() => setAddressOpen(true)}
             onChange={(e) => {
               setAddressOpen(true);
               update('address', e.target.value);
-              if (filters.city) setFilters((current) => ({ ...current, city: '' }));
+              if (filters.city || filters.county) setFilters((current) => ({ ...current, city: '', county: '' }));
             }}
             onKeyDown={(e) => {
               if (e.key === 'Escape' || e.key === 'Enter') {
@@ -213,8 +227,8 @@ export function ListingsExplorer({ items }: { items: ListingIndexProperty[] }) {
             }}
             placeholder="Address, city, or ZIP code"
           />
-          {(filters.address || filters.city) && (
-            <button type="button" onClick={() => { update('address', ''); update('city', ''); setAddressOpen(false); }} aria-label="Clear location search">
+          {(filters.address || filters.city || filters.county) && (
+            <button type="button" onClick={() => { update('address', ''); update('city', ''); update('county', ''); setAddressOpen(false); }} aria-label="Clear location search">
               ×
             </button>
           )}

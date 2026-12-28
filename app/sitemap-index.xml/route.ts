@@ -14,7 +14,13 @@ function escapeXml(value: string): string {
 export async function GET() {
   const entries = sitemap();
   const urls = entries
-    .map(({ url }) => '  <url><loc>' + escapeXml(url) + '</loc></url>')
+    .map(({ url, lastModified }) => {
+      const lastmod = lastModified
+        ? '<lastmod>' + escapeXml(lastModified instanceof Date ? lastModified.toISOString() : lastModified) + '</lastmod>'
+        : '';
+
+      return '  <url><loc>' + escapeXml(url) + '</loc>' + lastmod + '</url>';
+    })
     .join('\n');
 
   const xml = '<?xml version="1.0" encoding="UTF-8"?>\n' +

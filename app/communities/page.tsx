@@ -1,5 +1,5 @@
 import Link from 'next/link';
-export const metadata={title:'Northeast Kansas Communities | St. Mary’s Real Estate',description:'Explore St. Marys, Wamego, Manhattan, Topeka, Rossville and Silver Lake, with local information, resources and real estate listings.',alternates:{canonical:'https://www.smre.info/communities'}};
+export const metadata={title:'Northeast Kansas Communities',description:'Explore St. Marys, Wamego, Manhattan, Topeka, Rossville and Silver Lake, with local information, resources and real estate listings.',alternates:{canonical:'https://www.smre.info/communities'}};
 const communities=[
 {name:'St. Marys',slug:'st-marys',desc:'A historic Kaw Valley community and home base for St. Mary’s Real Estate.',photo:'/images/communities/Immaculata-1.jpeg',alt:'The Immaculata Catholic Church in St. Marys, Kansas'},
 {name:'Wamego',slug:'wamego',desc:'Known for its Dutch Mill, City Park, Oz Museum and historic downtown.',photo:'/images/communities/Windmill-1.jpeg',alt:'The historic Dutch windmill in Wamego City Park, Kansas'},

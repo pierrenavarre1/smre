@@ -1,4 +1,4 @@
-export const metadata={title:'DMCA / Copyright'};
+export const metadata={title:'DMCA / Copyright',alternates:{canonical:'https://www.smre.info/dmca'}};
 
 export default function DMCA(){return <section className="section container legal">
   <h1>DMCA / Copyright</h1>

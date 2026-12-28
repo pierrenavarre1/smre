@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { getAdminData } from '../lib/admin-store';
 import { AgentPortrait } from '../components/AgentPortrait';
 
-export const metadata={title:'About St. Mary’s Real Estate',description:'Meet the family-owned St. Mary’s Real Estate team and learn how we help buyers and sellers throughout Northeast Kansas.'};
+export const metadata={title:'About',description:'Meet the family-owned St. Mary’s Real Estate team and learn how we help buyers and sellers throughout Northeast Kansas.',alternates:{canonical:'https://www.smre.info/about'}};
 
 const areas=[
   {name:'St. Marys',slug:'st-marys'},
@@ -46,7 +46,7 @@ export default async function About(){
       </div>
     </section>
 
-    <section className="container about-v2-team">
+    <section className="container about-v2-bottom"><div className="about-v2-contact"><div><p className="eyebrow">PROPERTY OWNERS</p><h2>Need local support for a rental property?</h2><p>Our brokerage offers customizable property management support from Topeka to Manhattan.</p></div><div className="about-v2-contact-actions"><Link href="/property-management" className="button button-dark">Property management services</Link></div></div></section><section className="container about-v2-team">
       <div className="about-v2-section-heading">
         <div><p className="eyebrow">THE PEOPLE</p><h2>Meet the team.</h2></div>
         <Link href="/agents" className="text-link">View all profiles</Link>

@@ -7,22 +7,28 @@ export const dynamic = 'force-dynamic';
 const normalizeSearch = (value: string) => value.toLowerCase()
   .replace(/\b(northwest|northeast|southwest|southeast|north|south|east|west|nw|ne|sw|se)\b/g, '')
   .replace(/[^a-z0-9]/g, '');
-const normalizeCity = (value: string) => value.toLowerCase().replace(/[.'’,-]/g, ' ').replace(/\s+/g, ' ').trim();
+const normalizeCity = (value: string) => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+const countyCities: Record<string, Set<string>> = {
+  pottawatomie: new Set(['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton']),
+  shawnee: new Set(['topeka', 'auburn', 'rossville', 'silverlake']),
+};
 const cityMatches = (city: string, requested: string) => {
   const listing = normalizeCity(city), query = normalizeCity(requested);
-  if (query === 'st marys' || query === 'saint marys') return listing === 'st marys' || listing === 'saint marys';
+  if (query === 'stmarys' || query === 'saintmarys') return listing === 'stmarys' || listing === 'saintmarys';
   return listing.includes(query);
 };
 function matches(p: RESOProperty, q: URLSearchParams) {
   const types = q.getAll('type'), status = q.get('status') || '';
   const beds = Number(q.get('beds') || 0), baths = Number(q.get('baths') || 0);
-  const max = Number(q.get('max') || 0), acreage = Number(q.get('acreage') || 0);
+  const county = q.get('county') || '';
+  const countyMatch = !county || Boolean(countyCities[county]?.has(normalizeCity(p.City || '')));
+  const min = Number(q.get('min') || 0), max = Number(q.get('max') || 0), acreage = Number(q.get('acreage') || 0);
   const city = q.get('city') || '', address = q.get('address') || '';
   const totalBaths = getBathroomCount(p);
   const fullAddress = normalizeSearch(`${p.StreetNumber} ${p.StreetName} ${p.City} ${p.StateOrProvince} ${p.PostalCode}`);
-  return (!types.length || types.includes(p.PropertyType)) && (!status || p.StandardStatus === status)
+  return countyMatch && (!types.length || types.includes(p.PropertyType)) && (!status || p.StandardStatus === status)
     && (!beds || p.BedroomsTotal >= beds) && (!baths || totalBaths >= baths)
-    && (!max || p.ListPrice <= max) && (!acreage || (p.LotSizeAcres || 0) >= acreage)
+    && (!min || p.ListPrice >= min) && (!max || p.ListPrice <= max) && (!acreage || (p.LotSizeAcres || 0) >= acreage)
     && (!city || cityMatches(p.City, city) || p.PostalCode.includes(city.trim()))
     && (!address || fullAddress.includes(normalizeSearch(address)));
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getAdminData } from '../lib/admin-store';
 
-export const metadata={title:'Real Estate Guides',description:'Practical guides for buying, selling and owning property in St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.'};
+export const metadata={title:'Real Estate Guides',description:'Practical guides for buying, selling and owning property in St. Marys, Wamego, Topeka, Manhattan and Northeast Kansas.',alternates:{canonical:'https://www.smre.info/guides'}};
 
 const groups=[
   {title:'Buying a Home',category:'LOCAL BUYING'},
@@ -69,6 +69,6 @@ export default async function Guides(){
         </Link>)}</div>
       </section>)}
     </div>
-    </div>
+    </div><section className="guide-category" style={{marginTop:48,padding:'34px 0',borderTop:'1px solid var(--line)'}}><p className="eyebrow">FOR PROPERTY OWNERS</p><h2>Owning and managing property locally.</h2><p>Explore local market context or learn about customizable property management support from Topeka to Manhattan.</p><div style={{display:'flex',gap:22,flexWrap:'wrap',marginTop:14}}><Link className="text-link" href="/market-data">Northeast Kansas market data</Link><Link className="text-link" href="/property-management">Property management services</Link></div></section>
   </div>;
 }

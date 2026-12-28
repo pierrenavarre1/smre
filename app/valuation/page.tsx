@@ -2,8 +2,9 @@ import { LeadForm } from '../components/LeadForm';
 import styles from './valuation.module.css';
 
 export const metadata = {
-  title: 'Free Home Market Analysis | St. Mary’s Real Estate',
+  title: 'Free Home Market Analysis',
   description: 'Find out what your Northeast Kansas home may be worth with a free, personalized market analysis from St. Mary’s Real Estate. No cost and no obligation.',
+  alternates: { canonical: 'https://www.smre.info/valuation' },
 };
 
 const steps = [

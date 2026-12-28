@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
       ? `${SITE_URL}/api/mls-image?url=${encodeURIComponent(photo.MediaURL)}`
       : photo.MediaURL;
   }
-  const url = `${SITE_URL}${listingHref(listing)}`;
+  const url = `https://www.smre.info${listingHref(listing)}`;
   return {
     title,
     description,
