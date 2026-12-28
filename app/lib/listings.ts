@@ -38,6 +38,7 @@ function toListingSummary(listing: RESOProperty): RESOProperty {
     Latitude: listing.Latitude,
     Longitude: listing.Longitude,
     ListingDate: listing.ListingDate,
+    ModificationTimestamp: listing.ModificationTimestamp,
     MLSNumber: listing.MLSNumber,
   };
 }
