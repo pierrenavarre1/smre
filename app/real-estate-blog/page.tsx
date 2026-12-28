@@ -4,6 +4,7 @@ import { blogArticles } from '../lib/blog';
 export const metadata = {
   title: 'Real Estate Blog',
   description: 'Practical real estate articles for buyers, sellers, homeowners and property owners in Northeast Kansas.',
+  alternates: { canonical: 'https://www.smre.info/real-estate-blog' },
 };
 
 export default function RealEstateBlogPage() {
