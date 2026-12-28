@@ -156,25 +156,23 @@ export default async function MarketDataPage() {
   // Runtime reconciliation uses the same deduplicated getListings() result and
   // exact Active/Pending definitions as every dashboard below.
   const auditCities = ['stmarys', 'saintmarys', 'wamego', 'belvue', 'emmett', 'havensville', 'louisville', 'olsburg', 'onaga', 'stgeorge', 'saintgeorge', 'westmoreland', 'wheaton', 'topeka', 'auburn', 'rossville', 'silverlake'];
-  const cityAudit = new Map<string, { rawCity: string; active: number; pending: number }>();
+  const cityAudit = new Map<string, { rawValues: Set<string>; active: number; pending: number }>(auditCities.map((city) => [city, { rawValues: new Set<string>(), active: 0, pending: 0 }]));
   for (const listing of current) {
     const normalized = cityKey(listing.City || '');
-    if (!auditCities.includes(normalized)) continue;
-    const rawCity = listing.City || '(blank)';
-    const key = normalized + '|' + rawCity;
-    const row = cityAudit.get(key) || { rawCity, active: 0, pending: 0 };
+    const row = cityAudit.get(normalized);
+    if (!row) continue;
+    row.rawValues.add(listing.City || '(blank)');
     if (listing.StandardStatus === 'Active') row.active++;
     if (listing.StandardStatus === 'Pending') row.pending++;
-    cityAudit.set(key, row);
   }
-  const sumFor = (cities: Set<string>) => [...cityAudit.entries()].filter(([key]) => cities.has(key.split('|')[0])).reduce((sum, [, row]) => ({ active: sum.active + row.active, pending: sum.pending + row.pending }), { active: 0, pending: 0 });
+  const sumFor = (cities: Set<string>) => [...cityAudit.entries()].filter(([normalized]) => cities.has(normalized)).reduce((sum, [, row]) => ({ active: sum.active + row.active, pending: sum.pending + row.pending }), { active: 0, pending: 0 });
   const pottawatomieAudit = sumFor(countyCities.pottawatomie);
   const shawneeAudit = sumFor(countyCities.shawnee);
   console.info('[market-data county reconciliation]', {
     deduplicatedCurrentRecords: current.length,
-    byNormalizedCity: [...cityAudit.entries()].map(([key, row]) => ({ normalizedCity: key.split('|')[0], ...row })),
-    pottawatomie: { ...pottawatomieAudit, requiredCityComponents: sumFor(new Set(['stmarys', 'saintmarys', 'wamego'])) },
-    shawnee: { ...shawneeAudit, requiredCityComponents: sumFor(new Set(['topeka', 'silverlake', 'rossville', 'auburn'])) }
+    byNormalizedCity: [...cityAudit.entries()].map(([normalizedCity, row]) => ({ normalizedCity, rawValues: [...row.rawValues], active: row.active, pending: row.pending })),
+    pottawatomie: { ...pottawatomieAudit, requiredCityComponents: sumFor(new Set(['stmarys', 'saintmarys', 'wamego'])), reconciles: pottawatomieAudit.active >= sumFor(new Set(['stmarys', 'saintmarys', 'wamego'])).active && pottawatomieAudit.pending >= sumFor(new Set(['stmarys', 'saintmarys', 'wamego'])).pending },
+    shawnee: { ...shawneeAudit, requiredCityComponents: sumFor(new Set(['topeka', 'silverlake', 'rossville', 'auburn'])), reconciles: shawneeAudit.active >= sumFor(new Set(['topeka', 'silverlake', 'rossville', 'auburn'])).active && shawneeAudit.pending >= sumFor(new Set(['topeka', 'silverlake', 'rossville', 'auburn'])).pending }
   });
 
   return (
