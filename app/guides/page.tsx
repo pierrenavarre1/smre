@@ -68,7 +68,14 @@ export default async function Guides(){
           <div className="guide-card-photo"><img src={g.heroImage?.src || "/images/guides/real-estate-guides-hero.png"} alt={g.heroImage?.alt || "Northeast Kansas real estate"} loading="lazy" /></div><h3>{g.title}</h3><p>{g.description}</p><span className="guide-link">Read guide</span>
         </Link>)}</div>
       </section>)}
+      <section className="guide-category" style={{marginTop:48,padding:'34px 0',borderTop:'1px solid var(--line)'}}>
+        <h2>Owning and managing property locally.</h2>
+        <p>Explore local market context or learn about customizable property management support from Topeka to Manhattan.</p>
+        <div style={{display:'flex',gap:22,flexWrap:'wrap',marginTop:14}}>
+          <Link className="text-link" href="/market-data">Northeast Kansas market data</Link>
+          <Link className="text-link" href="/property-management">Property management services</Link>
+        </div>
+      </section>
     </div>
-    </div><section className="guide-category" style={{marginTop:48,padding:'34px 0',borderTop:'1px solid var(--line)'}}><p className="eyebrow">FOR PROPERTY OWNERS</p><h2>Owning and managing property locally.</h2><p>Explore local market context or learn about customizable property management support from Topeka to Manhattan.</p><div style={{display:'flex',gap:22,flexWrap:'wrap',marginTop:14}}><Link className="text-link" href="/market-data">Northeast Kansas market data</Link><Link className="text-link" href="/property-management">Property management services</Link></div></section>
   </div>;
 }
