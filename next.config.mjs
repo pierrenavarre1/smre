@@ -235,11 +235,6 @@ const nextConfig = {
         permanent: true
       },
       {
-        source: "/real-estate-blog/shopping-for-a-home-pay-attention-to-the-neighborhood",
-        destination: "/real-estate-blog/choosing-between-st-marys-wamego-rossville-silver-lake",
-        permanent: true
-      },
-      {
         source: "/real-estate-blog/downsizing-homes-for-buyers-and-sellers-smart-tips-for-a-smooth-transition",
         destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
         permanent: true
@@ -252,21 +247,6 @@ const nextConfig = {
       {
         source: "/real-estate-blog/buying-a-new-build-new-construction-home-trends-shaping-todays-market",
         destination: "/real-estate-blog/new-construction-building-a-home-pottawatomie-county",
-        permanent: true
-      },
-      {
-        source: "/real-estate-blog/concerned-about-home-security-what-to-look-for-when-buying-a-home",
-        destination: "/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important",
-        permanent: true
-      },
-      {
-        source: "/real-estate-blog/eco-friendly-homes-a-guide-to-sustainable-living",
-        destination: "/real-estate-blog/the-importance-of-indoor-air-quality-how-to-keep-your-home-healthy-and-eco-friendly",
-        permanent: true
-      },
-      {
-        source: "/real-estate-blog/make-smart-home-decisions-before-you-renovate-rent-refinance-or-sell-read-this",
-        destination: "/valuation",
         permanent: true
       },
       {
@@ -290,11 +270,6 @@ const nextConfig = {
         permanent: true
       },
       {
-        source: "/real-estate-blog/the-right-order-to-make-home-decisions",
-        destination: "/guides/first-time-home-buyer-northeast-kansas",
-        permanent: true
-      },
-      {
         source: "/real-estate-blog/top-tax-tips-for-real-estate-investors-before-year-end",
         destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
         permanent: true
@@ -312,11 +287,6 @@ const nextConfig = {
       {
         source: "/real-estate-blog/dear-baby-boomer-aging-in-your-current-place-may-not-be-such-a-great-idea",
         destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
-        permanent: true
-      },
-      {
-        source: "/real-estate-blog/the-monthly-payment-is-not-the-whole-payment",
-        destination: "/guides/first-time-home-buyer-northeast-kansas",
         permanent: true
       },
       {
