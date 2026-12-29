@@ -229,6 +229,161 @@ const nextConfig = {
       { source: '/map-search', destination: '/listings', permanent: true },
       { source: '/rentals', destination: '/listings', permanent: true },
       { source: '/1/post/:path*', destination: '/listings', permanent: true },
+      {
+        source: "/real-estate-blog/investing-in-real-estate-what-you-should-to-know",
+        destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/downsizing-homes-for-buyers-and-sellers-smart-tips-for-a-smooth-transition",
+        destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/2024-exterior-house-trends-you-should-know",
+        destination: "/guides/home-selling-process-step-by-step",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/buying-a-new-build-new-construction-home-trends-shaping-todays-market",
+        destination: "/real-estate-blog/new-construction-building-a-home-pottawatomie-county",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/5-things-to-look-for-when-buying-a-new-built-in-dishwasher",
+        destination: "/real-estate-blog",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/diy-clean-out-that-dryer-vent",
+        destination: "/real-estate-blog/the-importance-of-indoor-air-quality-how-to-keep-your-home-healthy-and-eco-friendly",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/how-to-make-a-small-space-feel-bigger-during-the-holidays",
+        destination: "/guides/home-selling-process-step-by-step",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/preparing-for-2025-how-to-navigate-the-shifting-real-estate-market",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/top-tax-tips-for-real-estate-investors-before-year-end",
+        destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/using-light-and-space-to-your-advantage-in-summer-listings",
+        destination: "/guides/home-selling-process-step-by-step",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/whats-really-driving-todays-real-estate-prices",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/dear-baby-boomer-aging-in-your-current-place-may-not-be-such-a-great-idea",
+        destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/eco-friendly-yard-ideas-for-a-greener-summer",
+        destination: "/guides/buying-acreage-near-st-marys",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/how-to-buy-a-home-with-a-limited-budget-in-an-expensive-market",
+        destination: "/guides/first-time-home-buyer-northeast-kansas",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/interior-design-trends-for-2025-make-your-home-stand-out",
+        destination: "/guides/home-selling-process-step-by-step",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/its-storm-season-protect-yourself-and-your-home-from-lightning-strikes",
+        destination: "/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/price-drops-bidding-wars-and-mortgage-rate-madness-whats-really-happening-this-fall",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/the-pros-and-cons-of-gas-vs-electric-ranges-and-the-best-time-to-buy-them",
+        destination: "/real-estate-blog/the-importance-of-indoor-air-quality-how-to-keep-your-home-healthy-and-eco-friendly",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/how-to-spot-a-bad-real-estate-deal-before-its-too-late",
+        destination: "/real-estate-blog/what-is-due-diligence-when-buying-a-home-and-why-its-so-important",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/the-pros-and-cons-of-adjustable-rate-mortgages",
+        destination: "/real-estate-blog/smart-strategies-to-save-for-a-down-payment-on-your-dream-home",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/2026-housing-market-trends-for-buyers-and-sellers-what-you-need-to-know",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/hey-veterans-learn-all-about-the-va-construction-loan",
+        destination: "/real-estate-blog/new-construction-building-a-home-pottawatomie-county",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/how-to-spot-an-investment-property",
+        destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/mixed-use-developments-the-future-of-live-work-and-play-spaces",
+        destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/selling-your-home-how-higher-capital-gains-can-save-you-thousands",
+        destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/what-is-a-1031-exchange",
+        destination: "/real-estate-blog/investing-in-real-estate-st-marys-wamego-manhattan",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/what-to-expect-when-downsizing-tips-for-a-smooth-transition",
+        destination: "/real-estate-blog/downsizing-in-st-marys-and-wamego",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/whats-the-difference-between-a-buyers-and-sellers-market",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/listing/86964009/17200-c-rd-delia-ks-66418",
+        destination: "/listings",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/cash-is-king-navigating-a-housing-market-dominated-by-cash-buyers",
+        destination: "/guides/st-marys-housing-market",
+        permanent: true
+      },
+      {
+        source: "/real-estate-blog/sweat-equity-in-real-estate-what-it-is-and-how-it-works",
+        destination: "/guides/first-time-home-buyer-northeast-kansas",
+        permanent: true
+      },
     ];
   }
 };
