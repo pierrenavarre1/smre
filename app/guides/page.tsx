@@ -76,6 +76,7 @@ export default async function Guides(){
           <Link className="text-link" href="/property-management">Property management services</Link>
         </div>
       </section>
+      </div>
     </div>
   </div>;
 }
