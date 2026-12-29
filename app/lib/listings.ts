@@ -1,5 +1,5 @@
 import { unstable_cache } from 'next/cache';
-import { mockProperties, getMockProperty, type RESOProperty } from './mock-properties';
+import { mockProperties, getMockProperty, isLeaseListingRemarks, type RESOProperty } from './mock-properties';
 import { readMLSCache, readMLSSummaryCache, readMLSCacheWithHealth } from './mls-store';
 import { listingAddressSlug } from './listing-url';
 import { dedupeListings } from './mlsgrid';
@@ -10,6 +10,7 @@ function toListingSummary(listing: RESOProperty): RESOProperty {
     ListingKey: listing.ListingKey,
     StandardStatus: listing.StandardStatus,
     ListPrice: listing.ListPrice,
+    LeaseListing: listing.LeaseListing ?? isLeaseListingRemarks(listing.PublicRemarks),
     BedroomsTotal: listing.BedroomsTotal,
     BathroomsTotalInteger: listing.BathroomsTotalInteger,
     BathroomsFull: listing.BathroomsFull,

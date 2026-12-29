@@ -7,9 +7,15 @@ export function getBathroomCount(property: { BathroomsTotalInteger?: number; Bat
  return property.BathroomsTotalInteger || 0;
 }
 export type PropertyType = 'Residential' | 'Farm' | 'Land' | 'Commercial';
+
+/** Detect explicit lease-rate language so rental rates are not mixed into sale-price statistics. */
+export function isLeaseListingRemarks(remarks?: string) {
+ const value = String(remarks || '');
+ return /\b(?:for\s+lease|opportunity\s+to\s+lease|triple[- ]net\s+lease|gross\s+lease|base\s+rent|lease\s+rate|rental?\s+rate)\b/i.test(value);
+}
 export interface RESOMedia { MediaKey:string; MediaURL:string; MediaCategory:'Photo'; ShortDescription?:string; PreferredPhoto?:boolean; MediaOrder?:number; }
 export interface RESOProperty {
- ListingId:string; ModificationTimestamp?:string; StandardStatus:'Active'|'Pending'|'Closed'; ListPrice:number; BedroomsTotal:number; BathroomsTotalInteger:number; PropertyType:PropertyType; PropertySubType:string; StreetNumber:string; StreetName:string; City:string; StateOrProvince:string; PostalCode:string; LivingArea:number; LotSizeAcres:number; YearBuilt:number; PublicRemarks:string; Media:RESOMedia[]; ListingKey:string; ListAgentFullName:string; ListAgentMlsId:string; ListOfficeName:string; MlsSource:MLSSource; Latitude:number; Longitude:number;
+ ListingId:string; LeaseListing?:boolean; ModificationTimestamp?:string; StandardStatus:'Active'|'Pending'|'Closed'; ListPrice:number; BedroomsTotal:number; BathroomsTotalInteger:number; PropertyType:PropertyType; PropertySubType:string; StreetNumber:string; StreetName:string; City:string; StateOrProvince:string; PostalCode:string; LivingArea:number; LotSizeAcres:number; YearBuilt:number; PublicRemarks:string; Media:RESOMedia[]; ListingKey:string; ListAgentFullName:string; ListAgentMlsId:string; ListOfficeName:string; MlsSource:MLSSource; Latitude:number; Longitude:number;
  ListOfficeEmail?:string; ListOfficePhone?:string; ListAgentEmail?:string; ListAgentDirectPhone?:string; BathroomsFull?:number; BathroomsHalf?:number; PricePerSqFt?:number; AnnualTaxes?:number; TaxYear?:number; LotSizeSqFt?:number; GarageSpaces?:number; ParkingFeatures?:string; Basement?:string; Foundation?:string; Roof?:string; Exterior?:string; Flooring?:string; Appliances?:string; Heating?:string; Cooling?:string; WaterSource?:string; Sewer?:string; HOA?:string; Schools?:string; Directions?:string; ArchitecturalStyle?:string; ListingDate?:string; MLSNumber?:string; ParcelNumber?:string; OtherStructures?:string; Features?:string[];
 
 }

@@ -1,4 +1,4 @@
-import { getBathroomCount, type RESOProperty, type RESOMedia, type PropertyType, type MLSSource } from './mock-properties';
+import { getBathroomCount, isLeaseListingRemarks, type RESOProperty, type RESOMedia, type PropertyType, type MLSSource } from './mock-properties';
 import { del, get, put } from '@vercel/blob';
 import { readMLSCache } from './mls-store';
 
@@ -752,6 +752,7 @@ export function normalizeMLSGridProperty(record: MlsGridRecord, source = 'sunflo
       ? String(record.StandardStatus) as RESOProperty['StandardStatus']
       : 'Active',
     ListPrice: listPrice,
+    LeaseListing: isLeaseListingRemarks(firstString(record.PublicRemarks)),
     BedroomsTotal: asNumber(record.BedroomsTotal),
     BathroomsTotalInteger: totalBaths,
     BathroomsFull: fullBaths,

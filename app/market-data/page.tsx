@@ -42,7 +42,8 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
   const local = listings.filter((listing) => county ? countyCities[countyKey].has(cityKey(listing.City || '')) : city === 'St. Marys' ? isStMarys(listing.City || '') : cityKey(listing.City || '') === 'wamego');
   const active = local.filter((listing) => listing.StandardStatus === 'Active');
   const pending = local.filter((listing) => listing.StandardStatus === 'Pending');
-  const pricedActive = active.filter(validPrice);
+  const leasePriceCount = active.filter((listing) => validPrice(listing) && listing.LeaseListing).length;
+  const pricedActive = active.filter((listing) => validPrice(listing) && !listing.LeaseListing);
   const prices = pricedActive.map((listing) => listing.ListPrice);
   const medianPrice = median(prices);
   const averagePrice = prices.length ? prices.reduce((sum, value) => sum + value, 0) / prices.length : null;
@@ -62,8 +63,8 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
   const timestamps = local.map((listing) => Date.parse(listing.ModificationTimestamp || '')).filter((value) => Number.isFinite(value));
   const updated7 = timestamps.filter((value) => value <= now && value >= now - 7 * 86400000).length;
   const updated30 = timestamps.filter((value) => value <= now && value >= now - 30 * 86400000).length;
-  const residentialPrices = active.filter((listing) => listing.PropertyType === 'Residential' && validPrice(listing)).map((listing) => listing.ListPrice);
-  const landPrices = active.filter((listing) => listing.PropertyType === 'Land' && validPrice(listing)).map((listing) => listing.ListPrice);
+  const residentialPrices = pricedActive.filter((listing) => listing.PropertyType === 'Residential').map((listing) => listing.ListPrice);
+  const landPrices = pricedActive.filter((listing) => listing.PropertyType === 'Land').map((listing) => listing.ListPrice);
   const multifamilyCount = local.filter((listing) => /multi[ -]?family|duplex|triplex|fourplex/i.test(listing.PropertySubType || '')).length;
   const link = (params: Record<string, string>) => '/listings?' + new URLSearchParams({ ...(county ? { county: countyKey } : { city }), ...params }).toString();
 
@@ -88,7 +89,7 @@ function CityDashboard({ city, listings, county = false }: { city: string; listi
               <div><span>Average asking price</span><strong>{money.format(averagePrice!)}</strong></div>
               <div><span>Asking price range</span><strong>{money.format(low!)} to {money.format(high!)}</strong></div>
             </div>
-            <p className="md-small-note">Asking prices only. Not sale prices. Calculated from active listings with a valid positive list price.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
+            <p className="md-small-note">Asking prices only. Not sale prices. {integer.format(leasePriceCount)} active lease-rate listing(s) are excluded from sale-price statistics; inventory counts still include those listings.{prices.length < 5 ? ' Small sample: fewer than 5 priced active listings.' : ''}</p>
           </>
         )}
       </div>
